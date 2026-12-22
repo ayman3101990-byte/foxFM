@@ -83,6 +83,14 @@ public class PlayerService extends Service {
 
     @Override public IBinder onBind(Intent i) { return binder; }
 
+    /** Android 15/16: modern stopForeground without the deprecated boolean flag. */
+    private void stopForegroundCompat() {
+        try {
+            if (Build.VERSION.SDK_INT >= 24) stopForeground(STOP_FOREGROUND_REMOVE);
+            else stopForeground(true);
+        } catch (Throwable ignored) { }
+    }
+
     @Override public void onCreate() {
         super.onCreate();
         NotificationManager nm = getSystemService(NotificationManager.class);
@@ -158,7 +166,7 @@ public class PlayerService extends Service {
                     pausedPosMs = -1L;
                     player.stop();
                     player.clearMediaItems();
-                    stopForeground(true);
+                    stopForegroundCompat();
                     notifyUi();
                     return;
                 }
@@ -185,7 +193,7 @@ public class PlayerService extends Service {
                     pausedPosMs = -1L;
                     player.stop();
                     player.clearMediaItems();
-                    stopForeground(true);
+                    stopForegroundCompat();
                     notifyUi();
                     return;
                 }
@@ -575,7 +583,7 @@ public class PlayerService extends Service {
         urlTry = 0;
         pausedPosMs = -1L;
         try { if (player != null) { player.stop(); player.clearMediaItems(); } } catch (Throwable ignored) {}
-        try { stopForeground(true); } catch (Throwable ignored) {}
+        try { stopForegroundCompat(); } catch (Throwable ignored) {}
         notifyUi();
     }
 
@@ -610,7 +618,7 @@ public class PlayerService extends Service {
         pausedPosMs = -1L;
         player.stop();
         player.clearMediaItems();
-        stopForeground(true);
+        stopForegroundCompat();
         stopSelf();
         notifyUi();
     }

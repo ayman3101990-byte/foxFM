@@ -327,6 +327,18 @@ public class MainActivity extends Activity {
     private void applySystemBars() {
         getWindow().setStatusBarColor(BG);
         getWindow().setNavigationBarColor(BG);
+        // Android 11+ (incl. Android 15/16 edge-to-edge): light/dark system bar icons via
+        // WindowInsetsController; the old systemUiVisibility flags are deprecated there.
+        if (Build.VERSION.SDK_INT >= 30) {
+            try {
+                android.view.WindowInsetsController c = getWindow().getInsetsController();
+                if (c != null) {
+                    int mask = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                            | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+                    c.setSystemBarsAppearance(isDark ? 0 : mask, mask);
+                }
+            } catch (Throwable ignored) { }
+        }
         if (Build.VERSION.SDK_INT >= 23) {
             int flags = getWindow().getDecorView().getSystemUiVisibility();
             if (isDark) flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
