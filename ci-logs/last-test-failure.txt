@@ -1,0 +1,55 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :preBuild UP-TO-DATE
+> Task :preDebugBuild UP-TO-DATE
+> Task :javaPreCompileDebug FROM-CACHE
+> Task :generateDebugResValues FROM-CACHE
+> Task :checkDebugAarMetadata
+> Task :mapDebugSourceSetPaths
+> Task :generateDebugResources FROM-CACHE
+> Task :mergeDebugResources FROM-CACHE
+> Task :createDebugCompatibleScreenManifests
+> Task :extractDeepLinksDebug FROM-CACHE
+> Task :processDebugMainManifest FROM-CACHE
+> Task :processDebugManifest FROM-CACHE
+> Task :processDebugManifestForPackage FROM-CACHE
+> Task :processDebugResources FROM-CACHE
+
+> Task :compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :bundleDebugClassesToCompileJar
+> Task :preDebugUnitTestBuild UP-TO-DATE
+> Task :bundleDebugClassesToRuntimeJar
+> Task :javaPreCompileDebugUnitTest FROM-CACHE
+> Task :compileDebugUnitTestJavaWithJavac
+> Task :mergeDebugShaders
+> Task :compileDebugShaders NO-SOURCE
+> Task :generateDebugAssets UP-TO-DATE
+> Task :mergeDebugAssets
+> Task :packageDebugUnitTestForUnitTest
+> Task :processDebugJavaRes NO-SOURCE
+> Task :generateDebugUnitTestConfig
+> Task :processDebugUnitTestJavaRes NO-SOURCE
+> Task :testDebugUnitTest
+
+ERROR: Failed to destroy temp directory
+java.nio.file.DirectoryNotEmptyException: /tmp/robolectric-MultiSdkSmokeTest_mainActivityLaunchesAndOpensTokenDialog181862207201525058/cc.vulpfm.app-dataDir/cache/logos_v3
+	at java.base/sun.nio.fs.UnixFileSystemProvider.implDelete(UnixFileSystemProvider.java:289)
+	at java.base/sun.nio.fs.AbstractFileSystemProvider.delete(AbstractFileSystemProvider.java:105)
+	at java.base/java.nio.file.Files.delete(Files.java:1153)
+	at org.robolectric.util.TempDirectory$1.postVisitDirectory(TempDirectory.java:177)
+	at org.robolectric.util.TempDirectory$1.postVisitDirectory(TempDirectory.java:160)
+	at java.base/java.nio.file.Files.walkFileTree(Files.java:2816)
+	at java.base/java.nio.file.Files.walkFileTree(Files.java:2870)
+	at org.robolectric.util.TempDirectory.clearDirectory(TempDirectory.java:158)
+	at org.robolectric.util.TempDirectory.destroy(TempDirectory.java:141)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/tests-1797960547967.json
+[Incubating] Problems report is available at: file:///home/runner/work/foxFM/foxFM/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 41s
+22 actionable tasks: 12 executed, 10 from cache

@@ -1,0 +1,70 @@
+LINT errors=0 warnings=69
+WARN ApplySharedPref [Warning] Consider using `apply()` instead; `commit` writes its data to persistent storage immediately, whereas `apply` will handle it in the background @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/ScheduleClient.java:182
+WARN DefaultLocale [Warning] Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`. @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/CacheCleaner.java:141
+WARN DefaultLocale [Warning] Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`. @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/CacheCleaner.java:157
+WARN DefaultLocale [Warning] Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`. @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/MainActivity.java:3904
+WARN DefaultLocale [Warning] Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`. @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/MangoTab.java:1268
+WARN DefaultLocale [Warning] Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`. @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/MangoTab.java:1512
+WARN DefaultLocale [Warning] Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`. @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/MangoTab.java:1512
+WARN DefaultLocale [Warning] Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`. @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/MangoTab.java:1513
+WARN DefaultLocale [Warning] Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`. @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/MangoTab.java:1513
+WARN InlinedApi [Warning] Field requires API level 26 (current min is 23): `android.view.inputmethod.EditorInfo#IME_FLAG_NO_PERSONALIZED_LEARNING` @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/MainActivity.java:6104
+WARN InlinedApi [Warning] Field requires API level 26 (current min is 23): `android.provider.Settings#ACTION_MANAGE_UNKNOWN_APP_SOURCES` @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/UpdateChecker.java:284
+WARN UnusedAttribute [Warning] Attribute `enableOnBackInvokedCallback` is only used in API level 33 and higher (current min is 23) @ /home/runner/work/foxFM/foxFM/src/main/AndroidManifest.xml:12
+WARN UnusedAttribute [Warning] Attribute `fillType` is only used in API level 24 and higher (current min is 23) @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/ic_facebook_brand.xml:11
+WARN UnusedAttribute [Warning] Attribute `fillType` is only used in API level 24 and higher (current min is 23) @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/ic_telegram_brand.xml:11
+WARN UnusedAttribute [Warning] Attribute `targetCellWidth` is only used in API level 31 and higher (current min is 23) @ /home/runner/work/foxFM/foxFM/src/main/res/xml/widget_info.xml:5
+WARN UnusedAttribute [Warning] Attribute `targetCellHeight` is only used in API level 31 and higher (current min is 23) @ /home/runner/work/foxFM/foxFM/src/main/res/xml/widget_info.xml:6
+WARN AndroidGradlePluginVersion [Warning] A newer version of com.android.application than 8.10.1 is available: 9.5.3 @ /home/runner/work/foxFM/foxFM/build.gradle:2
+WARN GradleDependency [Warning] A newer version of androidx.media3:media3-exoplayer than 1.3.1 is available: 1.11.2 @ /home/runner/work/foxFM/foxFM/build.gradle:44
+WARN GradleDependency [Warning] A newer version of androidx.media3:media3-exoplayer-hls than 1.3.1 is available: 1.11.2 @ /home/runner/work/foxFM/foxFM/build.gradle:47
+WARN GradleDependency [Warning] A newer version of androidx.media3:media3-ui than 1.3.1 is available: 1.11.2 @ /home/runner/work/foxFM/foxFM/build.gradle:48
+WARN GradleDependency [Warning] A newer version of androidx.media3:media3-session than 1.3.1 is available: 1.11.2 @ /home/runner/work/foxFM/foxFM/build.gradle:49
+WARN GradleDependency [Warning] A newer version of androidx.webkit:webkit than 1.11.0 is available: 1.18.0 @ /home/runner/work/foxFM/foxFM/build.gradle:50
+WARN GradleDependency [Warning] A newer version of androidx.media:media than 1.7.0 is available: 1.8.0 @ /home/runner/work/foxFM/foxFM/build.gradle:51
+WARN GradleDependency [Warning] A newer version of org.robolectric:robolectric than 4.16.1 is available: 4.18.1 @ /home/runner/work/foxFM/foxFM/build.gradle:53
+WARN GradleDependency [Warning] A newer version of androidx.test:core than 1.6.1 is available: 1.7.0 @ /home/runner/work/foxFM/foxFM/build.gradle:54
+WARN SetJavaScriptEnabled [Warning] Using `setJavaScriptEnabled` can introduce XSS vulnerabilities into your application, review carefully @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/MainActivity.java:3457
+WARN DataExtractionRules [Warning] The attribute `android:allowBackup` is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute `android:dataExtractionRules` specifying an `@xml` res @ /home/runner/work/foxFM/foxFM/src/main/AndroidManifest.xml:14
+WARN DrawAllocation [Warning] Avoid object allocations during draw/layout operations (preallocate and reuse instead) @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/GlowSeekBar.java:85
+WARN DrawAllocation [Warning] Avoid object allocations during draw/layout operations (preallocate and reuse instead) @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/GlowSeekBar.java:86
+WARN DrawAllocation [Warning] Avoid object allocations during draw/layout operations (preallocate and reuse instead) @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/GlowSeekBar.java:92
+WARN DrawAllocation [Warning] Avoid object allocations during draw/layout operations (preallocate and reuse instead) @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/GlowSeekBar.java:93
+WARN DrawAllocation [Warning] Avoid object allocations during draw/layout operations (preallocate and reuse instead) @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/GlowSeekBar.java:93
+WARN DrawAllocation [Warning] Avoid object allocations during draw/layout operations (preallocate and reuse instead) @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/IconView.java:170
+WARN DrawAllocation [Warning] Avoid object allocations during draw/layout operations (preallocate and reuse instead) @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/IconView.java:172
+WARN DrawAllocation [Warning] Avoid object allocations during draw/layout operations (preallocate and reuse instead) @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/IconView.java:355
+WARN DrawAllocation [Warning] Avoid object allocations during draw/layout operations (preallocate and reuse instead) @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/IconView.java:382
+WARN DrawAllocation [Warning] Avoid object allocations during draw/layout operations (preallocate and reuse instead) @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/NeonBoxView.java:90
+WARN DrawAllocation [Warning] Avoid object allocations during draw/layout operations (preallocate and reuse instead) @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/NeonBoxView.java:91
+WARN DrawAllocation [Warning] Avoid object allocations during draw/layout operations (preallocate and reuse instead) @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/NeonBoxView.java:91
+WARN DrawAllocation [Warning] Avoid object allocations during draw/layout operations (preallocate and reuse instead) @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/NeonCircleView.java:71
+WARN DrawAllocation [Warning] Avoid object allocations during draw/layout operations (preallocate and reuse instead) @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/NeonCircleView.java:72
+WARN DrawAllocation [Warning] Avoid object allocations during draw/layout operations (preallocate and reuse instead) @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/NeonCircleView.java:72
+WARN ObsoleteSdkInt [Warning] Unnecessary; `SDK_INT` is always >= 23 @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/FoxWidget.java:93
+WARN ObsoleteSdkInt [Warning] Unnecessary; `SDK_INT` is always >= 23 @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/MainActivity.java:342
+WARN StaticFieldLeak [Warning] Do not place Android context classes in static fields (static reference to `RadioCatalog` which has field `ctx` pointing to `Context`); this is a memory leak @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/RadioCatalog.java:37
+WARN UnusedResources [Warning] The resource `R.drawable.bg_home` appears to be unused @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/bg_home.jpg:
+WARN IconLauncherShape [Warning] Launcher icons should not fill every pixel of their square region; see the design guide for details @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/icon.png:
+WARN IconLocation [Warning] Found bitmap drawable `res/drawable/anis_logo_dark.png` in densityless folder @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/anis_logo_dark.png:
+WARN IconLocation [Warning] Found bitmap drawable `res/drawable/bg_home.jpg` in densityless folder @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/bg_home.jpg:
+WARN IconLocation [Warning] Found bitmap drawable `res/drawable/ic_stat.png` in densityless folder @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/ic_stat.png:
+WARN IconLocation [Warning] Found bitmap drawable `res/drawable/ic_tab_mango.png` in densityless folder @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/ic_tab_mango.png:
+WARN IconLocation [Warning] Found bitmap drawable `res/drawable/ic_wid_next.png` in densityless folder @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/ic_wid_next.png:
+WARN IconLocation [Warning] Found bitmap drawable `res/drawable/ic_wid_pause.png` in densityless folder @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/ic_wid_pause.png:
+WARN IconLocation [Warning] Found bitmap drawable `res/drawable/ic_wid_play.png` in densityless folder @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/ic_wid_play.png:
+WARN IconLocation [Warning] Found bitmap drawable `res/drawable/ic_wid_prev.png` in densityless folder @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/ic_wid_prev.png:
+WARN IconLocation [Warning] Found bitmap drawable `res/drawable/icon.png` in densityless folder @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/icon.png:
+WARN IconLocation [Warning] Found bitmap drawable `res/drawable/logo.png` in densityless folder @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/logo.png:
+WARN IconLocation [Warning] Found bitmap drawable `res/drawable/logo_dark.png` in densityless folder @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/logo_dark.png:
+WARN IconLocation [Warning] Found bitmap drawable `res/drawable/logo_light.png` in densityless folder @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/logo_light.png:
+WARN IconLocation [Warning] Found bitmap drawable `res/drawable/widget_preview.png` in densityless folder @ /home/runner/work/foxFM/foxFM/src/main/res/drawable/widget_preview.png:
+WARN ViewConstructor [Warning] Custom view `IconView` is missing constructor used by tools: `(Context)` or `(Context,AttributeSet)` or `(Context,AttributeSet,int)` @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/IconView.java:17
+WARN ClickableViewAccessibility [Warning] Custom view `GlowSeekBar` overrides `onTouchEvent` but not `performClick` @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/GlowSeekBar.java:122
+WARN ClickableViewAccessibility [Warning] Custom view `PullRefreshLayout` overrides `onTouchEvent` but not `performClick` @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/PullRefreshLayout.java:118
+WARN SetTextI18n [Warning] Do not concatenate text displayed with `setText`. Use resource string with placeholders. @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/MainActivity.java:2520
+WARN SetTextI18n [Warning] Do not concatenate text displayed with `setText`. Use resource string with placeholders. @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/MangoTab.java:662
+WARN SetTextI18n [Warning] Do not concatenate text displayed with `setText`. Use resource string with placeholders. @ /home/runner/work/foxFM/foxFM/src/main/java/cc/vulpfm/app/MangoTab.java:1415
+WARN HardcodedText [Warning] Hardcoded string "prev", should use `@string` resource @ /home/runner/work/foxFM/foxFM/src/main/res/layout/widget_player.xml:61
+WARN HardcodedText [Warning] Hardcoded string "play", should use `@string` resource @ /home/runner/work/foxFM/foxFM/src/main/res/layout/widget_player.xml:73
+WARN HardcodedText [Warning] Hardcoded string "next", should use `@string` resource @ /home/runner/work/foxFM/foxFM/src/main/res/layout/widget_player.xml:83
