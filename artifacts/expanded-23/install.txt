@@ -1,0 +1,4 @@
+dist/foxFM-debug.apk: 1 file pushed, 0 skipped. 208.1 MB/s (11302595 bytes in 0.052s)
+Performing Push Install
+	pkg: /data/local/tmp/foxFM-debug.apk
+Success
