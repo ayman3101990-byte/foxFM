@@ -2,7 +2,6 @@ import subprocess, sys, os
 
 MAIN = 'src/main/assets/satair_web/static/js/main.8230c3b6.js'
 PERF = 'src/main/assets/satair_web/static/js/fox-perf.js'
-WF = '.github/workflows/schedule-results.yml'
 
 s = open(MAIN, encoding='utf-8').read()
 
@@ -32,15 +31,6 @@ if '__foxResultsInit' not in perf:
     open(PERF, 'w', encoding='utf-8').write(perf)
 print('fox-perf.js patched ok', len(perf))
 
-w = open(WF, encoding='utf-8').read()
-old_sched = '  schedule:\n    - cron: "*/5 * * * *"\n'
-c = w.count(old_sched)
-if c != 1:
-    raise SystemExit('WORKFLOW schedule match count %d' % c)
-w = w.replace(old_sched, '  # schedule removed: results now update every minute via Cloudflare Worker foxfm cron trigger\n')
-open(WF, 'w', encoding='utf-8').write(w)
-print('workflow schedule removed ok')
-
 if os.path.exists('tools/foxfm-worker.js'):
     os.makedirs('worker', exist_ok=True)
     os.replace('tools/foxfm-worker.js', 'worker/foxfm-worker.js')
@@ -51,13 +41,13 @@ def git(*args):
 
 git('config', 'user.email', 'bot@example.com')
 git('config', 'user.name', 'fox-bot')
-adds = [MAIN, PERF, WF]
+adds = [MAIN, PERF]
 if os.path.exists('worker/foxfm-worker.js'):
     adds.append('worker/foxfm-worker.js')
 git('add', *adds)
-for f in ['.github/workflows/fox-probe.yml', 'tools/fox_probe.py', 'tools/probe_out.txt', 'tools/fox_apply_results.py', 'tools/fox-perf-block.txt', '.github/workflows/fox-apply-results.yml']:
+for f in ['tools/fox_probe.py', 'tools/probe_out.txt', 'tools/fox_apply_results.py', 'tools/fox-perf-block.txt']:
     if os.path.exists(f):
         git('rm', '-q', f)
-git('commit', '-m', 'ربط نتائج schedule.json في واجهة satair_web ونقل تحديث النتائج إلى Worker كلاود فلير')
+git('commit', '-m', 'ربط نتائج schedule.json في واجهة satair_web (قراءة من R2)')
 git('push', 'origin', 'HEAD:main')
 print('PUSHED')
