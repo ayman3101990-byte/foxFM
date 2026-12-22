@@ -1,0 +1,21 @@
+name: Android 16 polish
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply polish patches
+        run: |
+          python3 tools/android16_polish.py
+          git log --oneline -5
