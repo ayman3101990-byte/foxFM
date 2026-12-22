@@ -1,4 +1,4 @@
-name: Summarize 1.6.16 scan
+name: Summarize 1.6.16 scan v2
 
 on:
   push:
@@ -48,7 +48,6 @@ jobs:
                       if any(k in u for k in ['jsdelivr', 'raw.githubusercontent', 'r2.dev', 'pages.dev']):
                           bucket = u.split('?')[0]
                           shape = re.sub(r'[0-9a-f]{8,}', '<HEX>', bucket)
-                          shape = re.sub(r'\\.[0-9a-z]{4,}\\.(js|css)', '.X.\\1', shape)
                           shapes[shape] += 1
                           java_ctx.append(p + ' :: ' + t[max(0, m.start()-60):m.end()+40].replace('\n', '\\n'))
           out.append('PER FILE COUNTS')
