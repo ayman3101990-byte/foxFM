@@ -1,0 +1,310 @@
+== FILES ==
+MainActivity: src/main/java/cc/vulpfm/app/MainActivity.java size=319493
+MainActivity lines=6502
+TOTAL_METHODS=211
+== SECTION A: method index (player-related) ==
+selectTab  L552-L563
+tokenKeyPill  L616-L626
+playAnisChannel  L1888-L1899
+playFoxChannel  L2063-L2073
+buildRadios  L2778-L2828
+styleRadioSubs  L2830-L2837
+fillRadioList  L2839-L2849
+radioRow  L2851-L2918
+radioDot  L3059-L3075
+showGetTokenDialog  L5597-L5664
+tokenOption  L5666-L5690
+tokenBlock  L5744-L5848
+refreshTokenBadges  L5850-L5864
+foxHasToken  L5895-L5897
+anisHasToken  L5899-L5901
+tokenCheckChannel  L5903-L5913
+anisTokenCheckChannel  L5915-L5924
+styleTokenBtn  L5929-L5945
+showTokenDialog  L5950-L5962
+showTokenDialogFallback  L5965-L6024
+showTokenDialogUnsafe  L6028-L6211
+== SECTION B: player method bodies ==
+----- METHOD playAnisChannel (L1888-L1899) -----
+    private void playAnisChannel(int idx) {
+        if (AnisChannels.url(idx) == null) return;
+        if (!anisHasToken()) {
+            pendingAnisIdx = idx;
+            try { showTokenDialog(BRAND_ANIS); } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
+            return;
+        }
+        if (svc != null) {
+            try { svc.playAnis(idx); } catch (Throwable t) { toast("playUnavailable"); }
+            refreshAll();
+        }
+    }
+----- METHOD playFoxChannel (L2063-L2073) -----
+    private void playFoxChannel(int idx) {
+        if (!foxHasToken()) {
+            pendingPlayIdx = idx;
+            try { showTokenDialog(); } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
+            return;
+        }
+        if (svc != null) {
+            try { svc.play(idx); } catch (Throwable t) { toast("playUnavailable"); }
+            refreshAll();
+        }
+    }
+== SECTION C: keyword contexts ==
+KW prepareAsync: 1 hits -> lines [4377]
+KW prepare(): 0 hits -> lines []
+KW setDataSource: 1 hits -> lines [4373]
+KW MediaPlayer: 1 hits -> lines [4372]
+KW postDelayed: 4 hits -> lines [210, 416, 443, 467]
+KW Thread.sleep: 1 hits -> lines [359]
+KW CountDownLatch: 0 hits -> lines []
+KW onPrepared: 0 hits -> lines []
+KW await(: 0 hits -> lines []
+KW timeout: 5 hits -> lines [713, 714, 764, 802, 832]
+KW Timeout: 6 hits -> lines [771, 772, 808, 809, 838, 839]
+KW satair_web: 1 hits -> lines [3351]
+KW loadUrl: 1 hits -> lines [3443]
+KW shouldInterceptRequest: 3 hits -> lines [3432, 3433, 3435]
+KW android_asset: 0 hits -> lines []
+KW WebViewAssetLoader: 2 hits -> lines [3342, 3427]
+== SECTION D: satair_web / html / assets strings in MainActivity ==
+L3351: if (path.isEmpty()) path = "index.html";
+L3352: java.io.InputStream is = ctx.getAssets().open("satair_web/" + path);
+L3354: if (path.endsWith(".html")) m = "text/html";
+L3444: wv.loadUrl("https://appassets.androidplatform.net/");
+== SECTION D2: strings of the extra satair html helpers across java ==
+404.html -> java refs: NONE
+IMPORT.html -> java refs: NONE
+auto-import -> java refs: NONE
+LVS.html -> java refs: NONE
+SPORTS.html -> java refs: NONE
+fetch-channels -> java refs: NONE
+cordova -> java refs: NONE
+stadium-bg -> java refs: NONE
+logo.png -> java refs: NONE
+== SECTION E: references in satair_web web files ==
+404.html -> web refs: NONE
+IMPORT.html -> web refs: ['src/main/assets/satair_web/SPORTS.html', 'src/main/assets/satair_web/satair_web/SPORTS.html']
+auto-import -> web refs: NONE
+LVS.html -> web refs: NONE
+SPORTS.html -> web refs: NONE
+fetch-channels -> web refs: NONE
+cordova -> web refs: NONE
+stadium-bg -> web refs: NONE
+logo.png -> web refs: NONE
+== SECTION F: satair_web tree (non logo_cache) ==
+    1808  src/main/assets/satair_web/404.html
+  112987  src/main/assets/satair_web/IMPORT.html
+  134867  src/main/assets/satair_web/LVS.html
+   47657  src/main/assets/satair_web/SPORTS.html
+     988  src/main/assets/satair_web/asset-manifest.json
+  112835  src/main/assets/satair_web/auto-import.html
+       0  src/main/assets/satair_web/cordova.js
+       0  src/main/assets/satair_web/cordova_plugins.js
+   90292  src/main/assets/satair_web/fetch-channels.html
+    1596  src/main/assets/satair_web/index.html
+  154097  src/main/assets/satair_web/logo.png
+  207303  src/main/assets/satair_web/stadium-bg.jpg
+    1808  src/main/assets/satair_web/satair_web/404.html
+  112987  src/main/assets/satair_web/satair_web/IMPORT.html
+  134867  src/main/assets/satair_web/satair_web/LVS.html
+   47657  src/main/assets/satair_web/satair_web/SPORTS.html
+     988  src/main/assets/satair_web/satair_web/asset-manifest.json
+  112835  src/main/assets/satair_web/satair_web/auto-import.html
+       0  src/main/assets/satair_web/satair_web/cordova.js
+       0  src/main/assets/satair_web/satair_web/cordova_plugins.js
+   90292  src/main/assets/satair_web/satair_web/fetch-channels.html
+    1596  src/main/assets/satair_web/satair_web/index.html
+  154097  src/main/assets/satair_web/satair_web/logo.png
+  207303  src/main/assets/satair_web/satair_web/stadium-bg.jpg
+  985778  src/main/assets/satair_web/satair_web/data/channels.json
+   28314  src/main/assets/satair_web/satair_web/data/competitions.json
+   80161  src/main/assets/satair_web/satair_web/data/rights.json
+    5183  src/main/assets/satair_web/satair_web/data/satellites.json
+   73186  src/main/assets/satair_web/satair_web/data/settings.json
+  400460  src/main/assets/satair_web/satair_web/data/teams.json
+      25  src/main/assets/satair_web/satair_web/data/version.json
+   62677  src/main/assets/satair_web/satair_web/static/css/main.846da518.css
+  212933  src/main/assets/satair_web/satair_web/static/js/238.2a0965db.chunk.js
+    2630  src/main/assets/satair_web/satair_web/static/js/247.12faf3b0.chunk.js
+    9069  src/main/assets/satair_web/satair_web/static/js/344.1869b79e.chunk.js
+      57  src/main/assets/satair_web/satair_web/static/js/344.1869b79e.chunk.js.LICENSE.txt
+    2037  src/main/assets/satair_web/satair_web/static/js/480.b3d3a4a1.chunk.js
+     461  src/main/assets/satair_web/satair_web/static/js/64.bfe04cb7.chunk.js
+     454  src/main/assets/satair_web/satair_web/static/js/722.28ae3453.chunk.js
+    3557  src/main/assets/satair_web/satair_web/static/js/801.ec6c9a97.chunk.js
+     206  src/main/assets/satair_web/satair_web/static/js/808.46539101.chunk.js
+     212  src/main/assets/satair_web/satair_web/static/js/832.0391dc97.chunk.js
+     833  src/main/assets/satair_web/satair_web/static/js/970.39d416bd.chunk.js
+  753361  src/main/assets/satair_web/satair_web/static/js/main.8230c3b6.js
+   11044  src/main/assets/satair_web/satair_web/static/js/main.8230c3b6.js.LICENSE.txt
+  964741  src/main/assets/satair_web/data/channels.json
+   28314  src/main/assets/satair_web/data/competitions.json
+   79238  src/main/assets/satair_web/data/rights.json
+    5183  src/main/assets/satair_web/data/satellites.json
+   73186  src/main/assets/satair_web/data/settings.json
+  400460  src/main/assets/satair_web/data/teams.json
+      25  src/main/assets/satair_web/data/version.json
+   62677  src/main/assets/satair_web/static/css/main.846da518.css
+  212984  src/main/assets/satair_web/static/js/238.2a0965db.chunk.js
+    2630  src/main/assets/satair_web/static/js/247.12faf3b0.chunk.js
+    9069  src/main/assets/satair_web/static/js/344.1869b79e.chunk.js
+      57  src/main/assets/satair_web/static/js/344.1869b79e.chunk.js.LICENSE.txt
+    2037  src/main/assets/satair_web/static/js/480.b3d3a4a1.chunk.js
+     461  src/main/assets/satair_web/static/js/64.bfe04cb7.chunk.js
+     454  src/main/assets/satair_web/static/js/722.28ae3453.chunk.js
+    3557  src/main/assets/satair_web/static/js/801.ec6c9a97.chunk.js
+     206  src/main/assets/satair_web/static/js/808.46539101.chunk.js
+     212  src/main/assets/satair_web/static/js/832.0391dc97.chunk.js
+     833  src/main/assets/satair_web/static/js/970.39d416bd.chunk.js
+  753361  src/main/assets/satair_web/static/js/main.8230c3b6.js
+   11044  src/main/assets/satair_web/static/js/main.8230c3b6.js.LICENSE.txt
+== SECTION G: JS colour class usage ==
+JS src/main/assets/satair_web/static/js/main.8230c3b6.js size=753361
+  purple: 5
+  violet: 0
+  fuchsia: 0
+  indigo: 2
+  red-: 34
+  rose: 3
+  amber: 2
+  yellow: 9
+  orange: 3
+  blue-: 119
+  cyan: 0
+  green-: 33
+  emerald: 0
+  PATTERN bg-purple count=3 samples=["ition-all \".concat(\"entertainment\"===k?\"bg-purple-500 text-white\":\"bg-gray-800 text-gray-400\"),child", "(\"div\",{className:\"w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/25 flex items-cent", "(\"div\",{className:\"w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center\",children:"]
+  PATTERN bg-red count=14 samples=["sName:\"flex items-center justify-center bg-red-500/20 px-3 py-1.5 rounded-lg border border-red-500/5", "n\",{className:\"w-1.5 h-1.5 rounded-full bg-red-500\"}),\"\\u0645\\u0628\\u0627\\u0634\\u0631\"]})}):\"ft\"===n", "(\"div\",{\"data-mstate\":\"live\",className:\"bg-red-500/20 backdrop-blur-sm px-4 py-1.5 rounded-lg border"]
+  PATTERN bg-amber count=1 samples=["(\"div\",{className:\"w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center\",children:("]
+  PATTERN bg-yellow count=3 samples=["(\"div\",{className:\"w-10 h-10 rounded-xl bg-yellow-500/15 border border-yellow-500/25 flex items-cent", ":\"text-yellow-500 text-[10px] font-bold bg-yellow-500/10 px-2 py-1 rounded-lg\",children:\"\\u0642\\u063", ":\"text-yellow-500 text-[10px] font-bold bg-yellow-500/10 px-2 py-1 rounded-lg\",children:\"\\u0642\\u063"]
+  PATTERN text-purple count=1 samples=[",children:(0,_t.jsx)(\"span\",{className:\"text-purple-400 text-xs font-bold\",children:\"\\u0625\\u062f\\u0"]
+  PATTERN text-red count=16 samples=[",children:(0,_t.jsxs)(\"div\",{className:\"text-red-500 font-bold animate-pulse flex items-center justi", "k\",children:(0,_t.jsxs)(\"p\",{className:\"text-red-400 text-sm font-bold animate-pulse flex items-cent", "h-3.5 \".concat(e.free?\"text-green-400\":\"text-red-400\"),fill:\"none\",stroke:\"currentColor\",viewBox:\"0 "]
+  PATTERN text-amber count=1 samples=[",children:(0,_t.jsx)(\"span\",{className:\"text-amber-400 text-xs font-bold\",children:\"\\u0625\\u062f\\u06"]
+  PATTERN text-yellow count=2 samples=["633\"})]}),(0,_t.jsx)(\"span\",{className:\"text-yellow-500 text-[10px] font-bold bg-yellow-500/10 px-2 ", "629\"})]}),(0,_t.jsx)(\"span\",{className:\"text-yellow-500 text-[10px] font-bold bg-yellow-500/10 px-2 "]
+  PATTERN border-purple count=1 samples=["h-10 rounded-xl bg-purple-500/15 border border-purple-500/25 flex items-center justify-center text-l"]
+  PATTERN border-red count=3 samples=["ed-500/20 px-3 py-1.5 rounded-lg border border-red-500/50\",children:(0,_t.jsxs)(\"div\",{className:\"te", "p-blur-sm px-4 py-1.5 rounded-lg border border-red-500/50 inline-flex flex-col items-center\",style:{", "p-blur-sm px-4 py-1.5 rounded-lg border border-red-500/50 inline-block\",children:(0,_t.jsxs)(\"p\",{cl"]
+  PATTERN border-yellow count=2 samples=["\"from-yellow-600 to-yellow-800\",border:\"border-yellow-700/40\"}].map(e=>{const t=Kt.filter(t=>(t.spor", "h-10 rounded-xl bg-yellow-500/15 border border-yellow-500/25 flex items-center justify-center text-l"]
+  HEX_LITERALS=['#000000', '#080f0c', '#0a1612', '#0b0b0f', '#0b1020', '#0b1220', '#0f0f13', '#0f2218', '#10b981', '#141820', '#15151a', '#1a1f2e', '#1a3a2a', '#1d1d24', '#22222a', '#33333d', '#3a3a44', '#4a4a55', '#64748b', '#7c6a5c', '#94a3b8', '#a89684', '#b50000', '#e8dccf', '#ef4444', '#f0e4d8', '#f1f4f8', '#f87171', '#fbbf24', '#fca5a5', '#fecaca', '#ff6a00', '#ff7a00', '#ff8a33', '#fff6ec', '#fff8f0', '#ffffff']
+JS src/main/assets/satair_web/satair_web/static/js/main.8230c3b6.js size=753361
+  purple: 5
+  violet: 0
+  fuchsia: 0
+  indigo: 2
+  red-: 34
+  rose: 3
+  amber: 2
+  yellow: 9
+  orange: 3
+  blue-: 119
+  cyan: 0
+  green-: 33
+  emerald: 0
+  PATTERN bg-purple count=3 samples=["ition-all \".concat(\"entertainment\"===k?\"bg-purple-500 text-white\":\"bg-gray-800 text-gray-400\"),child", "(\"div\",{className:\"w-10 h-10 rounded-xl bg-purple-500/15 border border-purple-500/25 flex items-cent", "(\"div\",{className:\"w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center\",children:"]
+  PATTERN bg-red count=14 samples=["sName:\"flex items-center justify-center bg-red-500/20 px-3 py-1.5 rounded-lg border border-red-500/5", "n\",{className:\"w-1.5 h-1.5 rounded-full bg-red-500\"}),\"\\u0645\\u0628\\u0627\\u0634\\u0631\"]})}):\"ft\"===n", "(\"div\",{\"data-mstate\":\"live\",className:\"bg-red-500/20 backdrop-blur-sm px-4 py-1.5 rounded-lg border"]
+  PATTERN bg-amber count=1 samples=["(\"div\",{className:\"w-10 h-10 rounded-xl bg-amber-500/10 flex items-center justify-center\",children:("]
+  PATTERN bg-yellow count=3 samples=["(\"div\",{className:\"w-10 h-10 rounded-xl bg-yellow-500/15 border border-yellow-500/25 flex items-cent", ":\"text-yellow-500 text-[10px] font-bold bg-yellow-500/10 px-2 py-1 rounded-lg\",children:\"\\u0642\\u063", ":\"text-yellow-500 text-[10px] font-bold bg-yellow-500/10 px-2 py-1 rounded-lg\",children:\"\\u0642\\u063"]
+  PATTERN text-purple count=1 samples=[",children:(0,_t.jsx)(\"span\",{className:\"text-purple-400 text-xs font-bold\",children:\"\\u0625\\u062f\\u0"]
+  PATTERN text-red count=16 samples=[",children:(0,_t.jsxs)(\"div\",{className:\"text-red-500 font-bold animate-pulse flex items-center justi", "k\",children:(0,_t.jsxs)(\"p\",{className:\"text-red-400 text-sm font-bold animate-pulse flex items-cent", "h-3.5 \".concat(e.free?\"text-green-400\":\"text-red-400\"),fill:\"none\",stroke:\"currentColor\",viewBox:\"0 "]
+  PATTERN text-amber count=1 samples=[",children:(0,_t.jsx)(\"span\",{className:\"text-amber-400 text-xs font-bold\",children:\"\\u0625\\u062f\\u06"]
+  PATTERN text-yellow count=2 samples=["633\"})]}),(0,_t.jsx)(\"span\",{className:\"text-yellow-500 text-[10px] font-bold bg-yellow-500/10 px-2 ", "629\"})]}),(0,_t.jsx)(\"span\",{className:\"text-yellow-500 text-[10px] font-bold bg-yellow-500/10 px-2 "]
+  PATTERN border-purple count=1 samples=["h-10 rounded-xl bg-purple-500/15 border border-purple-500/25 flex items-center justify-center text-l"]
+  PATTERN border-red count=3 samples=["ed-500/20 px-3 py-1.5 rounded-lg border border-red-500/50\",children:(0,_t.jsxs)(\"div\",{className:\"te", "p-blur-sm px-4 py-1.5 rounded-lg border border-red-500/50 inline-flex flex-col items-center\",style:{", "p-blur-sm px-4 py-1.5 rounded-lg border border-red-500/50 inline-block\",children:(0,_t.jsxs)(\"p\",{cl"]
+  PATTERN border-yellow count=2 samples=["\"from-yellow-600 to-yellow-800\",border:\"border-yellow-700/40\"}].map(e=>{const t=Kt.filter(t=>(t.spor", "h-10 rounded-xl bg-yellow-500/15 border border-yellow-500/25 flex items-center justify-center text-l"]
+  HEX_LITERALS=['#000000', '#080f0c', '#0a1612', '#0b0b0f', '#0b1020', '#0b1220', '#0f0f13', '#0f2218', '#10b981', '#141820', '#15151a', '#1a1f2e', '#1a3a2a', '#1d1d24', '#22222a', '#33333d', '#3a3a44', '#4a4a55', '#64748b', '#7c6a5c', '#94a3b8', '#a89684', '#b50000', '#e8dccf', '#ef4444', '#f0e4d8', '#f1f4f8', '#f87171', '#fbbf24', '#fca5a5', '#fecaca', '#ff6a00', '#ff7a00', '#ff8a33', '#fff6ec', '#fff8f0', '#ffffff']
+== SECTION H: build files ==
+--- build.gradle ---
+plugins {
+    id 'com.android.application' version '8.5.2'
+}
+
+android {
+    namespace 'cc.vulpfm.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'cc.vulpfm.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 175
+        versionName "1.6.16"
+        resourceConfigurations += ['ar', 'en']
+    }
+    signingConfigs {
+        release {
+            if (System.getenv('KEYSTORE_FILE') != null) {
+                storeFile file(System.getenv('KEYSTORE_FILE'))
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (System.getenv('KEYSTORE_FILE') != null) signingConfig signingConfigs.release
+        }
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    testOptions { unitTests.includeAndroidResources = true }
+}
+
+dependencies {
+    implementation 'androidx.media3:media3-exoplayer:1.3.1'
+    // 1.40: HLS (.m3u8) stations need this module; without it ExoPlayer throws
+    // IllegalStateException from setMediaItem and the app closes on play.
+    implementation 'androidx.media3:media3-exoplayer-hls:1.3.1'
+    implementation 'androidx.media3:media3-ui:1.3.1'
+    implementation 'androidx.media3:media3-session:1.3.1'
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.media:media:1.7.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+}
+
+tasks.withType(Test).configureEach {
+    maxHeapSize = '550m'
+    systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+    if (project.findProperty('previewDir')) systemProperty 'previewDir', project.property('previewDir')
+}
+
+--- settings.gradle ---
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+rootProject.name = 'foxFM'
+
+--- gradle.properties ---
+org.gradle.jvmargs=-Xmx3g -Dfile.encoding=UTF-8
+org.gradle.parallel=true
+org.gradle.caching=true
+android.useAndroidX=true
+android.enableJetifier=false
+android.nonTransitiveRClass=false
+
+== SECTION I: root files ==
+.git/ (dir)
+.github/ (dir)
+build.gradle 2104
+gradle.properties 185
+keystore.b64 5748
+proguard-rules.pro 378
+sat-air-paths.txt 202382
+settings.gradle 307
+src/ (dir)
+src.tar.gz 7014316
+tools/ (dir)
