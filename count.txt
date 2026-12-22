@@ -1,3 +1,0 @@
-files=2577
-bytes=19815077
-webp_assets=2422
