@@ -1,0 +1,153 @@
+name: R2 fix (foxfm bucket)
+
+on:
+  workflow_dispatch:
+    inputs:
+      write_latest:
+        description: "Write latest.json (1.5.73) to R2. Only after explicit user approval."
+        required: false
+        default: "false"
+      copy_assets:
+        description: "Copy satair/ and teams/ objects to assets/"
+        required: false
+        default: "true"
+
+permissions:
+  contents: read
+
+env:
+  AWS_ACCESS_KEY_ID: eaa854a2809098f24eee785f93d6d143
+  AWS_SECRET_ACCESS_KEY: ee3859eb973b40662a9a7c249d737728f3975977fbc23f5573201a401e651093
+  AWS_DEFAULT_REGION: auto
+  ENDPOINT: https://65ace9049c078671602efa0f3a2d573e.r2.cloudflarestorage.com
+  B: s3://foxfm
+  OLD: https://pub-01ffc6064b9b435aa726a53a561a6f53.r2.dev
+  NEW: https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev
+
+jobs:
+  r2fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: 0. Info
+        run: |
+          aws --version
+          echo "write_latest=${{ inputs.write_latest }} copy_assets=${{ inputs.copy_assets }}"
+
+      - name: 1. Download schedule.json
+        run: aws --endpoint-url "$ENDPOINT" s3 cp "$B/schedule.json" schedule.json --only-show-errors
+
+      - name: 2. Counts before rewrite
+        run: |
+          echo "SIZE_BYTES_BEFORE: $(wc -c < schedule.json)"
+          echo "BEFORE_cdn_jsdelivr: $(grep -o 'cdn.jsdelivr.net' schedule.json | wc -l)"
+          echo "BEFORE_any_jsdelivr: $(grep -oE '(cdn|fastly|gcore)\.jsdelivr\.net' schedule.json | wc -l)"
+          echo "BEFORE_raw_githubusercontent: $(grep -o 'raw.githubusercontent.com' schedule.json | wc -l)"
+          echo "BEFORE_new_r2: $(grep -o "$NEW" schedule.json | wc -l)"
+          echo "BEFORE_old_pub_01ffc: $(grep -o 'pub-01ffc6064b9b435aa726a53a561a6f53.r2.dev' schedule.json | wc -l)"
+
+      - name: 2b. Rewrite domains to new R2
+        run: |
+          set -euo pipefail
+          sed -E -i \
+            -e "s#https?://(cdn|fastly|gcore)\.jsdelivr\.net/gh/aymana1993-dev/foxFM-updates@[A-Za-z0-9._-]+/#$NEW/#g" \
+            -e "s#https?://raw\.githubusercontent\.com/aymana1993-dev/foxFM-updates/(main|master)/#$NEW/#g" \
+            schedule.json
+          python3 -c "import json;d=json.load(open('schedule.json',encoding='utf-8'));print('JSON_OK matches=',len(d.get('matches',[])))"
+          echo "AFTER_cdn_jsdelivr: $(grep -o 'cdn.jsdelivr.net' schedule.json | wc -l)"
+          echo "AFTER_any_jsdelivr: $(grep -oE '(cdn|fastly|gcore)\.jsdelivr\.net' schedule.json | wc -l)"
+          echo "AFTER_raw_githubusercontent: $(grep -o 'raw.githubusercontent.com' schedule.json | wc -l)"
+          echo "AFTER_new_r2: $(grep -o "$NEW" schedule.json | wc -l)"
+          echo "AFTER_old_pub_01ffc: $(grep -o 'pub-01ffc6064b9b435aa726a53a561a6f53.r2.dev' schedule.json | wc -l)"
+          echo "SIZE_BYTES_AFTER: $(wc -c < schedule.json)"
+          test "$(grep -o 'cdn.jsdelivr.net' schedule.json | wc -l)" -eq 0
+
+      - name: 3. Upload schedule.json
+        run: aws --endpoint-url "$ENDPOINT" s3 cp schedule.json "$B/schedule.json" --content-type "application/json" --only-show-errors
+
+      - name: 4. Write latest.json (gated)
+        if: ${{ inputs.write_latest == 'true' }}
+        run: |
+          set -euo pipefail
+          cat > latest.json <<'EOF'
+          {
+            "versionCode": 132,
+            "versionName": "1.5.73",
+            "apk": "https://github.com/aymana1993-dev/foxFM-updates/releases/download/v1.5.73/FoxFM-1.5.73.apk",
+            "size": 2818931,
+            "sha256": "a07e9ac0d8f68b81f8aa732d24919dd662d1e1ca45bb6ad8b9a1eae4776d33f9",
+            "notes": "Fox FM 1.5.73: إزالة سطر مصدر EPG من الواجهة، وشعارات القنوات الحقيقية في بطاقات دليل EPG."
+          }
+          EOF
+          python3 -c "import json;json.load(open('latest.json',encoding='utf-8'));print('LATEST_JSON_OK')"
+          aws --endpoint-url "$ENDPOINT" s3 cp latest.json "$B/latest.json" --content-type "application/json" --only-show-errors
+
+      - name: 4b. latest.json skipped
+        if: ${{ inputs.write_latest != 'true' }}
+        run: echo "latest.json NOT written (write_latest=${{ inputs.write_latest }}) - waiting for explicit user approval"
+
+      - name: 5. Copy satair/ and teams/ objects into assets/
+        if: ${{ inputs.copy_assets == 'true' }}
+        run: |
+          set -uo pipefail
+          export LC_ALL=C
+          mkdir -p keys out
+          cat > copy_one.sh <<'EOS'
+          #!/usr/bin/env bash
+          set -euo pipefail
+          key="$1"
+          url="$OLD/$key"
+          h=$(printf '%s' "$url" | sha1sum | cut -d' ' -f1)
+          base="${key##*/}"
+          if [[ "$base" == *.* ]]; then dest="assets/${h}.${base##*.}"; else dest="assets/${h}"; fi
+          aws --endpoint-url "$ENDPOINT" s3 cp "$B/$key" "$B/$dest" --only-show-errors --no-progress
+          printf '%s\t%s\t%s\n' "$key" "$dest" "$url"
+          EOS
+          chmod +x copy_one.sh
+          for prefix in satair/ teams/; do
+            name="${prefix%/}"
+            aws --endpoint-url "$ENDPOINT" s3api list-objects-v2 --bucket foxfm --prefix "$prefix" --query 'Contents[].Key' --output text | tr '\t' '\n' | grep -v '^None$' | grep -v '^$' | sort -u > "keys/${name}.txt"
+            total=$(wc -l < "keys/${name}.txt")
+            echo "KEYS_${name}: $total"
+            : > "out/${name}.ok"
+            : > "out/${name}.err"
+            if [ "$total" -gt 0 ]; then
+              xargs -d '\n' -P16 -n1 ./copy_one.sh < "keys/${name}.txt" > "out/${name}.ok" 2> "out/${name}.err"
+              echo "XARGS_${name}_EXIT: $?"
+            fi
+            echo "COPIED_${name}: $(wc -l < out/${name}.ok)"
+            echo "ERRORS_${name}: $(wc -l < out/${name}.err)"
+            if [ -s "out/${name}.err" ]; then echo "--- first ${name} errors:"; head -20 "out/${name}.err"; fi
+            echo "--- sample ${name} (key -> dest):"
+            head -3 "out/${name}.ok" | cut -f1,2
+          done
+          echo "TOTAL_COPIED: $(( $(wc -l < out/satair.ok) + $(wc -l < out/teams.ok) ))"
+
+      - name: 6. Verify public URLs
+        run: |
+          set -u
+          export LC_ALL=C
+          PUB="$NEW"
+          curl -s -o probe_latest.json -w 'HTTP_latest_json: %{http_code}\n' "$PUB/latest.json"
+          echo "HEAD_latest_json: $(head -c 200 probe_latest.json)"
+          curl -s -o /dev/null -w 'HTTP_schedule_json: %{http_code}\n' "$PUB/schedule.json"
+          echo "--- 3 assets referenced in schedule.json:"
+          grep -oE "$NEW/assets/[A-Za-z0-9._-]+" schedule.json | sort -u | head -3 > ref3.txt
+          while IFS= read -r u; do
+            if [ -n "$u" ]; then curl -s -o /dev/null -w "HTTP_ref %{http_code} $u\n" "$u"; fi
+          done < ref3.txt
+          echo "--- copied assets sample (1 per prefix):"
+          for f in out/satair.ok out/teams.ok; do
+            if [ -s "$f" ]; then
+              d=$(head -1 "$f" | cut -f2)
+              curl -s -o /dev/null -w "HTTP_copied %{http_code} $PUB/$d\n" "$PUB/$d"
+            fi
+          done
+          echo "--- coverage of schedule.json assets in bucket:"
+          aws --endpoint-url "$ENDPOINT" s3api list-objects-v2 --bucket foxfm --prefix assets/ --query 'Contents[].Key' --output text | tr '\t' '\n' | grep -v '^None$' | grep -v '^$' | sort -u > assets_keys.txt
+          echo "ASSETS_IN_BUCKET: $(wc -l < assets_keys.txt)"
+          grep -oE "$NEW/assets/[A-Za-z0-9._-]+" schedule.json | sed "s#$NEW/##" | sort -u > ref_assets.txt
+          echo "ASSETS_REFERENCED_IN_SCHEDULE: $(wc -l < ref_assets.txt)"
+          missing=$(comm -23 ref_assets.txt assets_keys.txt | wc -l)
+          echo "ASSETS_MISSING: $missing"
+          if [ "$missing" -gt 0 ]; then comm -23 ref_assets.txt assets_keys.txt | head -10 | sed 's/^/MISSING /'; fi
