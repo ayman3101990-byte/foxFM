@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📡 جلب القنوات الناقلة - سطير</title>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+    body{background:linear-gradient(135deg,#0f172a,#1e293b);min-height:100vh;color:#fff;padding:20px}
+    .wrap{max-width:900px;margin:0 auto}
+    .hdr{text-align:center;margin-bottom:28px}
+    .hdr h1{font-size:26px;font-weight:800;background:linear-gradient(135deg,#a78bfa,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hdr p{color:#94a3b8;font-size:13px;margin-top:6px;line-height:1.6}
+    .card{background:rgba(30,41,59,0.75);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:24px;margin-bottom:20px}
+    .card h2{font-size:17px;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+    .fg{margin-bottom:16px}
+    .fg>label{display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
+    input[type=date],input[type=text]{width:100%;background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:#fff;font-size:14px;outline:0}
+    input:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,0.12)}
+    .btn{border:none;color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:7px}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .btn-purple{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 4px 14px rgba(139,92,246,0.35)}
+    .btn-green{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 4px 14px rgba(16,185,129,0.35)}
+    .btn-ghost{background:rgba(100,116,139,0.15);box-shadow:none}
+    .st{padding:14px 20px;border-radius:10px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px}
+    .st.info{background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);color:#a78bfa}
+    .st.ok{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);color:#22c55e}
+    .st.err{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);color:#ef4444}
+    .st.warn{background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.25);color:#facc15}
+    .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .pill{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;transition:.15s;border:1px solid rgba(255,255,255,0.08);background:rgba(15,23,42,0.5)}
+    .pill:hover{background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.3)}
+    .pill.hi{background:rgba(139,92,246,0.15);border-color:rgba(139,92,246,0.35)}
+    .pill input{width:14px;height:14px;cursor:pointer}
+    .mlist{display:grid;gap:8px}
+    .mcard{padding:14px 16px;background:rgba(15,23,42,0.5);border:1px solid rgba(255,255,255,0.06);border-radius:12px}
+    .mcard .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .mcard .teams{font-weight:700;font-size:14px;flex:1;min-width:200px}
+    .mcard .time{color:#a78bfa;font-size:13px;font-weight:700}
+    .mcard .chs{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
+    .chtag{display:inline-block;padding:3px 8px;border-radius:5px;font-size:10px;font-weight:600}
+    .chtag.new{background:rgba(16,185,129,0.12);color:#6ee7b7;border:1px solid rgba(16,185,129,0.2)}
+    .chtag.old{background:rgba(100,116,139,0.1);color:#94a3b8;border:1px solid rgba(100,116,139,0.15)}
+    .pbar{height:6px;background:rgba(15,23,42,0.8);border-radius:3px;overflow:hidden;margin:10px 0}
+    .pbar .fill{height:100%;background:linear-gradient(90deg,#8b5cf6,#10b981);border-radius:3px;transition:width .3s}
+    .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700}
+    .badge.found{background:rgba(16,185,129,0.15);color:#22c55e}
+    .badge.miss{background:rgba(239,68,68,0.1);color:#f87171}
+    .acts{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+    .grp{margin-bottom:16px}
+    .grp-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:8px 12px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.15);border-radius:10px}
+    .grp-hdr .name{font-weight:700;font-size:14px;flex:1}
+    .grp-hdr .cnt{font-size:12px;color:#a78bfa;font-weight:600}
+    .dbg{margin-top:14px;padding:14px;background:rgba(0,0,0,0.4);border:1px solid rgba(139,92,246,0.15);border-radius:10px;font-size:11px;max-height:500px;overflow-y:auto;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;color:#94a3b8;font-family:'Courier New',monospace;line-height:1.5}
+    .dbg .ok{color:#22c55e} .dbg .er{color:#ef4444} .dbg .hl{color:#facc15} .dbg .inf{color:#60a5fa}
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hdr">
+    <h1>📡 جلب القنوات الناقلة</h1>
+    <p>جيب المباريات من Firebase → دور عليها في LiveSoccerTV → حدّث القنوات</p>
+  </div>
+
+  <!-- Settings -->
+  <div class="card" style="border-color:rgba(139,92,246,0.2)">
+    <h2>⚙️ الإعدادات</h2>
+    <div class="fg"><label>التاريخ</label><input type="date" id="dateInput"></div>
+    <div class="fg">
+      <label>الدول <span style="font-size:11px;color:#94a3b8;margin-right:8px">— حزم سريعة:</span>
+        <button class="btn btn-ghost" onclick="selectGroup('mena')" style="font-size:11px;padding:4px 12px;margin:0 3px">🌍 MENA</button>
+        <button class="btn btn-ghost" onclick="selectGroup('euro')" style="font-size:11px;padding:4px 12px;margin:0 3px">🇪🇺 أوروبا</button>
+        <button class="btn btn-ghost" onclick="selectGroup('asia')" style="font-size:11px;padding:4px 12px;margin:0 3px">🌏 آسيا</button>
+        <button class="btn btn-ghost" onclick="selectGroup('africa')" style="font-size:11px;padding:4px 12px;margin:0 3px">🌍 أفريقيا</button>
+        <button class="btn btn-ghost" onclick="selectGroup('americas')" style="font-size:11px;padding:4px 12px;margin:0 3px">🌎 أمريكا</button>
+        <button class="btn btn-ghost" onclick="selectGroup('all')" style="font-size:11px;padding:4px 12px;margin:0 3px">✅ الكل</button>
+        <button class="btn btn-ghost" onclick="selectGroup('none')" style="font-size:11px;padding:4px 12px;margin:0 3px">❌ لا شيء</button>
+      </label>
+      <!-- MENA -->
+      <div class="pills">
+        <label class="pill hi"><input type="checkbox" class="lc" data-group="mena" value="Egypt" checked> 🇪🇬 مصر</label>
+        <label class="pill hi"><input type="checkbox" class="lc" data-group="mena" value="Saudi Arabia" checked> 🇸🇦 السعودية</label>
+        <label class="pill hi"><input type="checkbox" class="lc" data-group="mena" value="Israel" checked> 🇮🇱 إسرائيل</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="United Arab Emirates"> 🇦🇪 الإمارات</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Qatar"> 🇶🇦 قطر</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Algeria"> 🇩🇿 الجزائر</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Morocco"> 🇲🇦 المغرب</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Tunisia"> 🇹🇳 تونس</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Iraq"> 🇮🇶 العراق</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Kuwait"> 🇰🇼 الكويت</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Jordan"> 🇯🇴 الأردن</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Lebanon"> 🇱🇧 لبنان</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Oman"> 🇴🇲 عُمان</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Bahrain"> 🇧🇭 البحرين</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Libya"> 🇱🇾 ليبيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Syria"> 🇸🇾 سوريا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Palestine"> 🇵🇸 فلسطين</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Yemen"> 🇾🇪 اليمن</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Sudan"> 🇸🇩 السودان</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Iran"> 🇮🇷 إيران</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="mena" value="Turkey"> 🇹🇷 تركيا</label>
+      </div>
+      <!-- EUROPE -->
+      <div class="pills" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(100,116,139,0.15)">
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="United Kingdom"> 🇬🇧 بريطانيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="France"> 🇫🇷 فرنسا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Germany"> 🇩🇪 ألمانيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Spain"> 🇪🇸 إسبانيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Italy"> 🇮🇹 إيطاليا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Portugal"> 🇵🇹 البرتغال</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Netherlands"> 🇳🇱 هولندا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Belgium"> 🇧🇪 بلجيكا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Sweden"> 🇸🇪 السويد</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Norway"> 🇳🇴 النرويج</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Denmark"> 🇩🇰 الدنمارك</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Switzerland"> 🇨🇭 سويسرا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Austria"> 🇦🇹 النمسا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Poland"> 🇵🇱 بولندا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Greece"> 🇬🇷 اليونان</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Russia"> 🇷🇺 روسيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Ukraine"> 🇺🇦 أوكرانيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Romania"> 🇷🇴 رومانيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Czech Republic"> 🇨🇿 التشيك</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Croatia"> 🇭🇷 كرواتيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Serbia"> 🇷🇸 صربيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Hungary"> 🇭🇺 المجر</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Bulgaria"> 🇧🇬 بلغاريا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Albania"> 🇦🇱 ألبانيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Azerbaijan"> 🇦🇿 أذربيجان</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Scotland"> 🏴 اسكتلندا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Ireland"> 🇮🇪 أيرلندا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Finland"> 🇫🇮 فنلندا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Iceland"> 🇮🇸 أيسلندا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Georgia"> 🇬🇪 جورجيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Bosnia and Herzegovina"> 🇧🇦 البوسنة</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Slovenia"> 🇸🇮 سلوفينيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Slovakia"> 🇸🇰 سلوفاكيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="euro" value="Cyprus"> 🇨🇾 قبرص</label>
+      </div>
+      <!-- ASIA -->
+      <div class="pills" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(100,116,139,0.15)">
+        <label class="pill"><input type="checkbox" class="lc" data-group="asia" value="India"> 🇮🇳 الهند</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="asia" value="Japan"> 🇯🇵 اليابان</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="asia" value="South Korea"> 🇰🇷 كوريا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="asia" value="China"> 🇨🇳 الصين</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="asia" value="Thailand"> 🇹🇭 تايلاند</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="asia" value="Indonesia"> 🇮🇩 إندونيسيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="asia" value="Malaysia"> 🇲🇾 ماليزيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="asia" value="Singapore"> 🇸🇬 سنغافورة</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="asia" value="Australia"> 🇦🇺 أستراليا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="asia" value="New Zealand"> 🇳🇿 نيوزيلندا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="asia" value="Pakistan"> 🇵🇰 باكستان</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="asia" value="Philippines"> 🇵🇭 الفلبين</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="asia" value="Vietnam"> 🇻🇳 فيتنام</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="asia" value="Uzbekistan"> 🇺🇿 أوزبكستان</label>
+      </div>
+      <!-- AFRICA -->
+      <div class="pills" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(100,116,139,0.15)">
+        <label class="pill"><input type="checkbox" class="lc" data-group="africa" value="South Africa"> 🇿🇦 جنوب أفريقيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="africa" value="Nigeria"> 🇳🇬 نيجيريا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="africa" value="Ghana"> 🇬🇭 غانا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="africa" value="Cameroon"> 🇨🇲 الكاميرون</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="africa" value="Kenya"> 🇰🇪 كينيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="africa" value="Senegal"> 🇸🇳 السنغال</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="africa" value="Ivory Coast"> 🇨🇮 ساحل العاج</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="africa" value="Ethiopia"> 🇪🇹 إثيوبيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="africa" value="Tanzania"> 🇹🇿 تنزانيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="africa" value="Uganda"> 🇺🇬 أوغندا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="africa" value="Mozambique"> 🇲🇿 موزمبيق</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="africa" value="Angola"> 🇦🇴 أنغولا</label>
+      </div>
+      <!-- AMERICAS -->
+      <div class="pills" style="margin-top:6px;padding-top:6px;border-top:1px solid rgba(100,116,139,0.15)">
+        <label class="pill"><input type="checkbox" class="lc" data-group="americas" value="United States"> 🇺🇸 أمريكا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="americas" value="Canada"> 🇨🇦 كندا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="americas" value="Mexico"> 🇲🇽 المكسيك</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="americas" value="Brazil"> 🇧🇷 البرازيل</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="americas" value="Argentina"> 🇦🇷 الأرجنتين</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="americas" value="Colombia"> 🇨🇴 كولومبيا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="americas" value="Chile"> 🇨🇱 تشيلي</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="americas" value="Peru"> 🇵🇪 بيرو</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="americas" value="Ecuador"> 🇪🇨 الإكوادور</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="americas" value="Venezuela"> 🇻🇪 فنزويلا</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="americas" value="Uruguay"> 🇺🇾 أوروغواي</label>
+        <label class="pill"><input type="checkbox" class="lc" data-group="americas" value="Paraguay"> 🇵🇾 باراغواي</label>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn btn-purple" onclick="loadMatches()">📥 جيب المباريات</button>
+      <button class="btn btn-ghost" onclick="runDebug()" style="font-size:12px">🧪 تست الاتصال</button>
+      <button class="btn btn-ghost" onclick="debugFirebase()" style="font-size:12px">🔍 Debug Firebase</button>
+      <button class="btn btn-ghost" onclick="verifyChannels()" style="font-size:12px">✅ تحقق من القنوات</button>
+    </div>
+  </div>
+
+  <div id="status"></div>
+  <div id="debugBox" class="dbg" style="display:none"></div>
+
+  <!-- Matches -->
+  <div class="card" id="matchesCard" style="display:none">
+    <h2>⚽ المباريات <span id="matchCount" style="font-weight:400;font-size:13px;color:#a78bfa"></span></h2>
+    <div id="matchesList" class="mlist"></div>
+    <div class="acts">
+      <button class="btn btn-green" onclick="fetchAllChannels()">📡 جلب القنوات لكل المباريات</button>
+    </div>
+  </div>
+
+  <!-- Progress -->
+  <div class="card" id="progressCard" style="display:none">
+    <h2>📊 النتائج</h2>
+    <div id="progress"></div>
+  </div>
+
+</div>
+
+<script>
+firebase.initializeApp({
+  apiKey:"AIzaSyCwNuRAtzHoXmPbkGELobjs4yucml2h8yo",authDomain:"satair-6983b.firebaseapp.com",
+  projectId:"satair-6983b",storageBucket:"satair-6983b.firebasestorage.app",
+  messagingSenderId:"127845839253",appId:"1:127845839253:web:b2578d14fe9626a896469c"
+});
+const db = firebase.firestore();
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('dateInput').value = today;
+document.querySelectorAll('.pill').forEach(p => {
+  const cb = p.querySelector('input');
+  cb.addEventListener('change', () => p.classList.toggle('hi', cb.checked));
+});
+
+function showStatus(msg, type='info') { document.getElementById('status').innerHTML = `<div class="st ${type}">${msg}</div>`; }
+function getCountries() { return Array.from(document.querySelectorAll('.lc:checked')).map(c => c.value); }
+
+function selectGroup(group) {
+  const all = document.querySelectorAll('.lc');
+  if (group === 'all') {
+    all.forEach(c => { c.checked = true; c.closest('.pill').classList.add('hi'); });
+  } else if (group === 'none') {
+    all.forEach(c => { c.checked = false; c.closest('.pill').classList.remove('hi'); });
+  } else {
+    all.forEach(c => { c.checked = false; c.closest('.pill').classList.remove('hi'); });
+    document.querySelectorAll(`.lc[data-group="${group}"]`).forEach(c => { c.checked = true; c.closest('.pill').classList.add('hi'); });
+  }
+}
+
+// Auto-toggle pill highlight on manual click
+document.addEventListener('change', e => {
+  if (e.target.classList.contains('lc')) {
+    e.target.closest('.pill').classList.toggle('hi', e.target.checked);
+  }
+});
+
+// ============ AR→EN DICTIONARY ============
+const AR_EN = {
+  'الأهلي':'al ahly','الزمالك':'zamalek','بيراميدز':'pyramids','فيوتشر':'future fc',
+  'الإسماعيلي':'ismaily','المصري':'al masry','إنبي':'enppi','سموحة':'smouha',
+  'مودرن سبورت':'modern sport','مودرن فيوتشر':'modern future fc',
+  'كهرباء الإسماعيلية':'al kahrabaa','كهرباء':'al kahrabaa',
+  'البنك الأهلي':'national bank of egypt','البنك الاهلي':'national bank of egypt',
+  'الاتحاد السكندري':'al ittihad alexandria','اتحاد السكندرية':'al ittihad alexandria',
+  'المقاولون العرب':'arab contractors','حرس الحدود':'haras el hodoud',
+  'بلدية المحلة':'baladiyyat al mahallah','غزل المحلة':'ghazl el mahallah',
+  'فاركو':'pharco','سيراميكا كليوباترا':'ceramica cleopatra','سيراميكا':'ceramica cleopatra',
+  'طلائع الجيش':'tala al jaish','الداخلية':'el dakhleya','بتروجت':'petrojet',
+  'الجونة':'el gouna','أسوان':'aswan','الحدود':'haras el hodoud',
+  'إيسترن كومباني':'eastern company','زد اف سي':'zed fc','زد':'zed fc',
+  'فاركو':'pharco','الجونة':'el gouna','زد':'zed fc',
+  'الهلال':'al hilal','النصر':'al nassr','الاتحاد':'al ittihad',
+  'الشباب':'al shabab','الفتح':'al fateh','التعاون':'al taawoun',
+  'ضمك':'damac','الاتفاق':'al ettifaq','الأخدود':'al akhdoud','الفيحاء':'al fayha',
+  'ليفربول':'liverpool','مانشستر سيتي':'manchester city',
+  'أرسنال':'arsenal','تشيلسي':'chelsea','مانشستر يونايتد':'manchester united',
+  'توتنهام':'tottenham hotspur','نيوكاسل':'newcastle united',
+  'أستون فيلا':'aston villa','برايتون':'brighton and hove albion',
+  'وست هام':'west ham united','بورنموث':'bournemouth',
+  'كريستال بالاس':'crystal palace','فولهام':'fulham','برنتفورد':'brentford',
+  'إيفرتون':'everton','وولفرهامبتون':'wolverhampton wanderers',
+  'نوتنغهام فورست':'nottingham forest','ليستر سيتي':'leicester city',
+  'ساوثهامبتون':'southampton','إيبسويتش تاون':'ipswich town',
+  'ليدز يونايتد':'leeds united','سندرلاند':'sunderland','بيرنلي':'burnley',
+  'ريال مدريد':'real madrid','برشلونة':'barcelona','أتلتيكو مدريد':'atletico madrid',
+  'إشبيلية':'sevilla','ريال سوسيداد':'real sociedad','ريال بيتيس':'real betis',
+  'فياريال':'villarreal','أتلتيك بيلباو':'athletic bilbao','فالنسيا':'valencia',
+  'أوساسونا':'osasuna','سيلتا فيغو':'celta vigo','خيتافي':'getafe',
+  'مايوركا':'mallorca','جيرونا':'girona','رايو فاييكانو':'rayo vallecano',
+  'لاس بالماس':'las palmas','إسبانيول':'espanyol','ريال أوفييدو':'real oviedo','إلتشي':'elche',
+  'بايرن ميونخ':'bayern munich','بوروسيا دورتموند':'borussia dortmund',
+  'باير ليفركوزن':'bayer leverkusen','لايبزيج':'rb leipzig',
+  'فرانكفورت':'eintracht frankfurt','فولفسبورج':'wolfsburg','فرايبورج':'freiburg',
+  'هوفنهايم':'hoffenheim','فيردر بريمن':'werder bremen','يونيون برلين':'union berlin',
+  'ماينز':'mainz 05','شتوتجارت':'stuttgart','بوخوم':'bochum','سانت باولي':'st pauli',
+  'يوفنتوس':'juventus','إنتر ميلان':'inter','ميلان':'ac milan','نابولي':'napoli',
+  'روما':'as roma','لاتسيو':'lazio','أتالانتا':'atalanta','فيورنتينا':'fiorentina',
+  'بولونيا':'bologna','تورينو':'torino','أودينيزي':'udinese','جنوى':'genoa',
+  'إمبولي':'empoli','بارما':'parma','كومو':'como','ليتشي':'lecce',
+  'كالياري':'cagliari','كريمونيسي':'cremonese','مونزا':'monza','فينيزيا':'venezia',
+  'فيرونا':'hellas verona','ساليرنيتانا':'salernitana','سبيزيا':'spezia',
+  'ساسولو':'sassuolo','فروزينوني':'frosinone','سمبدوريا':'sampdoria',
+  'باريس سان جيرمان':'paris saint-germain','مارسيليا':'marseille','موناكو':'monaco',
+  'ليل':'lille','ليون':'lyon','نيس':'nice','لانس':'lens','رين':'rennes',
+  'تولوز':'toulouse','نانت':'nantes','مونبلييه':'montpellier','ريمس':'reims',
+  'بنفيكا':'benfica','بورتو':'porto','سبورتينج لشبونة':'sporting cp','براغا':'braga',
+  'فيتوريا جيماريش':'vitoria de guimaraes','إستوريل برايا':'estoril',
+  'توندلا':'tondela','جل فيستي':'gil vicente','موريرينسي':'moreirense',
+  'إستريلا':'estrela amadora','سانتا كلارا':'santa clara','أروكا':'arouca',
+  'كازا بيا':'casa pia','فاماليساو':'famalicao','ناسيونال':'nacional','بواتينجوز':'boavista',
+  'غلطة سراي':'galatasaray','فنربخشه':'fenerbahce','فنربخشة':'fenerbahce',
+  'بشكتاش':'besiktas','طرابزون سبور':'trabzonspor','قاسم باشا':'kasimpasa','قاسمباشا':'kasimpasa',
+  'فاتح كاراجومروك':'fatih karagumruk','كاراجومروك':'fatih karagumruk',
+  'غازي عنتاب':'gaziantep','جازي عنتاب':'gaziantep',
+  'أنطاليا سبور':'antalyaspor','أنطاليا':'antalyaspor',
+  'قونيا سبور':'konyaspor','قيصري سبور':'kayserispor',
+  'سيفاس سبور':'sivasspor','هاتاي سبور':'hatayspor',
+  'ألانيا سبور':'alanyaspor','أضنة سبور':'adana demirspor',
+  'باشاك شهير':'istanbul basaksehir','باشاكشهير':'istanbul basaksehir',
+  'بندق سبور':'pendikspor','إيوب سبور':'eyupspor','بودروم سبور':'bodrumspor',
+  'ساكاريا سبور':'sakaryaspor','غوزتبه':'goztepe',
+  'غازي عنتاب':'gaziantep fk','غازي عنتاب بي.بي.كي':'gaziantep fk',
+  'جنتشاربيرليجي':'genclerbirligi','باشاك شهير':'istanbul basaksehir',
+  'سامسون سبور':'samsunspor','ألانيا سبور':'alanyaspor','قونيا سبور':'konyaspor',
+  'أنطاليا سبور':'antalyaspor','سيفاس سبور':'sivasspor','قايصري سبور':'kayserispor',
+  'أيوب سبور':'eyupspor','بودروم سبور':'bodrumspor','بندك سبور':'pendikspor',
+  'أياكس':'ajax','آيندهوفن':'psv eindhoven','فينورد':'feyenoord',
+  'سيلتيك':'celtic','رينجرز':'rangers',
+  // French Ligue 1 - additional
+  'ميتز':'metz','اوكسير':'auxerre','أوكسير':'auxerre','ستراسبورغ':'strasbourg','بريست':'brest',
+  'لوهافر':'le havre','لو هافر':'le havre','أنجيه':'angers','انجيه':'angers',
+  'ريان':'rennes','لوريان':'lorient','أجاكسيو':'ajaccio','سانت إتيان':'saint-etienne',
+  'سانت اتيان':'saint-etienne','كليرمون':'clermont foot','كان':'caen','باريس إف سي':'paris fc',
+  // African - CAF Champions League & Confederations Cup
+  'الوداد البيضاوي':'wydad casablanca','الوداد':'wydad casablanca',
+  'الرجاء البيضاوي':'raja casablanca','الرجاء':'raja casablanca',
+  'الترجي التونسي':'esperance de tunis','الترجي':'esperance de tunis',
+  'النجم الساحلي':'etoile du sahel','النادي الصفاقسي':'cs sfaxien',
+  'صن داونز':'mamelodi sundowns','صنداونز':'mamelodi sundowns',
+  'كايزر تشيفز':'kaizer chiefs','أورلاندو بايرتس':'orlando pirates',
+  'ستيلينبوش':'stellenbosch','ستيلنبوش':'stellenbosch',
+  'شباب بلوزداد':'cr belouizdad','شبيبة القبائل':'js kabylie',
+  'اتحاد العاصمة':'usm alger','مولودية الجزائر':'mc alger','وفاق سطيف':'es setif',
+  'الهلال السوداني':'al hilal omdurman','المريخ':'al merrikh',
+  'يانغ أفريكانز':'young africans','سيمبا':'simba sc',
+  'عزام يونايتد':'azam','عزام':'azam',
+  'نيروبي يونايتد':'nairobi city stars','دجوليبا':'djoliba',
+  'سان بيدرو':'san pedro','دجوليبا':'djoliba ac',
+  'أوتوهو أويو':'otôho','أولمبيك آسفي':'olympic safi','أولمبيك أسفي':'olympic safi',
+  'أس ماتيما يونيون':'as maniema union','سينجيدا بلاك ستارز':'singida big stars',
+  'مازيمبي':'tp mazembe','موتيما بيمبي':'dc motema pembe',
+  // Additional European
+  'ألكمار':'az alkmaar','تفينتي':'twente','أوتريخت':'fc utrecht',
+  'ماكابي تل أبيب':'maccabi tel aviv','هبوعيل بئر السبع':'hapoel beer sheva',
+  'أولمبياكوس':'olympiacos','باوك':'paok','سلافيا براغ':'slavia prague',
+  'سبارتا براغ':'sparta prague','ليغيا وارسو':'legia warsaw',
+  'ديناموكييف':'dynamo kyiv','شختار':'shakhtar donetsk',
+  // German Cup extras
+  'لايبزيغ':'rb leipzig','هايدنهايم':'heidenheim',
+  'هولشتاين كيل':'holstein kiel','دارمشتات':'darmstadt',
+  // More missing teams
+  'جوزتيبي':'goztepe','قيصري سبور':'kayserispor','قيصري':'kayserispor',
+  'الترجى الرياضي':'esperance de tunis','الترجي الرياضي':'esperance de tunis',
+  'بترو أتليتكو':'petro de luanda','بترو اتليتكو':'petro de luanda','بترو أتلتيكو':'petro de luanda',
+  'نهضة بركان':'rs berkane','نهضة بركان المغربي':'rs berkane',
+  'ريفرز يونايتد':'rivers united',
+  // English Championship & League
+  'بيرتن ألبيون':'burton albion','بيرتون ألبيون':'burton albion',
+  'وست هام يونايتد':'west ham united','بورت فايل':'port vale','بريستول سيتي':'bristol city',
+  'نورويتش سيتي':'norwich city','نورويتش':'norwich city',
+  'وست بروميتش':'west bromwich albion','وست بروم':'west bromwich albion',
+  // Turkish
+  'جنتشلربيرليجي':'genclerbirligi','ريزه سبور':'rizespor','ريزي سبور':'rizespor',
+  // Spanish
+  'اشبيلية':'sevilla','ألافيس':'alaves','ديبورتيفو ألافيس':'deportivo alaves',
+  'اسبانيول':'espanyol','سيلتا فيجو':'celta vigo','سلتا فيجو':'celta vigo',
+  // Portuguese
+  'جل فيسنتي':'gil vicente','سبورتينج براجا':'braga','سبورتينج براغا':'braga',
+  // German
+  'آ. فرانكفورت':'eintracht frankfurt','آ فرانكفورت':'eintracht frankfurt',
+  'مونشنجلادباخ':'borussia monchengladbach','مونشنغلادباخ':'borussia monchengladbach',
+  // Saudi & UAE & Gulf
+  'الرياض':'al riyadh','الخليج':'al khaleej',
+  'النجمة':'al najma','الخلود':'al kholood',
+  'خورفكان':'khor fakkan','عجمان':'ajman',
+  'العين':'al ain','الظفرة':'al dhafra',
+  'أهلي جدة':'al-ahli','الأهلي جدة':'al-ahli','الاهلي السعودي':'al-ahli',
+  // English - fix transliterations
+  'ساوثامبتون':'southampton','ساوثهامبتون':'southampton','ساوثمبتون':'southampton',
+  'ليستر سيتي':'leicester city','ليستر':'leicester city',
+  'بيرنلي':'burnley','سندرلاند':'sunderland','ميدلزبره':'middlesbrough',
+  'شيفيلد يونايتد':'sheffield united','شيفيلد وينزداي':'sheffield wednesday',
+  'كوفنتري سيتي':'coventry city','كوفنتري':'coventry city',
+  'ستوك سيتي':'stoke city','بلاكبيرن':'blackburn rovers',
+  'واتفورد':'watford','سوانزي':'swansea city','لوتون تاون':'luton town',
+  'ديربي كاونتي':'derby county','بريستون':'preston north end',
+  'هال سيتي':'hull city','ميلوول':'millwall','كارديف':'cardiff city',
+  // Portuguese
+  'فيتوريا جيماريش':'vitoria guimaraes','فيتوريا غيماريش':'vitoria guimaraes',
+  'إستريلا':'estrela','استريلا':'estrela','استريلا أمادورا':'estrela amadora',
+  'فاماليكاو':'famalicao','ريو آفي':'rio ave','آروكا':'arouca',
+  'كاسا بيا':'casa pia','إستوريل':'estoril','موريرينسي':'moreirense',
+  'بواڤيشتا':'boavista','بوافيشتا':'boavista','ناسيونال':'nacional',
+  'سانتا كلارا':'santa clara','أفيس':'aves',
+  // African teams - expanded
+  'سيمبا':'simba','ستاد مالي':'stade malien bamako','ستاد مالي باماكو':'stade malien bamako',
+  'يانغ أفريكانز':'young africans','عزام':'azam',
+  'الأهلي بنغازي':'al ahli benghazi','الاتحاد الليبي':'al ittihad tripoli',
+  'مازيمبي':'tp mazembe','فيتا كلوب':'vita club',
+  'صنداونز':'mamelodi sundowns','كايزر تشيفز':'kaizer chiefs',
+  'أورلاندو بايرتس':'orlando pirates','ستيلينبوش':'stellenbosch',
+  'الملعب المالي':'stade malien bamako','ستاد مالين':'stade malien bamako',
+  'أسيك ميموزا':'asec mimosas','أفريكا سبورتس':'africa sports',
+  'كوتون سبور':'coton sport','إينييمبا':'enyimba',
+  'الرجاء':'raja casablanca','الوداد':'wydad casablanca',
+  'الترجي':'esperance de tunis','النجم الساحلي':'etoile du sahel',
+  'الصفاقسي':'cs sfaxien','النادي الإفريقي':'club africain',
+  'شبيبة القبائل':'js kabylie','اتحاد الجزائر':'usm alger',
+  'بلوزداد':'cr belouizdad','مولودية':'mc alger',
+  'وفاق سطيف':'es setif','شباب بلوزداد':'cr belouizdad',
+  'الهلال السوداني':'al hilal omdurman','المريخ':'al merrikh',
+  'زاناكو':'zanaco','بوير أفريكانز':'power dynamos',
+  // Asian teams
+  'بيرسيبوليس':'persepolis','استقلال':'esteghlal','سباهان':'sepahan',
+  'الكويت':'al kuwait','القادسية الكويتي':'qadsia',
+  'العربي':'al arabi','الجهراء':'al jahra',
+  'الشباب السعودي':'al shabab','الشباب':'al shabab',
+  'الاتفاق':'al ettifaq','الفيحاء':'al fayha',
+  'الاتحاد':'al ittihad','النصر':'al nassr','الأخدود':'al akhdoud',
+  'التعاون':'al taawoun','القادسية':'al qadisiyah','نيوم':'neom',
+  'الخليج':'al khaleej','الرياض':'al riyadh',
+  'ماكليسفيلد تاون':'macclesfield town','ماكليسفيلد':'macclesfield town',
+  'بولتون':'bolton wanderers','ويغان':'wigan athletic',
+  'ترانمير':'tranmere rovers','كرو':'crewe alexandra',
+  'شباب الأهلي':'shabab al ahli','شباب الاهلي':'shabab al ahli',
+  'الشارقة':'al sharjah','الوحدة':'al wahda','الوحدة الإماراتي':'al wahda',
+  'ناساف':'nasaf','ناساف كارشي':'nasaf','كارشي':'nasaf',
+  'الوحدة السعودي':'al wahda',
+  'الأهلي السعودي':'al-ahli','أهلي جدة':'al-ahli','الاهلي جدة':'al-ahli',
+  'الشباب السعودي':'al shabab','الشباب':'al shabab',
+  'الحزم':'al hazem','الحزم السعودي':'al hazem',
+  'ضمك':'damac','نيوم':'neom','نادي نيوم':'neom',
+  'الأخدود':'al akhdoud','الخلود':'al kholood',
+  'الدحيل':'al duhail','السد':'al sadd','الغرافة':'al gharafa','الريان':'al rayyan',
+  'الشرطة':'al shorta','الوصل':'al wasl','بني ياس':'baniyas',
+  'الجزيرة':'al jazira','عجمان':'ajman club','الحزم':'al hazem',
+  'الأهلي السعودي':'al-ahli','ضمك':'damac fc','أبها':'abha',
+  'الطائي':'al tai','الباطن':'al batin','الرائد':'al raed',
+  // European clubs
+  'كلوب بروج':'club brugge','كلوب':'club brugge','بروج':'club brugge',
+  'اتلتيكو مدريد':'atletico madrid','اتلتيكو':'atletico madrid','أتلتيكو مدريد':'atletico madrid','أتلتيكو':'atletico madrid',
+  'أتلتيك بلباو':'athletic bilbao','اتلتيك بلباو':'athletic bilbao','بلباو':'athletic bilbao',
+  'فياريال':'villarreal','فيا ريال':'villarreal',
+  'سيلتا فيغو':'celta vigo','سيلتا':'celta vigo',
+  'خيتافي':'getafe','ليغانيس':'leganes','رايو فاليكانو':'rayo vallecano',
+  'جيرونا':'girona','لاس بالماس':'las palmas','ألافيس':'alaves','ديبورتيفو ألافيس':'alaves',
+  'فالنسيا':'valencia','إسبانيول':'espanyol','اسبانيول':'espanyol',
+  'بنفيكا':'benfica','سبورتينج لشبونة':'sporting cp','سبورتنغ':'sporting cp','سبورتينغ':'sporting cp',
+  'براغا':'braga','غيماريش':'guimaraes','فيتوريا':'vitoria',
+  'فينورد':'feyenoord','أياكس':'ajax','آياكس':'ajax',
+  'أيندهوفن':'psv eindhoven','آيندهوفن':'psv eindhoven','بي إس في':'psv eindhoven',
+  'بروسيا مونشنغلادباخ':'monchengladbach','مونشنغلادباخ':'monchengladbach',
+  'آينتراخت فرانكفورت':'eintracht frankfurt','فرانكفورت':'eintracht frankfurt',
+  'فرايبورغ':'freiburg','ماينتس':'mainz','أوغسبورغ':'augsburg','هايدنهايم':'heidenheim',
+  'هولشتاين كيل':'holstein kiel','بوخوم':'bochum','سانت باولي':'st pauli',
+  'فيردر بريمن':'werder bremen','بريمن':'werder bremen',
+  'كومو':'como','مونزا':'monza','فيرونا':'verona','هيلاس فيرونا':'verona',
+  'ليتشي':'lecce','فينيزيا':'venezia','كالياري':'cagliari',
+  'إمبولي':'empoli','جنوى':'genoa','جنوا':'genoa',
+  'لانس':'lens','ستاد ريمس':'reims','ريمس':'reims',
+  'ستاد رين':'rennes','رين':'rennes','ستاد بريست':'brest','بريست':'brest',
+  'أنجيه':'angers','لوهافر':'le havre','أوكسير':'auxerre',
+  'سانت إتيان':'saint etienne','سانت اتيان':'saint etienne',
+  'ستراسبورغ':'strasbourg','نانت':'nantes','تولوز':'toulouse','مونبلييه':'montpellier',
+  'سلافيا براغ':'slavia prague','سلافيا':'slavia prague',
+  'سبارتا براغ':'sparta prague','سبارتا':'sparta prague',
+  'فنربخشة':'fenerbahce','فناربخشه':'fenerbahce','فنربخشه':'fenerbahce',
+  'طرابزون سبور':'trabzonspor','طرابزون':'trabzonspor',
+  'ريزا سبور':'rizespor','قاسم باشا':'kasimpasa','قاسم باشا':'kasimpasa',
+  'سيفاس سبور':'sivasspor','سيواس سبور':'sivasspor',
+  'أنقرة غوجو':'ankaragucu','أضنة سبور':'adanaspor','ملطية سبور':'malatyaspor',
+  // Asian clubs
+  'شنغهاي بورت':'shanghai port','شنغهاي شينهوا':'shanghai shenhua','شنغهاي':'shanghai port',
+  'أولسان هيونداي':'ulsan hyundai','أولسان':'ulsan hyundai','اولسان':'ulsan hyundai','اولسان هيونداي':'ulsan hyundai',
+  'جانجوون':'gangwon','غانغوون':'gangwon','كانغوون':'gangwon',
+  'جيونبوك':'jeonbuk','جونبوك':'jeonbuk',
+  'بوهانغ':'pohang steelers','سوون':'suwon','سيونغنام':'seongnam',
+  'كاواساكي فرونتالي':'kawasaki frontale','كاواساكي':'kawasaki frontale',
+  'يوكوهاما مارينوس':'yokohama f marinos','يوكوهاما':'yokohama f marinos',
+  'أوراوا ريدز':'urawa red diamonds','أوراوا':'urawa red diamonds',
+  'ملبورن سيتي':'melbourne city','ملبورن':'melbourne city','ملبورن فيكتوري':'melbourne victory',
+  'ويسترن سيدني':'western sydney','سيدني':'sydney fc','سنترال كوست':'central coast mariners',
+  // African clubs
+  'نهضة الزمامرة':'renaissance zemamra','الزمامرة':'renaissance zemamra',
+  'المغرب التطواني':'maghreb de fes','المغرب الفاسي':'maghreb de fes',
+  'الوداد الرياضي':'wydad','الرجاء الرياضي':'raja casablanca','الرجاء':'raja casablanca',
+  'اتحاد طنجة':'ittihad tanger','طنجة':'ittihad tanger',
+  'حسنية أكادير':'hassania agadir','حسنية':'hassania agadir',
+  'يوسفية برشيد':'youssoufia berrechid','الدفاع الجديدي':'difaa el jadida',
+  'مازيمبي':'tp mazembe','ماميلودي صن داونز':'mamelodi sundowns','صن داونز':'mamelodi sundowns',
+  'سيمبا':'simba sc','يانغ أفريكانز':'young africans',
+  'الهلال السوداني':'al hilal omdurman','المريخ':'al merrikh',
+  // South American
+  'ريفر بليت':'river plate','بوكا جونيورز':'boca juniors','بوكا':'boca juniors',
+  'فلامنغو':'flamengo','فلامنجو':'flamengo','بالميراس':'palmeiras',
+  'كورينثيانز':'corinthians','ساو باولو':'sao paulo','سانتوس':'santos',
+  'أتلتيكو مينيرو':'atletico mineiro','كروزيرو':'cruzeiro','غريميو':'gremio',
+  'إنترناسيونال':'internacional','فاسكو دا غاما':'vasco da gama',
+  // Armenian/European small
+  'نادي نوح':'fc noah','نوح':'fc noah','أرارات':'ararat','بيونيك':'pyunik',
+  'الكمار':'az alkmaar','أي زد الكمار':'az alkmaar','إيه زد':'az alkmaar','اي زد':'az alkmaar',
+  // Polish/Finnish/Scandinavian
+  'كووبيون بالوسيورا':'kuopion palloseura','كووبيون':'kups',
+  'ليخ بوزنان':'lech poznan','ليخ':'lech poznan','ليجيا وارسو':'legia warsaw','ليجيا':'legia warsaw',
+  'راكوف':'rakow czestochowa','ياغيلونيا':'jagiellonia','بوغون':'pogon szczecin',
+  // Greek
+  'باناثينايكوس':'panathinaikos','أولمبياكوس':'olympiacos','أولمبياكوس بيرايوس':'olympiacos',
+  'أريس':'aris thessaloniki','آيك أثينا':'aek athens','آيك':'aek athens',
+  'باوك':'paok','باوك سالونيكي':'paok',
+  // Czech/Slovak
+  'فيكتوريا بلزن':'viktoria plzen','فيكتوريا':'viktoria plzen','بلزن':'viktoria plzen',
+  'سلافيا براغ':'slavia prague','سبارتا براغ':'sparta prague',
+  // Croatian
+  'دينامو زغرب':'dinamo zagreb','زغرب':'dinamo zagreb',
+  'هايدوك سبليت':'hajduk split','هايدوك':'hajduk split',
+  'رييكا':'rijeka','أوزييك':'osijek',
+  // Belgian
+  'جينك':'genk','جنك':'genk','خينك':'genk',
+  'أندرلخت':'anderlecht','كلوب بروج':'club brugge','بروج':'club brugge',
+  'ستاندارد لييج':'standard liege','ستاندار':'standard liege',
+  'سيركل بروج':'cercle brugge','يونيون سان جيلواز':'union sg',
+  // Swiss
+  'يونغ بويز':'young boys','بازل':'fc basel','لوغانو':'lugano','سيرفيت':'servette',
+  'زيوريخ':'fc zurich','سان غالن':'st gallen','لوتسرن':'luzern',
+  // Austrian
+  'سالزبورغ':'rb salzburg','ريد بول سالزبورغ':'rb salzburg',
+  'ستورم غراتس':'sturm graz','رابيد فيينا':'rapid vienna','لاسك':'lask',
+  // Cypriot
+  'أومونيا':'omonia nicosia','أومونيا نيقوسيا':'omonia nicosia',
+  'أبويل':'apoel','أنورثوسيس':'anorthosis',
+  // Norwegian/Swedish/Danish
+  'بودو غليمت':'bodo glimt','بودو':'bodo glimt','مولده':'molde','روزنبورغ':'rosenborg',
+  'مالمو':'malmo','ديورغاردن':'djurgarden','هاماربي':'hammarby',
+  'كوبنهاغن':'fc copenhagen','ميتييلاند':'fc midtjylland','بروندبي':'brondby',
+  // Bulgarian/Romanian/Serbian
+  'لودوغوريتس':'ludogorets','تسسكا صوفيا':'cska sofia','ليفسكي':'levski sofia',
+  'ستيوا بوخارست':'fcsb','سي إف آر كلوج':'cfr cluj',
+  'النجم الأحمر':'crvena zvezda','بارتيزان':'partizan',
+  // Ukrainian
+  'شاختار دونيتسك':'shakhtar donetsk','شاختار':'shakhtar donetsk',
+  'دينامو كييف':'dynamo kyiv','دنيبرو':'dnipro',
+  // Turkish extras
+  'غلطة سراي':'galatasaray','جالاتا سراي':'galatasaray','غلطه سراي':'galatasaray',
+  'بشكتاش':'besiktas','بشيكتاش':'besiktas',
+  'فنربخشة':'fenerbahce','فنربخشه':'fenerbahce',
+  'طرابزون سبور':'trabzonspor','سيفاس سبور':'sivasspor',
+  'أنطاليا سبور':'antalyaspor','قيصري سبور':'kayserispor',
+  'غازي عنتاب':'gaziantep','ألانيا سبور':'alanyaspor',
+  'باشاك شهير':'basaksehir','إسطنبول باشاك شهير':'basaksehir',
+  'هاتاي سبور':'hatayspor','كونيا سبور':'konyaspor',
+  // Portuguese extras
+  'بنفيكا':'benfica','بورتو':'fc porto','سبورتينغ لشبونة':'sporting cp','سبورتينج':'sporting cp',
+  'براغا':'sc braga','فيتوريا غيماريش':'vitoria guimaraes','غيماريش':'vitoria guimaraes',
+  'بوافيستا':'boavista','فاماليكاو':'famalicao','ناسيونال':'nacional',
+  'أروكا':'arouca','إستريلا':'estrela amadora','موريرينسي':'moreirense','كاسا بيا':'casa pia',
+  // German extras
+  'بروسيا مونشنغلادباخ':'monchengladbach','مونشنغلادباخ':'monchengladbach',
+  'آينتراخت فرانكفورت':'eintracht frankfurt','فرانكفورت':'eintracht frankfurt',
+  'فولفسبورغ':'wolfsburg','هوفنهايم':'hoffenheim','أونيون برلين':'union berlin',
+  'هايدنهايم':'heidenheim','سانت باولي':'st pauli','هولشتاين كيل':'holstein kiel',
+  'بوخوم':'bochum','فيردر بريمن':'werder bremen',
+  // Scottish
+  'سيلتيك':'celtic','رينجرز':'rangers','أبردين':'aberdeen','هارتس':'hearts',
+  // Dutch extras  
+  'فينورد':'feyenoord','أياكس':'ajax','آيندهوفن':'psv','بي إس في':'psv',
+  'تفينتي':'twente','آلكمار':'az alkmaar','أوتريخت':'fc utrecht',
+};
+
+
+// ============ PROXY ============
+const PROXIES = [
+  'https://api.allorigins.win/raw?url=',
+  'https://corsproxy.io/?',
+  'https://api.codetabs.com/v1/proxy?quest='
+];
+
+async function fetchViaProxy(url) {
+  for (const px of PROXIES) {
+    try {
+      const r = await fetch(px + encodeURIComponent(url), { headers: { Accept: 'text/html' } });
+      if (r.ok) { const t = await r.text(); if (t && t.length > 500) return t; }
+    } catch(e) {}
+  }
+  return null;
+}
+
+// ============ DEBUG TEST ============
+async function runDebug() {
+  const dbg = document.getElementById('debugBox');
+  dbg.style.display = 'block';
+  dbg.innerHTML = '';
+  const log = (msg, cls='') => { dbg.innerHTML += cls ? `<span class="${cls}">${msg}</span>\n` : msg + '\n'; dbg.scrollTop = 999999; };
+  
+  const date = document.getElementById('dateInput').value || today;
+  const countries = getCountries();
+  
+  log('=== 🧪 تست LiveSoccerTV ===', 'inf');
+  log(`التاريخ: ${date} | الدول: ${countries.join(', ')}`);
+  log('');
+  
+  // Step 1: Schedule
+  const schedUrl = `https://www.livesoccertv.com/schedules/${date}/`;
+  log('📋 Step 1: Fetching schedule...', 'inf');
+  log('URL: ' + schedUrl);
+  
+  const shtml = await fetchViaProxy(schedUrl);
+  if (!shtml) { log('❌ All proxies failed for schedule page!', 'er'); return; }
+  
+  log(`✅ Got ${shtml.length} chars`, 'ok');
+  const sdoc = new DOMParser().parseFromString(shtml, 'text/html');
+  log('Title: ' + (sdoc.querySelector('title')?.textContent || '(none)'));
+  
+  const mlinks = sdoc.querySelectorAll('a[href*="/match/"]');
+  log(`Match links: ${mlinks.length}`, mlinks.length > 0 ? 'ok' : 'er');
+  
+  if (mlinks.length === 0) {
+    log('\n❌ No match links found. Page might need JavaScript.', 'er');
+    log('\nHTML preview (first 1000 chars):');
+    log(shtml.substring(0, 1000).replace(/</g, '&lt;'));
+    return;
+  }
+  
+  // Show first 5
+  Array.from(mlinks).slice(0, 5).forEach((a, i) => log(`  ${i+1}. ${a.getAttribute('href')}`));
+  
+  // Step 2: Match page
+  const firstHref = mlinks[0].getAttribute('href');
+  const matchUrl = firstHref.startsWith('http') ? firstHref : 'https://www.livesoccertv.com' + firstHref;
+  
+  log('\n📡 Step 2: Fetching match page...', 'inf');
+  log('URL: ' + matchUrl);
+  
+  const mhtml = await fetchViaProxy(matchUrl);
+  if (!mhtml) { log('❌ Failed to fetch match page!', 'er'); return; }
+  
+  log(`✅ Got ${mhtml.length} chars`, 'ok');
+  const mdoc = new DOMParser().parseFromString(mhtml, 'text/html');
+  log('Title: ' + (mdoc.querySelector('title')?.textContent || '(none)'));
+  
+  // Tables
+  const tables = mdoc.querySelectorAll('table');
+  log(`\nTables found: ${tables.length}`, tables.length > 0 ? 'ok' : 'hl');
+  
+  tables.forEach((t, ti) => {
+    const rows = t.querySelectorAll('tr');
+    log(`\n📊 Table ${ti} (${rows.length} rows, class="${t.className}", id="${t.id}")`, 'hl');
+    Array.from(rows).slice(0, 12).forEach((row, ri) => {
+      const cells = row.querySelectorAll('td, th');
+      const parts = Array.from(cells).map(c => {
+        const links = c.querySelectorAll('a');
+        const lt = links.length ? ` [${Array.from(links).map(a=>a.textContent?.trim()).join('|')}]` : '';
+        return (c.textContent?.trim()?.substring(0, 50) || '') + lt;
+      });
+      log(`  Row ${ri}: ${parts.join(' ║ ')}`);
+    });
+  });
+  
+  // Country search
+  log('\n🌍 Step 3: Country search in match HTML...', 'inf');
+  countries.forEach(c => {
+    const idx = mhtml.indexOf(c);
+    if (idx !== -1) {
+      const ctx = mhtml.substring(Math.max(0,idx-30), Math.min(mhtml.length, idx+200));
+      log(`✅ "${c}" found at pos ${idx}:`, 'ok');
+      log(`   ...${ctx.replace(/</g, '&lt;').replace(/\n/g, ' ').substring(0, 200)}...`);
+    } else {
+      log(`❌ "${c}" NOT found in HTML`, 'er');
+    }
+  });
+  
+  // Script analysis
+  log('\n🔬 Step 4: Script analysis...', 'inf');
+  const scripts = mdoc.querySelectorAll('script');
+  log(`Scripts: ${scripts.length}`);
+  
+  let foundData = false;
+  scripts.forEach((s, si) => {
+    const txt = s.textContent || '';
+    if (txt.length < 10) return;
+    
+    const keywords = ['broadcast', 'channel', 'country', 'Israel', 'Egypt', 'Saudi', 'beIN', 'SSC'];
+    const found = keywords.filter(k => txt.toLowerCase().includes(k.toLowerCase()));
+    
+    if (found.length > 0) {
+      foundData = true;
+      log(`\n⚡ Script ${si} (${txt.length} chars) contains: ${found.join(', ')}`, 'hl');
+      
+      // Show context around each keyword
+      found.slice(0, 3).forEach(k => {
+        const idx = txt.toLowerCase().indexOf(k.toLowerCase());
+        if (idx !== -1) {
+          const ctx = txt.substring(Math.max(0, idx-50), Math.min(txt.length, idx+200));
+          log(`  "${k}" context: ...${ctx.replace(/</g, '&lt;').replace(/\n/g, ' ').substring(0, 250)}...`);
+        }
+      });
+    }
+  });
+  
+  if (!foundData) {
+    log('⚠️ No broadcast/channel data found in any script tag', 'hl');
+    log('This means the broadcast data is loaded via AJAX after page load.', 'hl');
+  }
+  
+  // Try extraction
+  log('\n🎯 Step 5: Running channel extraction...', 'inf');
+  
+  // Show raw HTML of channel cells for selected countries
+  const matchDoc = new DOMParser().parseFromString(mhtml, 'text/html');
+  matchDoc.querySelectorAll('table').forEach((t, ti) => {
+    if (ti !== 1) return; // Only channels table
+    t.querySelectorAll('tr').forEach(row => {
+      const cells = row.querySelectorAll('td');
+      if (cells.length >= 2) {
+        const country = cells[0].textContent?.trim();
+        if (countries.some(c => country.toLowerCase().includes(c.toLowerCase()))) {
+          log(`\n📺 ${country} cell innerHTML:`, 'hl');
+          log('   ' + (cells[1].innerHTML || '').substring(0, 300));
+          const linkRx = /<a[^>]*>([^<]+)<\/a>/gi;
+          const found = [];
+          let lm;
+          while ((lm = linkRx.exec(cells[1].innerHTML)) !== null) found.push(lm[1].trim());
+          log(`   Links found: ${found.length} → ${found.join(' | ')}`, found.length ? 'ok' : 'er');
+        }
+      }
+    });
+  });
+  
+  const chs = await extractChannels(matchUrl, countries);
+  if (chs.length > 0) {
+    log(`✅ Found ${chs.length} channels: ${chs.join(', ')}`, 'ok');
+  } else {
+    log('❌ No channels extracted', 'er');
+    log('\n💡 السبب المرجح: LiveSoccerTV بيحمّل القنوات بـ AJAX بعد ما الصفحة تفتح.', 'hl');
+    log('الـ CORS proxy بيجيب الـ HTML الأولي بس من غير JavaScript execution.', 'hl');
+    log('\n🔧 حلول ممكنة:', 'inf');
+    log('  1. ابعتلي screenshot من الـ debug output ده عشان أشوف إيه اللي راجع');
+    log('  2. لو فيه JSON data في scripts → هعمل parser ليها');
+    log('  3. لو مفيش → ممكن نستخدم API مختلفة زي football-data.org');
+  }
+  
+  log('\n=== انتهى التست ===', 'inf');
+}
+
+// ============ LOAD MATCHES ============
+let fbMatches = [], existingChannels = [];
+
+async function loadMatches() {
+  const date = document.getElementById('dateInput').value;
+  if (!date) { showStatus('⚠️ اختر تاريخ', 'err'); return; }
+  
+  showStatus('⏳ جاري التحميل...', 'info');
+  document.getElementById('matchesCard').style.display = 'none';
+  
+  try {
+    const snap = await db.collection('matches').where('date', '==', date).get();
+    if (snap.empty) { showStatus('⚠️ لا توجد مباريات', 'err'); return; }
+    
+    const chSnap = await db.collection('channels').get();
+    existingChannels = chSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+    fbMatches = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    
+    showStatus(`✅ ${fbMatches.length} مباراة`, 'ok');
+    renderMatches();
+  } catch(e) { showStatus('❌ ' + e.message, 'err'); }
+}
+
+function getChNames(ids) {
+  if (!ids?.length) return [];
+  return ids.map(id => existingChannels.find(c => c.id === id)?.name).filter(Boolean);
+}
+
+function renderMatches() {
+  document.getElementById('matchesCard').style.display = 'block';
+  
+  const groups = {};
+  fbMatches.forEach(m => {
+    const comp = m.competition || 'غير محدد';
+    if (!groups[comp]) groups[comp] = [];
+    groups[comp].push(m);
+  });
+  
+  let html = '';
+  for (const [comp, matches] of Object.entries(groups)) {
+    const logo = matches[0].competitionLogo || '';
+    const logoHtml = (logo.startsWith('http') || logo.startsWith('data:'))
+      ? `<img src="${logo}" style="width:22px;height:22px;border-radius:4px;object-fit:contain" onerror="this.outerHTML='🏆'">`
+      : (logo.length > 0 && logo.length <= 8 ? logo : '🏆');
+    
+    html += `<div class="grp"><div class="grp-hdr">
+      <span>${logoHtml}</span><span class="name">${comp}</span><span class="cnt">${matches.length}</span>
+    </div>`;
+    
+    for (const m of matches) {
+      const chNames = getChNames(m.channelIds);
+      const en1 = m.team1En || findEN(m.team1), en2 = m.team2En || findEN(m.team2);
+      
+      html += `<div class="mcard" id="m-${m.id}">
+        <div class="row">
+          <span class="teams">${m.team1} vs ${m.team2}</span>
+          <span class="time">${m.time || ''}</span>
+        </div>
+        ${en1 || en2 ? `<div style="font-size:10px;color:#475569;margin-top:2px">${en1||'❓'} vs ${en2||'❓'}${(!AR_EN[m.team1] || !AR_EN[m.team2]) ? ' <span style="color:#f59e0b;font-size:9px">🔄 ترجمة تلقائية</span>' : ''}</div>` : `<div style="font-size:10px;color:#f59e0b;margin-top:2px">⚠️ مش في القاموس</div>`}
+        ${chNames.length ? `<div class="chs">${chNames.map(c => `<span class="chtag old">${c}</span>`).join('')}</div>` : '<div style="font-size:11px;color:#64748b;margin-top:4px">📡 بدون قنوات</div>'}
+      </div>`;
+    }
+    html += `</div>`;
+  }
+  
+  document.getElementById('matchesList').innerHTML = html;
+  document.getElementById('matchCount').textContent = `(${fbMatches.length})`;
+}
+
+// ============ FETCH CHANNELS ============
+function teamToSlug(name) {
+  return name.toLowerCase().replace(/[''\.]/g, '').replace(/&/g, 'and')
+    .replace(/[^a-z0-9\s-]/g, '').trim().replace(/\s+/g, '-');
+}
+
+function findEN(ar) {
+  if (!ar) return '';
+  // Normalize: remove tatweel, diacritics, extra spaces
+  const norm = ar.replace(/[\u0640]/g, '').replace(/[\u064B-\u065F\u0670]/g, '').replace(/\s+/g, ' ').trim();
+  
+  if (AR_EN[norm]) return AR_EN[norm];
+  if (AR_EN[ar]) return AR_EN[ar];
+  const c = norm.replace(/^(نادي|فريق|نادى)\s+/, '').trim();
+  if (AR_EN[c]) return AR_EN[c];
+  // Try without "ال" prefix
+  const noAl = norm.replace(/^ال/, '').trim();
+  if (AR_EN[noAl]) return AR_EN[noAl];
+  if (AR_EN['ال' + noAl]) return AR_EN['ال' + noAl];
+  // Partial match
+  for (const [k, v] of Object.entries(AR_EN)) { 
+    const kNorm = k.replace(/[\u0640]/g, '').replace(/[\u064B-\u065F\u0670]/g, '').trim();
+    if (norm.includes(kNorm) || kNorm.includes(norm)) return v; 
+  }
+  // Auto-transliterate Arabic to English as fallback
+  return arabicToEnglish(ar);
+}
+
+function arabicToEnglish(text) {
+  if (!text || !/[\u0600-\u06FF]/.test(text)) return text; // already English
+  const map = {
+    'ا':'a','أ':'a','إ':'i','آ':'a','ب':'b','ت':'t','ث':'th','ج':'j','ح':'h','خ':'kh',
+    'د':'d','ذ':'dh','ر':'r','ز':'z','س':'s','ش':'sh','ص':'s','ض':'d','ط':'t','ظ':'z',
+    'ع':'a','غ':'gh','ف':'f','ق':'q','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'o',
+    'ي':'i','ى':'a','ة':'a','ء':'','ئ':'i','ؤ':'o','ّ':'','َ':'a','ُ':'o','ِ':'i',
+    'ً':'','ٌ':'','ٍ':'','ْ':'','ـ':''
+  };
+  // Common word replacements
+  const words = {
+    'يونايتد':'united','سيتي':'city','يونيون':'union','أولمبيك':'olympic','أولمبي':'olympic',
+    'ريال':'real','أتلتيكو':'atletico','أتليتكو':'atletico','سبورتينج':'sporting',
+    'دينامو':'dynamo','لوكوموتيف':'lokomotiv','سبارتاك':'spartak',
+    'الرياضي':'sc','الرياضية':'sc','التونسي':'','المغربي':'','المصري':'',
+    'البيضاوي':'casablanca','الجزائري':'',
+  };
+  let result = text;
+  for (const [ar, en] of Object.entries(words)) {
+    result = result.replace(new RegExp(ar, 'g'), ' ' + en + ' ');
+  }
+  // Remove "ال" at start only, keep it for compound names
+  result = result.replace(/^ال(\S)/, 'al-$1');
+  result = result.replace(/\sال(\S)/g, ' al-$1');
+  // Transliterate remaining Arabic chars
+  let out = '';
+  for (const ch of result) {
+    out += map[ch] !== undefined ? map[ch] : ch;
+  }
+  // Clean up
+  out = out.replace(/\s+/g, ' ').replace(/[^a-zA-Z0-9\s-]/g, '').trim().toLowerCase();
+  return out || null;
+}
+
+// ============ SMART CHANNEL MATCHING ============
+function normalizeChName(name) {
+  // DON'T strip HD - "Sport 1 HD" ≠ "Sport 1"
+  return name.toLowerCase().trim()
+    .replace(/\s+/g, ' ')
+    .replace(/\s*(fta|free)\s*/gi, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function findBestChannelMatch(searchName, channels) {
+  const sLower = searchName.toLowerCase().trim();
+  
+  // 1. Exact match (case-insensitive)
+  let ch = channels.find(c => c.name.toLowerCase().trim() === sLower);
+  if (ch) return ch;
+  
+  // 2. Normalized match (ignore FTA/free, extra spaces)
+  const sNorm = normalizeChName(searchName);
+  ch = channels.find(c => normalizeChName(c.name) === sNorm);
+  if (ch) return ch;
+  
+  // 3. HD-flexible exact match: "beIN Sports HD 3" ↔ "beIN Sports 3"
+  //    Only if base name (without HD + number) is specific enough (>6 chars)
+  const sNoHD = sLower.replace(/\s*hd\s*/gi, ' ').replace(/\s+/g, ' ').trim();
+  ch = channels.find(c => {
+    const cNoHD = c.name.toLowerCase().trim().replace(/\s*hd\s*/gi, ' ').replace(/\s+/g, ' ').trim();
+    if (sNoHD !== cNoHD) return false;
+    // Make sure the base name is specific, not just "sport 1"
+    const baseName = sNoHD.replace(/\d+\s*$/, '').trim();
+    return baseName.length > 6;
+  });
+  if (ch) return ch;
+  
+  // 4. Containment - ONLY if short name is at least 80% of long name length
+  ch = channels.find(c => {
+    const cLower = c.name.toLowerCase().trim();
+    const shorter = sLower.length < cLower.length ? sLower : cLower;
+    const longer = sLower.length < cLower.length ? cLower : sLower;
+    if (!longer.includes(shorter)) return false;
+    return shorter.length / longer.length >= 0.8;
+  });
+  if (ch) return ch;
+  
+  // 5. Number-based match - base names must be EXACT and specific
+  //    e.g. "beIN Sports HD 3" ↔ "beIN Sport 3" (both base → "bein sport")
+  const sNum = sLower.match(/(\d+)\s*$/);
+  if (sNum) {
+    const num = sNum[1];
+    const sBase = sLower.replace(/[\d\s]+$/, '').replace(/\s*hd\s*/i, '').replace(/sports?/i, 'sport').trim();
+    if (sBase.length > 6) { // Only for specific names like "bein sport", not "sport"
+      ch = channels.find(c => {
+        const cLower = c.name.toLowerCase().trim();
+        const cNum = cLower.match(/(\d+)\s*$/);
+        if (!cNum || cNum[1] !== num) return false;
+        const cBase = cLower.replace(/[\d\s]+$/, '').replace(/\s*hd\s*/i, '').replace(/sports?/i, 'sport').trim();
+        return cBase === sBase;
+      });
+      if (ch) return ch;
+    }
+  }
+  
+  return null;
+}
+
+// Find ALL channels matching a name (across different satellites)
+function findAllChannelMatches(searchName, channels) {
+  const best = findBestChannelMatch(searchName, channels);
+  if (!best) return [];
+  
+  // Find all channels with same name/displayName as the best match
+  const bestName = (best.name || '').toLowerCase().trim();
+  const bestDisplay = (best.displayName || '').toLowerCase().trim();
+  
+  return channels.filter(c => {
+    const cName = (c.name || '').toLowerCase().trim();
+    const cDisplay = (c.displayName || '').toLowerCase().trim();
+    return cName === bestName || 
+           (bestDisplay && cDisplay === bestDisplay) ||
+           (bestDisplay && cName === bestDisplay) ||
+           (cDisplay && cDisplay === bestName);
+  });
+}
+
+async function fetchAllChannels() {
+  if (!fbMatches.length) return;
+  const countries = getCountries();
+  if (!countries.length) { showStatus('⚠️ اختر دولة', 'err'); return; }
+  
+  const date = document.getElementById('dateInput').value;
+  const progCard = document.getElementById('progressCard');
+  progCard.style.display = 'block';
+  const progDiv = document.getElementById('progress');
+  
+  // Get LST schedule - try multiple pages to get all matches
+  progDiv.innerHTML = `<div class="st info">📡 جاري جلب جدول LiveSoccerTV...</div>`;
+  
+  const urlMap = {};
+  const lstPages = [
+    'https://www.livesoccertv.com/schedules/' + date + '/',
+    'https://www.livesoccertv.com/schedules/' + date + '/africa/',
+    'https://www.livesoccertv.com/schedules/' + date + '/asia/',
+  ];
+  
+  for (const pageUrl of lstPages) {
+    try {
+      const shtml = await fetchViaProxy(pageUrl);
+      if (shtml) {
+        const doc = new DOMParser().parseFromString(shtml, 'text/html');
+        doc.querySelectorAll('a[href*="/match/"]').forEach(a => {
+          const href = a.getAttribute('href');
+          const full = href.startsWith('http') ? href : 'https://www.livesoccertv.com' + href;
+          const parts = href.split('/').filter(Boolean);
+          if (parts.length >= 2) {
+            const teamSlug = parts[1].toLowerCase();
+            if (!urlMap[teamSlug]) urlMap[teamSlug] = full;
+          }
+        });
+      }
+    } catch(e) {}
+  }
+  
+  const lstCount = Object.keys(urlMap).length;
+  progDiv.innerHTML = `<div class="st ${lstCount ? 'ok' : 'warn'}">${lstCount ? `✅ ${lstCount} مباراة في LST` : '⚠️ فشل جلب جدول LST'}</div>`;
+  
+  // Debug: show all LST URLs found
+  if (lstCount) {
+    const debugList = Object.keys(urlMap).map(k => `<span style="color:#64748b;font-size:10px">${k}</span>`).join('<br>');
+    progDiv.innerHTML += `<details style="margin-top:6px"><summary style="color:#818cf8;font-size:11px;cursor:pointer">📋 عرض ${lstCount} رابط من LST</summary><div style="max-height:200px;overflow:auto;margin-top:4px;padding:6px;background:#1e293b;border-radius:8px">${debugList}</div></details>`;
+  }
+  
+  let updated = 0, noDict = 0, noUrl = 0, noCh = 0;
+  const results = [];
+  
+  for (let i = 0; i < fbMatches.length; i++) {
+    const m = fbMatches[i];
+    const pct = Math.round((i + 1) / fbMatches.length * 100);
+    
+    progDiv.innerHTML = `
+      <div style="font-size:13px;font-weight:600;color:#c4b5fd;margin-bottom:6px">${i+1}/${fbMatches.length}: ${m.team1} vs ${m.team2}</div>
+      <div class="pbar"><div class="fill" style="width:${pct}%"></div></div>
+      <div style="color:#64748b;font-size:11px" id="sub">بحث...</div>`;
+    
+    const en1 = m.team1En || findEN(m.team1), en2 = m.team2En || findEN(m.team2);
+    const src1 = m.team1En ? '✅' : '🔄', src2 = m.team2En ? '✅' : '🔄';
+    document.getElementById('sub').innerHTML = `🔍${src1}${en1 || '❓'} vs ${src2}${en2 || '❓'}`;
+    if (!en1 && !en2) { noDict++; results.push({...m, status:'no_dict', chs:[]}); continue; }
+    
+    // Find URL - generate multiple slug variations
+    let matchUrl = null;
+    
+    function getSlugs(enName) {
+      if (!enName) return [];
+      const base = teamToSlug(enName);
+      const slugs = [base];
+      // Strip common prefixes
+      const stripped = base.replace(/^(as|ac|fc|afc|ssc|rcd|cd|ud|rc|og|us|aj|sc|ss|cf|ca|sd|rb|vfb|vfl|sv|tsv|1-fc|bsc|fk|if|bk|sk)-/, '');
+      if (stripped !== base) slugs.push(stripped);
+      // Without suffixes
+      const short = base.replace(/-(united|city|wanderers|hotspur|rovers|albion|athletic|town|fc|sc|bamako|casablanca)$/, '');
+      if (short !== base) slugs.push(short);
+      // Individual significant words (3+ chars)
+      const words = base.split('-').filter(w => w.length >= 3 && !['the','de','du','von','van','dos','das','del','al-','fc','sc','cf'].includes(w));
+      if (words.length > 0) slugs.push(...words);
+      return [...new Set(slugs)];
+    }
+    
+    const slugs1 = getSlugs(en1);
+    const slugs2 = getSlugs(en2);
+    
+    // Helper: check if slug part starts with or contains the search term (fuzzy)
+    const fuzzyMatch = (haystack, needle) => {
+      if (!needle || needle.length < 3) return false;
+      if (haystack.includes(needle)) return true;
+      // Check if any word in haystack starts with needle or vice versa
+      const hWords = haystack.split('-');
+      const nWords = needle.split('-');
+      for (const nw of nWords) {
+        if (nw.length < 3) continue;
+        for (const hw of hWords) {
+          if (hw.length < 3) continue;
+          // One starts with the other (handles gouna/gounah, ahly/al-ahly)
+          if (hw.startsWith(nw) || nw.startsWith(hw)) return true;
+          // Levenshtein-like: differ by max 2 chars at end
+          if (nw.length >= 4 && hw.length >= 4) {
+            const shorter = nw.length < hw.length ? nw : hw;
+            const longer = nw.length < hw.length ? hw : nw;
+            if (longer.startsWith(shorter.slice(0, -1)) && (longer.length - shorter.length) <= 2) return true;
+          }
+        }
+      }
+      return false;
+    };
+    
+    // Helper: normalize slug for comparison (remove fc, sc, fk etc)
+    const normSlug = (s) => s.replace(/^(fc|sc|fk|ac|as|ss|cd|ud|rc|rb|cf|ca|sd|ssc|rcd|afc|bsc|og|us|aj|if|bk|sk|vfb|vfl|sv|tsv|1-fc)-/,'')
+      .replace(/-(fc|sc|fk|ac|cf|united|city)$/,'');
+    
+    // Strategy 1: Both teams fuzzy match in URL
+    for (const [key, url] of Object.entries(urlMap)) {
+      if (!key.includes('-vs-')) continue;
+      const [home, away] = key.split('-vs-');
+      
+      const t1MatchHome = slugs1.some(s => fuzzyMatch(home, s) || fuzzyMatch(home, normSlug(s)));
+      const t2MatchAway = slugs2.some(s => fuzzyMatch(away, s) || fuzzyMatch(away, normSlug(s)));
+      const t1MatchAway = slugs1.some(s => fuzzyMatch(away, s) || fuzzyMatch(away, normSlug(s)));
+      const t2MatchHome = slugs2.some(s => fuzzyMatch(home, s) || fuzzyMatch(home, normSlug(s)));
+      
+      if ((t1MatchHome && t2MatchAway) || (t1MatchAway && t2MatchHome)) { matchUrl = url; break; }
+    }
+    
+    // Strategy 2: Word-level fuzzy matching
+    if (!matchUrl) {
+      const words1 = (en1 || '').toLowerCase().split(/[\s-]+/).filter(w => w.length >= 3 && !['the','fc','sc','vs','de','du','von','van','dos','das','del','al','el'].includes(w));
+      const words2 = (en2 || '').toLowerCase().split(/[\s-]+/).filter(w => w.length >= 3 && !['the','fc','sc','vs','de','du','von','van','dos','das','del','al','el'].includes(w));
+      
+      for (const [key, url] of Object.entries(urlMap)) {
+        if (!key.includes('-vs-')) continue;
+        const [home, away] = key.split('-vs-');
+        const homeMatch = words1.some(w => fuzzyMatch(home, w));
+        const awayMatch = words2.some(w => fuzzyMatch(away, w));
+        const homeMatchR = words2.some(w => fuzzyMatch(home, w));
+        const awayMatchR = words1.some(w => fuzzyMatch(away, w));
+        if ((homeMatch && awayMatch) || (homeMatchR && awayMatchR)) { matchUrl = url; break; }
+      }
+    }
+    
+    // Strategy 3: Single strong team match (5+ chars, unique enough)
+    if (!matchUrl) {
+      const allSlugs = [...slugs1.map(s => ({s, team: 1})), ...slugs2.map(s => ({s, team: 2}))];
+      for (const {s} of allSlugs) {
+        const ns = normSlug(s);
+        if (ns.length < 5) continue;
+        for (const [key, url] of Object.entries(urlMap)) {
+          if (key.includes('-vs-') && fuzzyMatch(key, ns)) { matchUrl = url; break; }
+        }
+        if (matchUrl) break;
+      }
+    }
+    
+    // Strategy 4: Build URL directly and test it
+    if (!matchUrl && en1 && en2) {
+      const buildSlugs = (name) => {
+        const base = teamToSlug(name);
+        const ns = normSlug(base);
+        const results = [base, ns];
+        // Also try without 'fc-', 'sc-' etc
+        const clean = base.replace(/^(fc|sc|fk|ac|as)-/, '').replace(/-(fc|sc|fk)$/, '');
+        if (clean !== base) results.push(clean);
+        return [...new Set(results)];
+      };
+      const s1List = buildSlugs(en1);
+      const s2List = buildSlugs(en2);
+      
+      // Try all combinations: team1-vs-team2 and team2-vs-team1
+      for (const s1 of s1List) {
+        for (const s2 of s2List) {
+          // Check if this pattern exists in urlMap
+          for (const [key, url] of Object.entries(urlMap)) {
+            // Flexible: check if both slugs appear in the key (even with extra chars)
+            const keyParts = key.split('-vs-');
+            if (keyParts.length === 2) {
+              const [h, a] = keyParts;
+              if ((h.includes(s1.split('-')[0]) && a.includes(s2.split('-')[0])) ||
+                  (h.includes(s2.split('-')[0]) && a.includes(s1.split('-')[0]))) {
+                // Verify it's the right match by checking first 3 chars
+                const s1First = s1.replace(/-/g,'').slice(0,3);
+                const s2First = s2.replace(/-/g,'').slice(0,3);
+                const hFirst = h.replace(/-/g,'').slice(0,3);
+                const aFirst = a.replace(/-/g,'').slice(0,3);
+                if ((s1First === hFirst && s2First === aFirst) || (s1First === aFirst && s2First === hFirst)) {
+                  matchUrl = url; break;
+                }
+              }
+            }
+          }
+          if (matchUrl) break;
+        }
+        if (matchUrl) break;
+      }
+    }
+    
+    // Strategy 5: Direct LST search as last resort
+    if (!matchUrl && (en1 || en2)) {
+      try {
+        const searchTerm = en1 || en2;
+        const searchUrl = `https://www.livesoccertv.com/search/q/${encodeURIComponent(searchTerm)}/`;
+        const searchHtml = await fetchViaProxy(searchUrl);
+        if (searchHtml) {
+          const sDoc = new DOMParser().parseFromString(searchHtml, 'text/html');
+          sDoc.querySelectorAll('a[href*="/match/"]').forEach(a => {
+            if (matchUrl) return;
+            const href = a.getAttribute('href');
+            const full = href.startsWith('http') ? href : 'https://www.livesoccertv.com' + href;
+            const hrefLower = href.toLowerCase();
+            const team2Slug = teamToSlug(en2 || en1);
+            if (fuzzyMatch(hrefLower, team2Slug) || (en2 && fuzzyMatch(hrefLower, teamToSlug(en2)))) {
+              matchUrl = full;
+            }
+          });
+        }
+      } catch(e) { /* search failed */ }
+    }
+    
+    if (!matchUrl) { noUrl++; results.push({...m, status:'no_url', chs:[], en1, en2, info: `slugs: ${slugs1.join(',')} vs ${slugs2.join(',')}`}); continue; }
+    
+    const sub = document.getElementById('sub');
+    if (sub) sub.textContent = '📡 ' + matchUrl.split('/').pop();
+    
+    const extracted = await extractChannels(matchUrl, countries);
+    const chs = extracted.channels || [];
+    const stadium = '';
+    const egyptBroadcast = '';
+    
+    if (chs.length) {
+      const newIds = [...(m.channelIds || [])];
+      for (const cn of chs) {
+        // Find ALL matching channels (same name on different satellites)
+        const allMatches = findAllChannelMatches(cn, existingChannels);
+        if (allMatches.length) {
+          for (const ch of allMatches) {
+            if (!newIds.includes(ch.id)) newIds.push(ch.id);
+          }
+        } else {
+          // No match found - create new channel
+          try {
+            const ref = await db.collection('channels').add({ name: cn, satellite: '', frequency: '', free: !cn.toLowerCase().includes('bein') });
+            const ch = { id: ref.id, name: cn };
+            existingChannels.push(ch);
+            if (!newIds.includes(ch.id)) newIds.push(ch.id);
+          } catch(ce) { console.error('Channel create error:', cn, ce); continue; }
+        }
+      }
+      try {
+        const updateData = { channelIds: newIds };
+        
+        
+        await db.collection('matches').doc(m.id).update(updateData);
+        updated++;
+        results.push({...m, status:'ok', chs, en1, en2, stadium, egyptBroadcast, info: `${newIds.length} IDs${stadium ? ' 🏟️' : ''}${egyptBroadcast ? ' 🇪🇬' : ''}`});
+      } catch(ue) {
+        console.error('Match update error:', m.id, ue);
+        results.push({...m, status:'no_ch', chs:[], matchUrl, en1, en2, info: 'Update failed: ' + ue.message});
+        noCh++;
+      }
+    } else {
+      // Even if no channels matched, save stadium and egyptBroadcast
+      if (stadium || egyptBroadcast) {
+        try {
+          const updateData = {};
+          
+          
+          if (Object.keys(updateData).length) await db.collection('matches').doc(m.id).update(updateData);
+        } catch(e) {}
+      }
+      noCh++;
+      results.push({...m, status:'no_ch', chs:[], matchUrl, en1, en2, stadium, egyptBroadcast});
+    }
+    
+    if (i < fbMatches.length - 1) await new Promise(r => setTimeout(r, 700));
+  }
+  
+  // Results
+  progDiv.innerHTML = `
+    <div class="st ${updated ? 'ok' : 'warn'}">
+      ${updated ? '✅' : '⚠️'} ${updated}/${fbMatches.length} مباراة اتحدثت
+      ${noDict ? ` • ${noDict} مش في القاموس` : ''}
+      ${noUrl ? ` • ${noUrl} مش في LST` : ''}
+      ${noCh ? ` • ${noCh} بدون قنوات` : ''}
+    </div>
+    <div class="mlist">${results.map(r => `
+      <div class="mcard" style="border-color:${r.status==='ok'?'rgba(16,185,129,0.2)':'rgba(255,255,255,0.04)'}">
+        <div class="row">
+          <span>${({ok:'✅',no_dict:'📖',no_url:'🔍',no_ch:'📡'})[r.status]}</span>
+          <span class="teams" style="font-size:13px">${r.team1} vs ${r.team2}</span>
+          <span class="badge ${r.status==='ok'?'found':'miss'}">${
+            r.status==='ok'?r.chs.length+' قناة':
+            r.status==='no_dict'?'مش في القاموس':
+            r.status==='no_url'?'مش في LST':'بدون قنوات'}</span>
+        </div>
+        ${r.chs.length?`<div class="chs" style="margin-top:6px">${r.chs.map(c=>`<span class="chtag new">${c}</span>`).join('')}</div>`:''}
+        ${r.stadium?`<div style="font-size:10px;color:#10b981;margin-top:4px">🏟️ ${r.stadium}</div>`:''}
+        ${r.egyptBroadcast?`<div style="font-size:10px;color:#f59e0b;margin-top:4px">🇪🇬 مصر: ${r.egyptBroadcast}</div>`:''}
+        ${r.status==='no_dict'?`<div style="font-size:10px;color:#f59e0b;margin-top:4px">⚠️ "${r.team1}" / "${r.team2}"</div>`:''}
+        ${r.matchUrl?`<div style="font-size:9px;color:#475569;margin-top:4px;direction:ltr;word-break:break-all">${r.matchUrl}</div>`:''}
+        ${r.en1||r.en2?`<div style="font-size:9px;color:#64748b;margin-top:2px;direction:ltr">${r.en1||'?'} vs ${r.en2||'?'}</div>`:''}
+        ${r.info?`<div style="font-size:9px;color:#a78bfa;margin-top:2px;direction:ltr">📋 ${r.info}</div>`:''}
+      </div>`).join('')}</div>`;
+}
+
+// ============ EXTRACT CHANNELS ============
+async function extractChannels(matchUrl, countries) {
+  try {
+    const html = await fetchViaProxy(matchUrl);
+    if (!html) return { channels: {}, stadium: '', egyptBroadcast: '' };
+    
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const byCountry = {};
+    
+    // Method 1: Table rows
+    doc.querySelectorAll('table').forEach(t => {
+      t.querySelectorAll('tr').forEach(row => {
+        const cells = row.querySelectorAll('td');
+        if (cells.length >= 2) {
+          let country = cells[0].querySelector('a')?.textContent?.trim() || cells[0]?.textContent?.trim();
+          country = (country || '').replace(/\s+/g, ' ').trim();
+          
+          // Extract channels using innerHTML regex (more reliable than querySelectorAll on proxy HTML)
+          const cellHtml = cells[1].innerHTML || '';
+          const linkRx = /<a[^>]*>([^<]+)<\/a>/gi;
+          const chList = [];
+          let lm;
+          while ((lm = linkRx.exec(cellHtml)) !== null) {
+            const n = lm[1].trim();
+            if (n && n.length > 1 && n.length < 80) chList.push(n);
+          }
+          
+          // Fallback: no links found, split textContent by delimiters
+          if (!chList.length) {
+            const txt = (cells[1]?.textContent?.trim() || '');
+            txt.split(/[,،|]/).map(c => c.trim()).filter(c => c.length > 1 && c.length < 80).forEach(c => chList.push(c));
+          }
+          
+          if (country && country.length < 50 && chList.length) {
+            if (!byCountry[country]) byCountry[country] = [];
+            chList.forEach(ch => { if (!byCountry[country].includes(ch)) byCountry[country].push(ch); });
+          }
+        }
+      });
+    });
+    
+    // Method 2: Regex
+    if (!Object.keys(byCountry).length) {
+      for (const c of countries) {
+        const esc = c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        for (const p of [
+          new RegExp('>' + esc + '</a>\\s*</td>\\s*<td[^>]*>([\\s\\S]*?)</td>', 'gi'),
+          new RegExp(esc + '\\s*</td>\\s*<td[^>]*>([\\s\\S]*?)</td>', 'gi'),
+        ]) {
+          const m = p.exec(html);
+          if (m?.[1]) {
+            const clean = m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+            const chList = clean.split(/[,،|]/).map(x => x.trim()).filter(x => x.length > 1 && x.length < 80);
+            if (chList.length) { byCountry[c] = chList; break; }
+          }
+        }
+      }
+    }
+    
+    // Method 3: JSON in script tags
+    if (!Object.keys(byCountry).length) {
+      doc.querySelectorAll('script').forEach(s => {
+        const txt = s.textContent || '';
+        // Try to find JSON arrays/objects with broadcast info
+        try {
+          const matches = txt.match(/\[{[^[\]]{50,}}\]/g);
+          if (matches) {
+            for (const jsonStr of matches) {
+              try {
+                const arr = JSON.parse(jsonStr);
+                if (Array.isArray(arr)) {
+                  arr.forEach(item => {
+                    const c = item.country || item.Country || item.region || '';
+                    const ch = item.channel || item.Channel || item.name || item.broadcaster || '';
+                    if (c && ch) {
+                      if (!byCountry[c]) byCountry[c] = [];
+                      if (!byCountry[c].includes(ch)) byCountry[c].push(ch);
+                    }
+                  });
+                }
+              } catch(e) {}
+            }
+          }
+        } catch(e) {}
+      });
+    }
+    
+    // Filter
+    const result = [];
+    for (const [country, chs] of Object.entries(byCountry)) {
+      if (countries.some(c => country.toLowerCase().includes(c.toLowerCase()) || c.toLowerCase().includes(country.toLowerCase()))) {
+        chs.forEach(ch => {
+          ch = ch.trim();
+          if (ch && ch.length > 1 && !result.find(x => x.toLowerCase() === ch.toLowerCase())) result.push(ch);
+        });
+      }
+    }
+    
+    return { channels: result, stadium: '', egyptBroadcast: '' };
+  } catch(e) { return { channels: [], stadium: '', egyptBroadcast: '' }; }
+}
+
+// ============ DEBUG FIREBASE ============
+async function debugFirebase() {
+  const dbg = document.getElementById('debugBox');
+  dbg.style.display = 'block';
+  dbg.innerHTML = '';
+  const log = (msg, cls='') => { dbg.innerHTML += cls ? `<span class="${cls}">${msg}</span>\n` : msg + '\n'; };
+  
+  const date = document.getElementById('dateInput').value;
+  log('=== 🔍 Debug Firebase Structure ===', 'inf');
+  log('Date: ' + date);
+  log('');
+  
+  // Get first match
+  const snap = await db.collection('matches').where('date', '==', date).limit(3).get();
+  if (snap.empty) { log('❌ No matches found', 'er'); return; }
+  
+  for (const doc of snap.docs) {
+    const data = doc.data();
+    log(`📋 Match ID: ${doc.id}`, 'hl');
+    log(`   ${data.team1 || '?'} vs ${data.team2 || '?'}`);
+    log('');
+    log('   ALL FIELDS:', 'inf');
+    
+    for (const [key, val] of Object.entries(data)) {
+      const type = Array.isArray(val) ? 'array' : typeof val;
+      let display = '';
+      
+      if (Array.isArray(val)) {
+        display = `[${val.length} items] → ${JSON.stringify(val).substring(0, 200)}`;
+      } else if (typeof val === 'object' && val !== null) {
+        display = JSON.stringify(val).substring(0, 200);
+      } else {
+        display = String(val);
+      }
+      
+      // Highlight channel-related fields
+      const isChField = key.toLowerCase().includes('channel') || key.toLowerCase().includes('ch');
+      log(`   ${isChField ? '⚡' : '  '} ${key} (${type}): ${display}`, isChField ? 'hl' : '');
+    }
+    log('');
+  }
+  
+  // Also check channels collection
+  log('📡 Channels Collection (first 5):', 'inf');
+  const chSnap = await db.collection('channels').limit(5).get();
+  chSnap.docs.forEach(d => {
+    const ch = d.data();
+    log(`   ID: ${d.id} → name: "${ch.name}"${ch.satellite ? ', sat: ' + ch.satellite : ''}`);
+  });
+  
+  log('\n=== انتهى ===', 'inf');
+}
+
+// ============ VERIFY CHANNELS ============
+async function verifyChannels() {
+  const dbg = document.getElementById('debugBox');
+  dbg.style.display = 'block';
+  dbg.innerHTML = '';
+  const log = (msg, cls='') => { dbg.innerHTML += cls ? `<span class="${cls}">${msg}</span>\n` : msg + '\n'; };
+  
+  const date = document.getElementById('dateInput').value;
+  log('=== ✅ Verify Channels Write ===', 'inf');
+  log('Date: ' + date);
+  log('');
+  
+  // Get ALL matches for the date
+  const snap = await db.collection('matches').where('date', '==', date).get();
+  if (snap.empty) { log('❌ No matches found', 'er'); return; }
+  
+  // Find a match WITH channels and a match WITHOUT
+  let withCh = null, withoutCh = null;
+  
+  for (const d of snap.docs) {
+    const data = d.data();
+    const chs = data.channelIds;
+    if (chs && chs.length > 0 && !withCh) withCh = { id: d.id, data };
+    if ((!chs || chs.length === 0) && !withoutCh) withoutCh = { id: d.id, data };
+  }
+  
+  // Analyze match WITH channels
+  if (withCh) {
+    log(`📋 Match WITH channels: ${withCh.id}`, 'hl');
+    log(`   ${withCh.data.team1} vs ${withCh.data.team2}`);
+    const chs = withCh.data.channelIds;
+    log(`   channelIds field type: ${typeof chs}`, 'inf');
+    log(`   Array.isArray: ${Array.isArray(chs)}`);
+    log(`   Length: ${chs.length}`);
+    log('');
+    
+    for (let i = 0; i < Math.min(chs.length, 5); i++) {
+      const chId = chs[i];
+      log(`   [${i}] value: "${chId}"`, 'inf');
+      log(`       type: ${typeof chId}`);
+      log(`       constructor: ${chId?.constructor?.name}`);
+      
+      // Check if it's a DocumentReference
+      if (chId && typeof chId === 'object' && chId.path) {
+        log(`       ⚠️ THIS IS A DOCUMENT REFERENCE! path: ${chId.path}`, 'er');
+      }
+      
+      // Try to read the channel document
+      try {
+        let chDoc;
+        if (typeof chId === 'string') {
+          chDoc = await db.collection('channels').doc(chId).get();
+        } else if (chId && chId.get) {
+          // It's a reference
+          chDoc = await chId.get();
+        }
+        
+        if (chDoc && chDoc.exists) {
+          const chData = chDoc.data();
+          log(`       ✅ Channel doc exists: "${chData.name}"`, 'ok');
+          log(`       All fields: ${JSON.stringify(chData).substring(0, 200)}`);
+        } else {
+          log(`       ❌ Channel doc NOT FOUND!`, 'er');
+        }
+      } catch(e) {
+        log(`       ❌ Error reading channel: ${e.message}`, 'er');
+      }
+    }
+  } else {
+    log('⚠️ No matches with channels found for this date', 'hl');
+  }
+  
+  log('');
+  
+  // Analyze match WITHOUT channels
+  if (withoutCh) {
+    log(`📋 Match WITHOUT channels: ${withoutCh.id}`, 'hl');
+    log(`   ${withoutCh.data.team1} vs ${withoutCh.data.team2}`);
+    const chs = withoutCh.data.channelIds;
+    log(`   channelIds field: ${JSON.stringify(chs)}`);
+    log(`   type: ${typeof chs}`);
+  }
+  
+  log('');
+  
+  // Now check: read ALL channels and compare our created ones vs existing ones
+  log('📡 Channel Document Comparison:', 'inf');
+  const chSnap = await db.collection('channels').get();
+  let ourChannels = [], existingChs = [];
+  
+  chSnap.docs.forEach(d => {
+    const data = d.data();
+    const hasFreq = data.hasOwnProperty('frequency');
+    const hasFree = data.hasOwnProperty('free');
+    const hasSat = data.hasOwnProperty('satellite');
+    
+    // Our channels have satellite + frequency + free, existing might not
+    if (hasFree && hasSat && hasFreq) {
+      ourChannels.push({ id: d.id, ...data });
+    } else {
+      existingChs.push({ id: d.id, ...data });
+    }
+  });
+  
+  if (existingChs.length) {
+    log(`\n🔹 Existing channels (${existingChs.length}):`, 'hl');
+    existingChs.slice(0, 3).forEach(ch => {
+      log(`   ${ch.id}: ${JSON.stringify(ch)}`);
+    });
+  }
+  
+  if (ourChannels.length) {
+    log(`\n🔸 Our created channels (${ourChannels.length}):`, 'hl');
+    ourChannels.slice(0, 3).forEach(ch => {
+      log(`   ${ch.id}: ${JSON.stringify(ch)}`);
+    });
+  }
+  
+  // Key question: field structure difference
+  if (existingChs.length && ourChannels.length) {
+    log('\n🔑 Field comparison:', 'inf');
+    const eFields = Object.keys(existingChs[0]).sort().join(', ');
+    const oFields = Object.keys(ourChannels[0]).sort().join(', ');
+    log(`   Existing: [${eFields}]`);
+    log(`   Ours:     [${oFields}]`);
+    if (eFields !== oFields) {
+      log('   ⚠️ FIELD MISMATCH DETECTED!', 'er');
+    } else {
+      log('   ✅ Fields match', 'ok');
+    }
+  }
+  
+  log('\n=== انتهى التحقق ===', 'inf');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2387 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SatAir · Import</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --ink:      #090b12;
+  --paper:    #0d1117;
+  --card:     #111520;
+  --rim:      #1d2233;
+  --rim2:     #262d42;
+  --txt:      #dce2f0;
+  --sub:      #5a637d;
+  --green:    #00e5a0;
+  --blue:     #3d8eff;
+  --orange:   #ff6b35;
+  --red:      #ff3d5a;
+  --yellow:   #f0c94a;
+  --mono:     'IBM Plex Mono', monospace;
+  --sans:     'Cairo', sans-serif;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--ink);
+  color:var(--txt);
+  font-family:var(--sans);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── NOISE TEXTURE ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity:.025;
+  pointer-events:none;z-index:0;
+}
+
+/* ── SCANLINE ── */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.04) 2px,rgba(0,0,0,.04) 4px);
+  pointer-events:none;z-index:0;
+}
+
+.wrap{
+  position:relative;z-index:1;
+  max-width:800px;
+  margin:0 auto;
+  padding:32px 20px 100px;
+}
+
+/* ── HEADER ── */
+.hdr{
+  display:flex;align-items:center;gap:16px;
+  padding:0 0 28px;
+  border-bottom:1px solid var(--rim);
+  margin-bottom:36px;
+  animation:fadeDown .4s ease both;
+}
+
+.hdr-logo{
+  width:44px;height:44px;
+  background:linear-gradient(135deg,#1a2a5e,#0d1530);
+  border:1px solid var(--blue);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+  box-shadow:0 0 18px rgba(61,142,255,.25);
+  flex-shrink:0;
+}
+
+.hdr-info h1{
+  font-size:20px;font-weight:900;
+  letter-spacing:-.3px;color:var(--txt);
+  line-height:1;
+}
+
+.hdr-info p{
+  font-family:var(--mono);font-size:11px;
+  color:var(--sub);margin-top:3px;
+}
+
+.hdr-dot{
+  margin-right:auto;
+  display:flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:11px;
+  color:var(--green);
+}
+
+.hdr-dot::before{
+  content:'';
+  width:7px;height:7px;
+  background:var(--green);
+  border-radius:50%;
+  box-shadow:0 0 8px var(--green);
+  animation:pulse 2s infinite;
+}
+
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+
+/* ── TAB SWITCHER ── */
+
+/* ── PANEL ── */
+.panel{
+  border:1px solid var(--rim);
+  border-radius:16px;
+  overflow:hidden;
+  background:var(--card);
+  margin-bottom:20px;
+  animation:fadeUp .35s ease both;
+}
+
+.panel-top{
+  display:flex;align-items:center;gap:12px;
+  padding:18px 22px;
+  border-bottom:1px solid var(--rim);
+}
+
+.pt-icon{
+  width:34px;height:34px;
+  border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;flex-shrink:0;
+}
+.pt-icon.bl{background:rgba(61,142,255,.1);border:1px solid rgba(61,142,255,.2)}
+.pt-icon.or{background:rgba(255,107,53,.1);border:1px solid rgba(255,107,53,.2)}
+
+.panel-top h2{font-size:14px;font-weight:700}
+
+.panel-body{padding:22px}
+
+/* ── FIELD ── */
+.field{margin-bottom:18px}
+
+.field > label{
+  display:block;
+  font-family:var(--mono);font-size:10px;
+  color:var(--sub);text-transform:uppercase;letter-spacing:1.2px;
+  margin-bottom:7px;
+}
+
+input[type=date], input[type=text], select{
+  width:100%;
+  background:var(--ink);
+  border:1px solid var(--rim2);
+  border-radius:9px;
+  padding:11px 14px;
+  color:var(--txt);
+  font-size:14px;
+  font-family:var(--sans);
+  outline:none;
+  transition:border-color .18s, box-shadow .18s;
+  -webkit-appearance:none;
+  appearance:none;
+}
+
+input:focus, select:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px rgba(61,142,255,.1);
+}
+
+input.or:focus, select.or:focus{
+  border-color:var(--orange);
+  box-shadow:0 0 0 3px rgba(255,107,53,.1);
+}
+
+/* ── DATE SHORTCUTS ── */
+.date-row{
+  display:flex;gap:6px;margin-bottom:9px;
+}
+
+.d-btn{
+  flex:1;
+  background:var(--ink);
+  border:1px solid var(--rim2);
+  border-radius:7px;
+  padding:8px 4px;
+  font-family:var(--sans);font-size:12px;font-weight:600;
+  color:var(--sub);cursor:pointer;
+  transition:all .15s;
+}
+
+.d-btn:hover{border-color:var(--rim);color:var(--txt)}
+.d-btn.today-yk{border-color:var(--blue);color:var(--blue);background:rgba(61,142,255,.06)}
+/* الهالة بتمشي مع اللي مختاره — نفس شكل today-yk بس بتتحرك */
+.d-btn.on{border-color:var(--blue);color:var(--blue);background:rgba(61,142,255,.09);
+  box-shadow:0 0 0 2px rgba(61,142,255,.13)}
+
+/* مدى تواريخ */
+.range-row{display:flex;align-items:center;gap:7px}
+.range-row input{flex:1;min-width:0}
+.rg-lbl{font-size:11.5px;font-weight:700;color:var(--sub);flex:none}
+.d-btn.today-sez{border-color:var(--orange);color:var(--orange);background:rgba(255,107,53,.06)}
+
+/* ── TOGGLE ROW ── */
+.tog-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:11px 14px;
+  background:var(--ink);
+  border:1px solid var(--rim);
+  border-radius:9px;
+  margin-bottom:7px;
+  cursor:pointer;
+  transition:border-color .15s;
+}
+.tog-row:hover{border-color:var(--rim2)}
+.tog-row span{font-size:13px;font-weight:600}
+
+.tog{position:relative;width:36px;height:20px;flex-shrink:0}
+.tog input{opacity:0;width:0;height:0;position:absolute}
+.tog-track{
+  position:absolute;inset:0;
+  background:var(--rim2);border-radius:10px;
+  transition:background .2s;
+}
+.tog input:checked ~ .tog-track{background:var(--blue)}
+.tog-track.or-track{}
+.tog input:checked ~ .tog-track.or-track{background:var(--orange)}
+.tog-thumb{
+  position:absolute;
+  left:3px;top:3px;
+  width:14px;height:14px;
+  background:#fff;border-radius:50%;
+  transition:transform .2s;
+  pointer-events:none;
+}
+.tog input:checked ~ .tog-thumb{transform:translateX(16px)}
+
+/* ── SPORT GRID ── */
+.sport-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;margin-bottom:18px;
+}
+
+.sp-pill{
+  background:var(--ink);
+  border:1px solid var(--rim);
+  border-radius:10px;
+  padding:12px 6px 10px;
+  text-align:center;
+  cursor:pointer;
+  transition:all .18s;
+  user-select:none;
+}
+
+.sp-pill:hover{border-color:var(--rim2)}
+.sp-pill.sel{border-color:var(--orange);background:rgba(255,107,53,.07)}
+.sp-pill .se{font-size:22px;display:block;margin-bottom:4px}
+.sp-pill .sn{font-size:10px;font-weight:700;color:var(--sub);font-family:var(--mono)}
+.sp-pill.sel .sn{color:var(--orange)}
+
+/* ── SPORT KEY ROW ── */
+.key-row{
+  display:flex;align-items:center;
+  background:var(--ink);
+  border:1px solid var(--rim2);
+  border-radius:9px;
+  overflow:hidden;
+}
+.key-row .key-label{
+  font-family:var(--mono);font-size:11px;
+  color:var(--orange);
+  background:rgba(255,107,53,.08);
+  border-left:1px solid var(--rim2);
+  padding:11px 12px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.key-row input{
+  border:none;background:transparent;
+  direction:ltr;text-align:left;
+  padding:11px 12px;font-size:13px;
+  box-shadow:none;
+}
+
+/* ── BUTTON ── */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 28px;
+  border:none;border-radius:10px;
+  font-family:var(--sans);font-size:14px;font-weight:700;
+  cursor:pointer;
+  transition:all .2s;
+  width:100%;
+}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none!important}
+.btn:not(:disabled):hover{transform:translateY(-1px)}
+.btn:not(:disabled):active{transform:translateY(0)}
+
+.btn-blue{
+  background:linear-gradient(135deg,#3d8eff,#1a5acc);
+  color:#fff;
+  box-shadow:0 4px 20px rgba(61,142,255,.28);
+}
+.btn-orange{
+  background:linear-gradient(135deg,#ff6b35,#cc3a10);
+  color:#fff;
+  box-shadow:0 4px 20px rgba(255,107,53,.28);
+}
+.btn-green{
+  background:linear-gradient(135deg,#00e5a0,#00b87a);
+  color:#07080d;
+  box-shadow:0 4px 20px rgba(0,229,160,.2);
+}
+.btn-ghost{
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--rim2);
+  color:var(--sub);
+}
+.btn-ghost:hover:not(:disabled){color:var(--txt);background:rgba(255,255,255,.07)}
+
+.btn-row{display:flex;gap:9px;margin-top:6px}
+.btn-row .btn{width:auto;flex:1}
+.btn-row .btn-ghost{flex:.35}
+
+/* ── STATUS ── */
+.status{
+  display:none;
+  align-items:flex-start;gap:10px;
+  padding:13px 16px;
+  border-radius:10px;
+  margin-top:14px;
+  font-size:13px;
+  font-weight:600;
+  line-height:1.5;
+  animation:fadeUp .2s ease;
+}
+.status.on{display:flex}
+.status.info{background:rgba(61,142,255,.07);border:1px solid rgba(61,142,255,.18);color:#7ab3ff}
+.status.ok  {background:rgba(0,229,160,.07);border:1px solid rgba(0,229,160,.18);color:var(--green)}
+.status.err {background:rgba(255,61,90,.07);border:1px solid rgba(255,61,90,.18);color:#ff8fa3}
+
+.spin{
+  width:16px;height:16px;flex-shrink:0;
+  border:2px solid currentColor;
+  border-top-color:transparent;
+  border-radius:50%;
+  animation:spin .65s linear infinite;
+  margin-top:1px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── PREVIEW PANEL ── */
+.preview{
+  display:none;
+  border:1px solid var(--rim);
+  border-radius:16px;
+  overflow:hidden;
+  background:var(--card);
+  margin-bottom:20px;
+  animation:fadeUp .3s ease;
+}
+.preview.on{display:block}
+
+.prev-hdr{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 22px;
+  border-bottom:1px solid var(--rim);
+}
+.prev-hdr h3{font-size:14px;font-weight:700}
+.prev-hdr span{
+  font-family:var(--mono);font-size:11px;
+  color:var(--sub);
+}
+
+/* ── STATS ROW ── */
+.stats-row{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-bottom:1px solid var(--rim);
+}
+.stat{
+  padding:14px 18px;
+  text-align:center;
+}
+.stat+.stat{border-right:1px solid var(--rim)}
+.stat-n{
+  display:block;
+  font-family:var(--mono);font-size:26px;font-weight:700;
+  color:var(--txt);line-height:1;
+}
+.stat-l{
+  display:block;
+  font-size:11px;color:var(--sub);
+  margin-top:4px;font-family:var(--mono);
+}
+
+/* ── MATCH LIST ── */
+.m-list{
+  max-height:400px;overflow-y:auto;
+  padding:14px;
+}
+.m-list::-webkit-scrollbar{width:3px}
+.m-list::-webkit-scrollbar-thumb{background:var(--rim2);border-radius:2px}
+
+.m-card{
+  display:flex;align-items:center;gap:10px;
+  padding:11px 14px;
+  background:var(--ink);
+  border:1px solid var(--rim);
+  border-radius:10px;
+  margin-bottom:7px;
+  transition:border-color .15s;
+}
+.m-card:hover{border-color:var(--rim2)}
+.m-card:last-child{margin-bottom:0}
+
+.m-comp{
+  width:120px;flex-shrink:0;
+  font-family:var(--mono);font-size:10px;
+  color:var(--sub);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+
+.m-inner{flex:1;min-width:0}
+.m-teams{font-size:13px;font-weight:700}
+.m-vs{font-weight:400;color:var(--sub);margin:0 4px}
+
+.m-chs{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.ch-pill{
+  font-family:var(--mono);font-size:9px;
+  padding:2px 6px;
+  border-radius:4px;
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--rim2);
+  color:var(--sub);
+}
+
+.m-time{
+  flex-shrink:0;
+  font-family:var(--mono);font-size:11px;font-weight:700;
+  padding:4px 9px;
+  border-radius:6px;
+}
+.m-time.bl{color:var(--blue);background:rgba(61,142,255,.09);border:1px solid rgba(61,142,255,.15)}
+.m-time.or{color:var(--orange);background:rgba(255,107,53,.09);border:1px solid rgba(255,107,53,.15)}
+
+/* ── PROGRESS ── */
+.prog-wrap{
+  padding:14px 22px 18px;
+  border-top:1px solid var(--rim);
+  display:none;
+}
+.prog-bar{
+  height:2px;
+  background:var(--rim);
+  border-radius:1px;
+  overflow:hidden;margin-bottom:7px;
+}
+.prog-fill{
+  height:100%;width:0%;
+  border-radius:1px;
+  transition:width .3s;
+}
+.prog-fill.bl{background:linear-gradient(90deg,var(--blue),var(--green))}
+.prog-fill.or{background:linear-gradient(90deg,var(--orange),var(--yellow))}
+.prog-txt{font-family:var(--mono);font-size:10px;color:var(--sub)}
+
+/* ── PREVIEW FOOTER ── */
+.prev-ftr{
+  padding:14px 22px;
+  border-top:1px solid var(--rim);
+}
+
+/* ── DIVIDER ── */
+.divider{
+  display:flex;align-items:center;gap:10px;
+  margin:18px 0 14px;
+}
+.div-line{flex:1;height:1px;background:var(--rim)}
+.div-txt{
+  font-family:var(--mono);font-size:9px;
+  color:var(--sub);text-transform:uppercase;letter-spacing:1.5px;
+  white-space:nowrap;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes fadeUp  {from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none}}
+
+
+/* ── ⚙️ لوحة الخيارات المطويّة ── */
+.opt-btn{
+  width:100%;display:flex;align-items:center;gap:9px;
+  background:var(--card);border:1px solid var(--rim);border-radius:11px;
+  padding:11px 13px;margin:2px 0 9px;
+  font-family:inherit;font-size:12.5px;font-weight:700;color:var(--sub);
+  cursor:pointer;transition:border-color .18s,color .18s,background .18s;
+}
+.opt-btn:hover{border-color:var(--rim2);color:var(--txt);background:rgba(255,255,255,.025)}
+.opt-btn.on{border-color:rgba(99,102,241,.45);color:#c7d2fe;background:rgba(99,102,241,.06)}
+.opt-btn svg{opacity:.75;flex:none;transition:transform .4s ease}
+.opt-btn.on svg{transform:rotate(90deg);opacity:1}
+.opt-chev{margin-inline-start:auto;font-size:11px;opacity:.55;transition:transform .25s ease}
+.opt-btn.on .opt-chev{transform:rotate(180deg)}
+.opt-badge{
+  background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.3);
+  border-radius:20px;padding:2px 9px;font-size:10.5px;font-weight:800;
+}
+.opts-box{
+  overflow:hidden;max-height:0;opacity:0;
+  transition:max-height .3s ease,opacity .22s ease;
+}
+.opts-box.on{max-height:640px;opacity:1}
+
+
+/* ── FETCH CHANNELS (LST) ── */
+
+.quick-btns{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.q-btn{
+  background:var(--ink);border:1px solid var(--rim2);border-radius:7px;
+  padding:6px 12px;font-family:var(--sans);font-size:11px;font-weight:700;
+  color:var(--sub);cursor:pointer;transition:all .15s;
+}
+.q-btn:hover{border-color:rgba(168,85,247,.4);color:#d8b4fe;background:rgba(168,85,247,.07)}
+
+.c-section{margin-bottom:8px}
+.c-section-lbl{
+  font-family:var(--mono);font-size:9px;font-weight:700;
+  color:var(--sub);text-transform:uppercase;letter-spacing:1px;
+  margin-bottom:5px;display:block;
+}
+.c-pills{display:flex;flex-wrap:wrap;gap:4px}
+
+.c-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 9px;background:var(--ink);
+  border:1px solid var(--rim2);border-radius:6px;
+  cursor:pointer;font-size:11px;font-weight:700;
+  transition:all .15s;user-select:none;white-space:nowrap;
+}
+.c-pill:hover{border-color:var(--sub)}
+.c-pill.on{background:rgba(168,85,247,.1);border-color:rgba(168,85,247,.35);color:#d8b4fe}
+.c-pill input{width:12px;height:12px;cursor:pointer;accent-color:#a855f7;margin:0}
+
+.pills-wrap{
+  background:var(--ink);border:1px solid var(--rim);border-radius:10px;
+  padding:12px;max-height:220px;overflow-y:auto;
+}
+.pills-wrap::-webkit-scrollbar{width:3px}
+.pills-wrap::-webkit-scrollbar-thumb{background:var(--rim2);border-radius:2px}
+
+.comp-grp{margin-bottom:10px}
+.comp-grp-hdr{
+  display:flex;align-items:center;gap:8px;padding:7px 12px;
+  background:rgba(168,85,247,.06);border:1px solid rgba(168,85,247,.12);
+  border-radius:8px;margin-bottom:6px;
+}
+.comp-grp-hdr .cn{font-size:13px;font-weight:700;flex:1}
+.comp-grp-hdr .cc{font-family:var(--mono);font-size:11px;color:rgba(168,85,247,.8)}
+
+.lst-card{
+  padding:11px 14px;background:var(--ink);
+  border:1px solid var(--rim);border-radius:10px;margin-bottom:7px;
+  transition:border-color .15s;
+}
+.lst-card:hover{border-color:var(--rim2)}
+.lst-card .lc-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lst-card .lc-teams{font-size:13px;font-weight:700;flex:1;min-width:180px}
+.lst-card .lc-en{font-family:var(--mono);font-size:9px;color:var(--sub);margin-top:3px}
+.lst-card .lc-chs{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+
+.lc-tag{font-family:var(--mono);font-size:9px;padding:2px 6px;border-radius:4px}
+.lc-tag.new{background:rgba(0,229,160,.08);color:var(--green);border:1px solid rgba(0,229,160,.18)}
+.lc-tag.old{background:rgba(255,255,255,.04);color:var(--sub);border:1px solid var(--rim2)}
+
+.lc-badge{
+  font-family:var(--mono);font-size:9px;font-weight:700;
+  padding:3px 8px;border-radius:5px;white-space:nowrap;flex-shrink:0;
+}
+.lc-badge.ok  {background:rgba(0,229,160,.1);color:var(--green);border:1px solid rgba(0,229,160,.2)}
+.lc-badge.miss{background:rgba(255,61,90,.08);color:#ff8fa3;border:1px solid rgba(255,61,90,.15)}
+.lc-badge.warn{background:rgba(240,201,74,.08);color:var(--yellow);border:1px solid rgba(240,201,74,.18)}
+
+.btn-purple{
+  background:linear-gradient(135deg,#a855f7,#7c3aed);
+  color:#fff;box-shadow:0 4px 20px rgba(168,85,247,.28);
+}
+
+.dbg-box{
+  background:rgba(0,0,0,.5);border:1px solid rgba(168,85,247,.15);
+  border-radius:10px;padding:14px;margin-top:14px;
+  font-family:var(--mono);font-size:10px;color:var(--sub);
+  max-height:300px;overflow-y:auto;direction:ltr;text-align:left;
+  white-space:pre-wrap;word-break:break-all;line-height:1.5;
+  display:none;
+}
+.dbg-box .ok{color:var(--green)}.dbg-box .er{color:var(--red)}.dbg-box .hl{color:var(--yellow)}.dbg-box .inf{color:var(--blue)}
+
+/* ── LST ORIGINAL STYLES ── */
+
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+    body{background:linear-gradient(135deg,#0f172a,#1e293b);min-height:100vh;color:#fff;padding:20px}
+    .wrap{max-width:900px;margin:0 auto}
+    .hdr{text-align:center;margin-bottom:28px}
+    .hdr h1{font-size:26px;font-weight:800;background:linear-gradient(135deg,#a78bfa,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hdr p{color:#94a3b8;font-size:13px;margin-top:6px;line-height:1.6}
+    .card{background:rgba(30,41,59,0.75);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:24px;margin-bottom:20px}
+    .card h2{font-size:17px;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:8px}
+    .fg{margin-bottom:16px}
+    .fg>label{display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
+    input[type=date],input[type=text]{width:100%;background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:#fff;font-size:14px;outline:0}
+    input:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,0.12)}
+    .btn{border:none;color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:7px}
+    .btn:hover{transform:translateY(-1px)}
+    .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    .btn-purple{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 4px 14px rgba(139,92,246,0.35)}
+    .btn-green{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 4px 14px rgba(16,185,129,0.35)}
+    .btn-ghost{background:rgba(100,116,139,0.15);box-shadow:none}
+    .st{padding:14px 20px;border-radius:10px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px}
+    .st.info{background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);color:#a78bfa}
+    .st.ok{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);color:#22c55e}
+    .st.err{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);color:#ef4444}
+    .st.warn{background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.25);color:#facc15}
+    .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .pill{display:flex;align-items:center;gap:4px;padding:5px 10px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;transition:.15s;border:1px solid rgba(255,255,255,0.08);background:rgba(15,23,42,0.5)}
+    .pill:hover{background:rgba(139,92,246,0.1);border-color:rgba(139,92,246,0.3)}
+    .pill.hi{background:rgba(139,92,246,0.15);border-color:rgba(139,92,246,0.35)}
+    .pill input{width:14px;height:14px;cursor:pointer}
+    .mlist{display:grid;gap:8px}
+    .mcard{padding:14px 16px;background:rgba(15,23,42,0.5);border:1px solid rgba(255,255,255,0.06);border-radius:12px}
+    .mcard .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .mcard .teams{font-weight:700;font-size:14px;flex:1;min-width:200px}
+    .mcard .time{color:#a78bfa;font-size:13px;font-weight:700}
+    .mcard .chs{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
+    .chtag{display:inline-block;padding:3px 8px;border-radius:5px;font-size:10px;font-weight:600}
+    .chtag.new{background:rgba(16,185,129,0.12);color:#6ee7b7;border:1px solid rgba(16,185,129,0.2)}
+    .chtag.old{background:rgba(100,116,139,0.1);color:#94a3b8;border:1px solid rgba(100,116,139,0.15)}
+    .pbar{height:6px;background:rgba(15,23,42,0.8);border-radius:3px;overflow:hidden;margin:10px 0}
+    .pbar .fill{height:100%;background:linear-gradient(90deg,#8b5cf6,#10b981);border-radius:3px;transition:width .3s}
+    .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700}
+    .badge.found{background:rgba(16,185,129,0.15);color:#22c55e}
+    .badge.miss{background:rgba(239,68,68,0.1);color:#f87171}
+    .acts{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+    .grp{margin-bottom:16px}
+    .grp-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:8px 12px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.15);border-radius:10px}
+    .grp-hdr .name{font-weight:700;font-size:14px;flex:1}
+    .grp-hdr .cnt{font-size:12px;color:#a78bfa;font-weight:600}
+    .dbg{margin-top:14px;padding:14px;background:rgba(0,0,0,0.4);border:1px solid rgba(139,92,246,0.15);border-radius:10px;font-size:11px;max-height:500px;overflow-y:auto;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;color:#94a3b8;font-family:'Courier New',monospace;line-height:1.5}
+    .dbg .ok{color:#22c55e} .dbg .er{color:#ef4444} .dbg .hl{color:#facc15} .dbg .inf{color:#60a5fa}
+  
+/* ── MOBILE ── */
+@media(max-width:520px){
+  .sport-grid{grid-template-columns:repeat(4,1fr)}
+  .m-comp{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-logo">📡</div>
+  <div class="hdr-info">
+    <h1>SatAir Import</h1>
+    <p>match-data-pipeline // v3.0</p>
+  </div>
+  <div class="hdr-dot">Firebase connected</div>
+</header>
+
+
+
+
+
+<!-- ══════════════════════════════════════
+     JDWEL
+══════════════════════════════════════ -->
+<div id="pnl-jd">
+
+  <div class="panel">
+    <div class="panel-top">
+      <div class="pt-icon" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">📊</div>
+      <h2>إعدادات الاستيراد · ysscores</h2>
+    </div>
+    <div class="panel-body">
+
+      <!-- يوم واحد — الهالة الزرقا بتمشي مع اللي مختاره، وبتروح
+           خالص لو اخترت تاريخ من التقويم مش من الأزرار. -->
+      <div class="field">
+        <label>يوم واحد</label>
+        <div class="date-row">
+          <button class="d-btn" data-off="0" onclick="setJdDate(0)">اليوم</button>
+          <button class="d-btn" data-off="1" onclick="setJdDate(1)">غداً</button>
+          <button class="d-btn" data-off="2" onclick="setJdDate(2)">بعد غد</button>
+        </div>
+        <input type="date" id="jdDate" onchange="jdSyncDayBtns()">
+      </div>
+
+      <!-- مدى تواريخ — إنت اللي بتختار من إمتى لإمتى -->
+      <div class="field">
+        <label>أو مدى تواريخ</label>
+        <div class="range-row">
+          <span class="rg-lbl">من</span>
+          <input type="date" id="jdFrom" onchange="jdRangeChanged()">
+          <span class="rg-lbl">إلى</span>
+          <input type="date" id="jdTo" onchange="jdRangeChanged()">
+        </div>
+        <div class="date-row" style="margin-top:7px">
+          <button class="d-btn" data-days="3"  onclick="jdPreset(3)">٣ أيام</button>
+          <button class="d-btn" data-days="7"  onclick="jdPreset(7)">أسبوع</button>
+          <button class="d-btn" data-days="14" onclick="jdPreset(14)">أسبوعين</button>
+        </div>
+      </div>
+
+      <!-- ⚙️ الخيارات مخبّية — الشاشة تفضل نضيفة، والافتراضي صح.
+           الشارة الصفرا بتبان لو فيه خيار مش على وضعه الطبيعي، عشان
+           ماتستوردش وإنت ناسي إن تعديل الميعاد شغّال. -->
+      <button type="button" class="opt-btn" id="jdOptsBtn" onclick="jdToggleOpts()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+        <span>خيارات الاستيراد</span>
+        <span class="opt-badge" id="jdOptsBadge" style="display:none"></span>
+        <span class="opt-chev">▾</span>
+      </button>
+
+      <div class="opts-box" id="jdOpts">
+
+      <label class="tog-row">
+        <span>تجاهل المباريات المكررة</span>
+        <div class="tog">
+          <input type="checkbox" id="jdSkipDup" checked>
+          <div class="tog-track"></div>
+          <div class="tog-thumb"></div>
+        </div>
+      </label>
+      <label class="tog-row">
+        <span>حدّث المباريات الموجودة (قناة/معلق/ملعب/ميعاد)</span>
+        <div class="tog">
+          <input type="checkbox" id="jdUpdateDup" checked>
+          <div class="tog-track"></div>
+          <div class="tog-thumb"></div>
+        </div>
+      </label>
+      <label class="tog-row">
+        <span>تجاهل الكاش (مستحسن يفضل شغّال)</span>
+        <div class="tog">
+          <input type="checkbox" id="jdFresh" checked>
+          <div class="tog-track"></div>
+          <div class="tog-thumb"></div>
+        </div>
+      </label>
+      <label class="tog-row">
+        <span>إضافة القنوات الناقلة تلقائياً</span>
+        <div class="tog">
+          <input type="checkbox" id="jdAutoChannels" checked>
+          <div class="tog-track"></div>
+          <div class="tog-thumb"></div>
+        </div>
+      </label>
+
+      <!-- ⚠️ حل مؤقت: النسخة المنشورة على جوجل بلاي لسه فيها بج التوقيت
+           الصيفي (بتحسب +2 وإحنا +3). لحد ما التحديث يتقبل، نقدر نحفظ
+           الميعاد ناقص ساعة فيظهر صح في التطبيق القديم. -->
+      <div class="tog-row" style="cursor:default">
+        <span>تعديل الميعاد المحفوظ <span style="opacity:.55;font-weight:500">— مؤقت</span></span>
+        <select id="jdShift" onchange="jdShiftChanged()"
+          style="background:#0b1020;color:#e6eaf5;border:1px solid var(--rim2);border-radius:7px;
+                 padding:6px 9px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer">
+          <option value="0">من غير تعديل</option>
+          <option value="-60">أخّر ساعة (−1)</option>
+          <option value="60">قدّم ساعة (+1)</option>
+        </select>
+      </div>
+      <div id="jdShiftNote" style="display:none;margin:-2px 0 7px;padding:9px 12px;border-radius:9px;
+           background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.35);
+           color:#fbbf24;font-size:12px;line-height:1.65;font-weight:600"></div>
+
+      </div><!-- /opts-box -->
+
+      <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+        <button class="btn btn-blue" id="jdFetchBtn" onclick="jdSearch()" style="background:linear-gradient(135deg,#6366f1,#8b5cf6)">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <span id="jdDayLbl">جلب مباريات اليوم</span>
+        </button>
+        <button class="btn" id="jdWeekBtn" onclick="jdSearchRange()" style="background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span id="jdRangeLbl">جلب المدى</span>
+        </button>
+      </div>
+
+      <div class="status" id="jdStatus"></div>
+      <!-- تفاصيل الفرق اللي اتعملت جديدة — عشان تراجعها من غير تخمين -->
+      <div id="jdNewTeams" style="display:none;margin-top:9px;padding:11px 13px;border-radius:10px;
+           background:rgba(99,102,241,.07);border:1px solid rgba(99,102,241,.28);font-size:12.5px;line-height:1.9"></div>
+
+    </div>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="preview" id="jdPreview">
+    <div class="prev-hdr">
+      <h3>📋 معاينة المباريات</h3>
+      <span id="jdCount">—</span>
+    </div>
+    <div class="stats-row" id="jdStats"></div>
+    
+    <!-- Competition Filter -->
+    <div id="jdCompFilter" style="display:none;margin:10px 0;padding:12px;background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.2);border-radius:12px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:13px;font-weight:700;color:#a5b4fc">🏆 اختر البطولات للاستيراد</span>
+        <div style="display:flex;gap:6px">
+          <button onclick="jdSelectAllComps(true)" style="background:rgba(99,102,241,0.2);color:#a5b4fc;border:none;border-radius:6px;padding:3px 8px;font-size:10px;cursor:pointer;font-family:var(--sans)">تحديد الكل</button>
+          <button onclick="jdSelectAllComps(false)" style="background:rgba(255,61,90,0.15);color:#ff6b7a;border:none;border-radius:6px;padding:3px 8px;font-size:10px;cursor:pointer;font-family:var(--sans)">إلغاء الكل</button>
+        </div>
+      </div>
+      <div id="jdCompList" style="display:flex;flex-wrap:wrap;gap:6px;max-height:200px;overflow-y:auto"></div>
+      <div style="margin-top:8px;padding:8px 10px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:8px;font-size:11px;color:#fbbf24;line-height:1.7">
+        ⏰ المواعيد اللي تحت تقريبية — ysscores بيعرضها حسب جلسة المتصفح والبروكسي مالوش جلسة.
+        وقت الاستيراد بنقراها من التوقيت العالمي في صفحة كل ماتش ونحوّلها لتوقيت القاهرة، فاللي هيتحفظ صح.
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:var(--sub)">
+        <span id="jdSelectedCount">0</span> بطولة مختارة · <span id="jdSelectedMatches">0</span> مباراة
+      </div>
+    </div>
+    
+    <div class="m-list" id="jdList"></div>
+    <div class="prog-wrap" id="jdProg">
+      <div class="prog-bar"><div class="prog-fill bl" id="jdFill" style="background:linear-gradient(90deg,#6366f1,#8b5cf6)"></div></div>
+      <div class="prog-txt" id="jdProgTxt">جاري الاستيراد...</div>
+    </div>
+    <div class="prev-ftr">
+      <div class="btn-row">
+        <button class="btn btn-green" id="jdImportBtn" onclick="jdImport()">✅ استيراد المحدد</button>
+        <button class="btn btn-ghost" onclick="jdCancel()">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /pnl-jd -->
+
+</div><!-- /wrap -->
+
+<script>
+/* ════════════════════════════════════════
+   FIREBASE
+════════════════════════════════════════ */
+firebase.initializeApp({
+  apiKey:"AIzaSyCwNuRAtzHoXmPbkGELobjs4yucml2h8yo",
+  authDomain:"satair-6983b.firebaseapp.com",
+  projectId:"satair-6983b",
+  storageBucket:"satair-6983b.firebasestorage.app",
+  messagingSenderId:"127845839253",
+  appId:"1:127845839253:web:b2578d14fe9626a896469c"
+});
+const db = firebase.firestore();
+
+/* ⚠️⚠️ ysscores قفل على سيرفرات Cloudflare (بيرجّع 403 وصفحة
+   «Just a moment»)، فالبروكسي المستضاف بطّل يعدّي. الأداة دلوقتي
+   بتشتغل من جهازك: شغّل  node tools\satair-local.mjs  وافتحها من
+   http://localhost:8787 — ساعتها بتجيب الصفحات من جهازك مباشرة.
+   ولو فتحتها من الاستضافة زي زمان، بترجع للبروكسي القديم لوحدها
+   (ومش هيشتغل طول ما الحجب موجود — بس مابنكسرش حاجة). */
+const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
+const RUNNING_LOCAL = LOCAL_HOSTS.indexOf(location.hostname) !== -1;
+const OWN_PROXY_URL = RUNNING_LOCAL
+  ? location.origin
+  : 'https://satairimage.naderelalmy.workers.dev';
+
+/* ── المرحلة (competitionStage) ──────────────────────────────
+   ysscores بيدي المرحلة في مكانين:
+     • صفحة اليوم  → خاصية title على صف الماتش. قصيرة ونضيفة.
+       من صفحة ١٧-٠٩ الحقيقية (٤٨ ماتش): «الجولة 1» ×١٥ · «ربع نهائي» ×٧
+       · «الجولة 5» ×٦ · «الدور الثالث» · «النهائي» · «الجولة 21» …
+     • صفحة الماتش → صف «الجولة»، وبيزود الذهاب/الإياب:
+       «الجولة 5 - مباراة الذهاب»
+
+   ⚠️ كلمة «مباراة» زيادة مالهاش لازمة جوه قوسين جنب اسم البطولة،
+      فبنشيلها بس: «الجولة 5 - الذهاب». وماعدا كده بنكتب اللي الموقع
+      قاله **زي ما هو** — مابنحوّلوش لصيغة أزرار الأدمن، لأن أي خريطة
+      تحويل هتبقى تخمين على بطولات مشوفناش منها عينات، وقيمة غلط أسوأ
+      من قيمة خام. */
+function jdStageOf(m) {
+  let s = String((m && m.round) || '').replace(/\s+/g, ' ').trim();
+  if (!s) return '';
+  /* ⚠️ من غير \b. في جافاسكريبت \b محسوبة على حروف ASCII بس، فـ
+     /\bمباراة/ عمرها ما بتطابق حاجة عربية — الاختبار مسكها: النص رجع
+     «الجولة 5 - مباراة الذهاب» زي ما هو. */
+  s = s.replace(/مباراة\s+/g, '').replace(/\s*-\s*/g, ' - ').trim();
+  // شرطة سايبة في الأول أو الآخر بعد التنضيف
+  return s.replace(/^-\s*|\s*-$/g, '').trim();
+}
+
+/* ── matchDays Helpers ── */
+// قراءة مباريات يوم معين من matchDays
+async function getMatchesByDate(date) {
+  const docSnap = await db.collection('matchDays').doc(date).get();
+  if (!docSnap.exists) return [];
+  return (docSnap.data().matches || []).map(m => ({ ...m, date }));
+}
+
+// Cache لقراءة matchDays — يقرأ مرة واحدة لكل يوم
+const _dayCache = {};
+async function getCachedDayMatches(date) {
+  if (_dayCache[date]) return _dayCache[date];
+  _dayCache[date] = await getMatchesByDate(date);
+  return _dayCache[date];
+}
+function clearDayCache(date) { if (date) delete _dayCache[date]; else Object.keys(_dayCache).forEach(k => delete _dayCache[k]); }
+
+// حفظ كل مباريات يوم معين في matchDays
+async function saveDayMatches(date, matchesArray) {
+  await db.collection('matchDays').doc(date).set({
+    date,
+    matches: matchesArray.map(m => { const { date: d, ...rest } = m; return rest; }),
+    updatedAt: new Date().toISOString()
+  });
+}
+
+// إضافة مباراة جديدة ليوم معين — يضيف في cache ويكتب دفعة واحدة لاحقاً
+const _pendingAdds = {}; // { date: [match, match, ...] }
+function queueAddMatch(date, matchData) {
+  const newId = 'm_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+  const newMatch = { ...matchData, id: newId, date };
+  if (!_pendingAdds[date]) _pendingAdds[date] = [];
+  _pendingAdds[date].push(newMatch);
+  if (_dayCache[date]) _dayCache[date].push(newMatch);
+  return newMatch;
+}
+
+async function flushAllAdds() {
+  const dates = Object.keys(_pendingAdds);
+  if (!dates.length) return;
+  for (const date of dates) {
+    try {
+      const existing = await getMatchesByDate(date);
+      const newMatches = _pendingAdds[date];
+      const all = [...existing, ...newMatches.map(m => { const { date: d, ...rest } = m; return rest; })];
+      const seen = new Set();
+      const deduped = all.filter(m => { if (seen.has(m.id)) return false; seen.add(m.id); return true; });
+      await saveDayMatches(date, deduped);
+    } catch(e) { console.error(`❌ flush adds ${date}:`, e.message); }
+  }
+  for (const d of dates) delete _pendingAdds[d];
+  clearDayCache();
+}
+
+// فحص تكرار مباراة في يوم معين داخل matchDays — من cache (0 reads بعد أول مرة)
+// ⚠️ الاستيراد كان بيتجاهل المباراة المكررة تماماً. يعني لو الموقع
+//    ضاف المعلق أو القناة بعد ما استوردت، إعادة الاستيراد ماكانتش
+//    بتوصّلهم — المباراة بتتخطى من أصله. دي كانت المشكلة الحقيقية،
+//    مش الكاش.
+const _pendingUpd = {};   // { date: [{ team1, team2, fields }] }
+
+/* strategies: إزاي كل حقل يتدمج مع اللي موجود.
+   'union'    → قايمة: بنضيف الجديد للقديم، مابنشيلش حاجة.
+   'mergeMap' → خريطة: بنضيف/نحدّث المفاتيح الجاية بس، والباقي زي ما هو.
+   من غير strategy → الحقل بيتكتب مكان القديم (السلوك القديم). */
+function queueUpdateMatch(date, team1, team2, fields, strategies) {
+  if (!_pendingUpd[date]) _pendingUpd[date] = [];
+  _pendingUpd[date].push({ team1, team2, fields, strategies: strategies || {} });
+}
+
+// بيرجّع عدد المباريات اللي اتغيّرت فعلاً
+async function flushAllUpdates() {
+  const dates = Object.keys(_pendingUpd);
+  if (!dates.length) return 0;
+  let changed = 0;
+
+  for (const date of dates) {
+    let day;
+    try { day = await getMatchesByDate(date); } catch (e) { continue; }
+    let touched = false;
+
+    const next = day.map(mm => {
+      const u = _pendingUpd[date].find(x => x.team1 === mm.team1 && x.team2 === mm.team2);
+      if (!u) return mm;
+      const merged = { ...mm };
+      let diff = false;
+      Object.keys(u.fields).forEach(k => {
+        const v = u.fields[k];
+        const st = (u.strategies || {})[k];
+
+        /* ⚠️⚠️ القنوات لازم تتدمج مش تتكتب مكان القديم.
+           الباج: لو ضفت ٤ قنوات للماتش من الأدمن، وبعدين عملت استيراد
+           تاني لنفس اليوم عشان الموقع ضاف معلق — الاستيراد كان بيكتب
+           قايمة القنوات بتاعته (قناة أو اتنين) **مكان** الأربعة، فشغلك
+           اليدوي بيضيع كله. ونفس الحكاية لخريطة المعلقين: كانت بتتكتب
+           كاملة، فأي معلق حطيته لقناة الموقع مايعرفهاش بيتمسح.
+           القاعدة دلوقتي: الاستيراد بيضيف ويحدّث — عمره ما بيشيل. */
+        /* ⚠️⚠️ "اتحاد" لوحده كان ناقص: لو ys غيّر القناة (كانت beIN 1
+           وبقت beIN 2)، الاتحاد بيضيف الجديدة **ويسيب القديمة الغلط**.
+           فالماتش بيتراكم عليه قنوات مش صح.
+           الحل: الاستيراد بيفتكر القنوات اللي هو حطها (importedChannelIds).
+           وقت التحديث بيشيل بتوعه اللي ماعادتش موجودة عنده بس — وبتوعك
+           اللي ضفتهم بإيدك مابيتلمسوش خالص.
+           ⚠️ mm مش merged: لازم نقرا القايمة القديمة من الأصل، لأن
+              importedChannelIds ممكن يكون اتحدّث قبل ده في نفس اللفة. */
+        if (st === 'ownedList') {
+          const cur = Array.isArray(merged[k]) ? merged[k] : [];
+          const add = Array.isArray(v) ? v : [];
+          const owned = Array.isArray(mm.importedChannelIds) ? mm.importedChannelIds : null;
+          // ماتش قديم (قبل ما نبدأ نفتكر) → مانشيلش حاجة، أأمن
+          const out = (owned === null)
+            ? cur.slice()
+            : cur.filter(x => !(owned.indexOf(x) !== -1 && add.indexOf(x) === -1));
+          add.forEach(x => { if (x && out.indexOf(x) === -1) out.push(x); });
+          if (JSON.stringify(out) !== JSON.stringify(cur)) { merged[k] = out; diff = true; }
+          return;
+        }
+        if (st === 'union') {
+          const cur = Array.isArray(merged[k]) ? merged[k] : [];
+          const add = Array.isArray(v) ? v : [];
+          const out = cur.slice();
+          add.forEach(x => { if (x && out.indexOf(x) === -1) out.push(x); });
+          if (JSON.stringify(out) !== JSON.stringify(cur)) { merged[k] = out; diff = true; }
+          return;
+        }
+        /* ⚠️ «املا الفاضي بس» — للحقول اللي المستخدم بيعدّلها بإيده.
+           الفرق عن السلوك العادي: العادي بيكتب فوق القديم طول ما الجديد
+           مش فاضي. ده بيكتب **بس** لو القديم فاضي، فأي تعديل يدوي بيفضل
+           زي ما هو مهما عملت إعادة استيراد. */
+        if (st === 'fillEmpty') {
+          const cur = merged[k];
+          const curEmpty = cur === '' || cur == null;
+          const newEmpty = v === '' || v == null;
+          if (curEmpty && !newEmpty) { merged[k] = v; diff = true; }
+          return;
+        }
+        if (st === 'mergeMap') {
+          const cur = (merged[k] && typeof merged[k] === 'object' && !Array.isArray(merged[k])) ? merged[k] : {};
+          const add = (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+          const out = Object.assign({}, cur);
+          Object.keys(add).forEach(id => { if (add[id]) out[id] = add[id]; });
+          if (JSON.stringify(out) !== JSON.stringify(cur)) { merged[k] = out; diff = true; }
+          return;
+        }
+        // ⚠️ مانمسحش بيانات موجودة بقيمة فاضية — لو الموقع مارجّعش المعلق
+        //    المرة دي، اللي عندك يفضل زي ما هو.
+        const empty = v === '' || v == null ||
+                      (Array.isArray(v) && !v.length) ||
+                      (typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length);
+        if (empty) return;
+        if (JSON.stringify(merged[k]) === JSON.stringify(v)) return;
+        merged[k] = v; diff = true;
+      });
+      /* معلق لقناة ماعادتش مربوطة بالماتش = بيانات ميتة. بنشيلها بس
+         لما التحديث ده لمس القنوات فعلاً. */
+      if (u.fields.channelIds && merged.channelCommentators
+          && typeof merged.channelCommentators === 'object') {
+        const live = Array.isArray(merged.channelIds) ? merged.channelIds : [];
+        const cleaned = {};
+        Object.keys(merged.channelCommentators).forEach(id => {
+          if (live.indexOf(id) !== -1) cleaned[id] = merged.channelCommentators[id];
+        });
+        if (JSON.stringify(cleaned) !== JSON.stringify(merged.channelCommentators)) {
+          merged.channelCommentators = cleaned; diff = true;
+        }
+      }
+      if (diff) { touched = true; changed++; }
+      return merged;
+    });
+
+    if (touched) {
+      await saveDayMatches(date, next);
+      _dayCache[date] = next;
+    }
+  }
+
+  for (const d of dates) delete _pendingUpd[d];
+  return changed;
+}
+
+async function isDupMD(t1, t2, date) {
+  const dayMatches = await getCachedDayMatches(date);
+  return dayMatches.some(m => m.team1 === t1 && m.team2 === t2);
+}
+
+/* ── Admin Auth Gate ── */
+let authReady = false;
+function showAuthGate() {
+  const overlay = document.createElement('div');
+  overlay.id = 'authGate';
+  overlay.innerHTML = `
+    <div style="position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:9999">
+      <div style="background:#1e293b;border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:32px;width:360px;text-align:center">
+        <h2 style="font-size:20px;font-weight:800;margin-bottom:6px;color:#fff">🔒 تسجيل دخول الأدمن</h2>
+        <p style="color:#94a3b8;font-size:12px;margin-bottom:20px">سجل دخول عشان تقدر تستورد البيانات</p>
+        <input id="authEmail" type="email" placeholder="الإيميل" style="width:100%;background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:#fff;font-size:14px;margin-bottom:10px;outline:0">
+        <input id="authPass" type="password" placeholder="الباسوورد" style="width:100%;background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:#fff;font-size:14px;margin-bottom:16px;outline:0">
+        <button onclick="doLogin()" style="width:100%;border:none;color:#fff;padding:12px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#10b981,#059669)">دخول</button>
+        <p id="authErr" style="color:#ef4444;font-size:12px;margin-top:10px;display:none"></p>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+}
+async function doLogin() {
+  const email = document.getElementById('authEmail').value;
+  const pass = document.getElementById('authPass').value;
+  const errEl = document.getElementById('authErr');
+  errEl.style.display = 'none';
+  try {
+    await firebase.auth().signInWithEmailAndPassword(email, pass);
+    document.getElementById('authGate').remove();
+    authReady = true;
+  } catch(e) {
+    errEl.textContent = 'خطأ: إيميل أو باسوورد غلط';
+    errEl.style.display = 'block';
+  }
+}
+firebase.auth().onAuthStateChanged(user => {
+  if (user) { authReady = true; const g = document.getElementById('authGate'); if(g) g.remove(); }
+  else { showAuthGate(); }
+});
+
+/* ════════════════════════════════════════
+   INIT
+════════════════════════════════════════ */
+const TODAY = (()=>{
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+})();
+
+const _jdD = document.getElementById('jdDate');
+if (_jdD) _jdD.value = TODAY;
+
+/* ════════════════════════════════════════
+   تعديل الميعاد المحفوظ — حل مؤقت
+   ────────────────────────────────────────
+   النسخة المنشورة على جوجل بلاي بتحسب الميعاد على إنه +2 دايماً،
+   ومصر دلوقتي +3 — فكل ماتش بيظهر فيها بساعة زيادة.
+   لحد ما التحديث يتقبل، نقدر نحفظ الميعاد ناقص ساعة فيظهر صح.
+
+   ⚠️ اللي بيتحفظ كدة مش الميعاد الحقيقي. أول ما التحديث ينزل،
+      رجّع الخيار لـ "من غير تعديل" واعمل استيراد تاني لنفس الأيام.
+   ⚠️ التاريخ مابيتغيّرش — الساعة بس. يعني ماتش 12:30 ص هيتحفظ
+      11:30 م بس هيفضل تحت نفس اليوم.
+════════════════════════════════════════ */
+function jdShiftMin() {
+  const el = document.getElementById('jdShift');
+  return el ? (parseInt(el.value, 10) || 0) : 0;
+}
+
+// "10:00 م" + (-60) = "09:00 م"  ·  بيحافظ على صيغة الوقت زي ما هي
+function jdShiftTime(time, mins) {
+  if (!mins || !time) return time;
+  const p = /(\d{1,2}):(\d{2})/.exec(time);
+  if (!p) return time;
+  let h = parseInt(p[1], 10);
+  const mm = parseInt(p[2], 10);
+  const isPM = time.indexOf('م') !== -1;
+  const isAM = time.indexOf('ص') !== -1;
+  if (isPM && h < 12) h += 12;
+  if (isAM && h === 12) h = 0;
+  let t = h * 60 + mm + mins;
+  t = ((t % 1440) + 1440) % 1440;          // بنلف جوه نفس اليوم
+  const H = Math.floor(t / 60), M = t % 60;
+  if (!isPM && !isAM) return String(H).padStart(2, '0') + ':' + String(M).padStart(2, '0');
+  const mer = H >= 12 ? 'م' : 'ص';
+  let h12 = H % 12; if (h12 === 0) h12 = 12;
+  return String(h12).padStart(2, '0') + ':' + String(M).padStart(2, '0') + ' ' + mer;
+}
+
+function jdShiftChanged() {
+  const el = document.getElementById('jdShift');
+  const n  = document.getElementById('jdShiftNote');
+  if (!el || !n) return;
+  const v = parseInt(el.value, 10) || 0;
+  try { localStorage.setItem('jdShift', String(v)); } catch (e) {}
+  el.style.borderColor = v ? '#f59e0b' : '';
+  el.style.color       = v ? '#fbbf24' : '';
+  if (!v) { n.style.display = 'none'; n.innerHTML = ''; jdOptsBadge(); return; }
+  n.style.display = 'block';
+  n.innerHTML = '⚠️ الاستيراد هيحفظ الميعاد <b>' + (v < 0 ? 'ناقص' : 'زايد') + ' ساعة</b> — مش الميعاد الحقيقي.<br>'
+    + 'ده عشان النسخة القديمة اللي على جوجل بلاي. أول ما التحديث يتقبل، '
+    + 'رجّع الخيار «من غير تعديل» واعمل استيراد تاني لنفس الأيام عشان المواعيد ترجع صح.';
+  jdOptsBadge();
+}
+
+/* ⚙️ فتح/قفل لوحة الخيارات — بتفتكر آخر وضع سيبتها عليه */
+function jdToggleOpts(force) {
+  const b = document.getElementById('jdOptsBtn');
+  const x = document.getElementById('jdOpts');
+  if (!b || !x) return;
+  const on = (force === undefined) ? !x.classList.contains('on') : !!force;
+  x.classList.toggle('on', on);
+  b.classList.toggle('on', on);
+  if (force === undefined) { try { localStorage.setItem('jdOptsOpen', on ? '1' : '0'); } catch (e) {} }
+}
+
+/* الشارة اللي على الزرار — بتقول إيه اللي مش على وضعه الطبيعي
+   وإنت قافل اللوحة، عشان ماتستوردش بخيار ناسيه شغّال. */
+const JD_OPT_DEFAULTS = { jdSkipDup: true, jdUpdateDup: true, jdFresh: true, jdAutoChannels: true };
+function jdOptsBadge() {
+  const badge = document.getElementById('jdOptsBadge');
+  if (!badge) return;
+  const parts = [];
+  const sh = parseInt((document.getElementById('jdShift') || {}).value, 10) || 0;
+  if (sh) parts.push('الميعاد ' + (sh < 0 ? '−' : '+') + '١ ساعة');
+  let off = 0;
+  Object.keys(JD_OPT_DEFAULTS).forEach(id => {
+    const e = document.getElementById(id);
+    if (e && e.checked !== JD_OPT_DEFAULTS[id]) off++;
+  });
+  const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  if (off) parts.push(ar(off) + ' خيار متغيّر');
+  badge.textContent = parts.join(' · ');
+  badge.style.display = parts.length ? '' : 'none';
+}
+
+
+// ⚠️ لو الصفحة اتفتحت بـ file:// الـ origin بيبقى "null"، والمتصفح بيرفض
+//    أغلب البروكسيهات والرفع على R2. لازم تتفتح من سيرفر محلي.
+//    شغّل في مجلد public:   npx serve .
+//    وبعدين افتح:           http://localhost:3000/IMPORT.html
+if (location.protocol === 'file:') {
+  const w = document.createElement('div');
+  w.id = 'fileWarn';
+  w.style.cssText = 'background:#7f1d1d;border:1px solid #ef4444;color:#fecaca;padding:14px 18px;'
+    + 'border-radius:12px;margin:0 0 20px;font-size:13px;line-height:1.9;direction:rtl';
+  w.innerHTML = '<b>⚠️ الصفحة مفتوحة كملف (file://) — الرفع مش هيشتغل</b><br>'
+    + 'المتصفح بيعتبر الأصل «null» فبيرفض البروكسي والرفع على R2.<br>'
+    + 'افتح Terminal في مجلد <code>public</code> وشغّل: <code style="background:#000;padding:2px 6px;border-radius:4px">npx serve .</code>'
+    + ' وبعدين افتح <code style="background:#000;padding:2px 6px;border-radius:4px">http://localhost:3000/IMPORT.html</code>';
+  const wrap = document.querySelector('.wrap');
+  const hdr  = document.querySelector('.hdr');
+  if (wrap && hdr) hdr.insertAdjacentElement('afterend', w);
+}
+
+/* ════════════════════════════════════════
+   SHARED UTILS
+════════════════════════════════════════ */
+// ⚠️ التاريخ لازم يتبني من المكوّنات المحلية — مش toISOString().
+//    toISOString() بيحوّل لـ UTC، وإحنا في UTC+2/+3، فنص الليل المحلي
+//    بيرجع لليوم اللي قبله. ده كان بيخلي "جلب أسبوع" يبدأ من يوم سابق.
+function ymd(d) {
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function relDate(offset) {
+  const d = new Date(); d.setDate(d.getDate()+offset);
+  return ymd(d);
+}
+function setJdDate(o)  { document.getElementById('jdDate').value  = relDate(o); jdSyncDayBtns(); }
+
+/* الهالة على زرار اليوم المختار.
+   ⚠️ بتتحسب من قيمة الخانة نفسها — مش من آخر زرار اتضغط — عشان لو
+      اخترت تاريخ من التقويم الهالة تروح، ولو صادف إنه بكرة ترجع. */
+function jdSyncDayBtns() {
+  const v = (document.getElementById('jdDate') || {}).value || '';
+  let hit = null;
+  document.querySelectorAll('.date-row .d-btn[data-off]').forEach(b => {
+    const off = parseInt(b.dataset.off, 10);
+    const on = !!v && v === relDate(off);
+    if (on) hit = off;
+    b.classList.toggle('on', on);
+  });
+
+  // الزرار لازم يقول اليوم اللي هيجيبه فعلاً — مش «اليوم» على طول
+  const lbl = document.getElementById('jdDayLbl');
+  if (!lbl) return;
+  const NAMES = { 0: 'اليوم', 1: 'غداً', 2: 'بعد غد' };
+  if (hit !== null) lbl.textContent = 'جلب مباريات ' + NAMES[hit];
+  else if (v) {
+    const [Y, M, D] = v.split('-');
+    lbl.textContent = 'جلب مباريات ' + String(+D) + '/' + String(+M);
+  } else lbl.textContent = 'جلب مباريات اليوم';
+}
+
+/* ── مدى تواريخ ──────────────────────────────────────────
+   ⚠️ كل يوم = طلب لـ ysscores. حطينا سقف عشان ماتضغطش على
+      الموقع من غير ما تاخد بالك وتتبلوك. */
+const JD_MAX_RANGE = 31;
+
+function jdDaysBetween(a, b) {
+  if (!a || !b) return 0;
+  const [Y1, M1, D1] = a.split('-').map(Number);
+  const [Y2, M2, D2] = b.split('-').map(Number);
+  if (!Y1 || !Y2) return 0;
+  // ⚠️ UTC عن قصد — عشان التوقيت الصيفي مايخليش الفرق ٢٣ أو ٢٥ ساعة
+  const d = (Date.UTC(Y2, M2 - 1, D2) - Date.UTC(Y1, M1 - 1, D1)) / 86400000;
+  return Math.round(d) + 1;
+}
+
+function jdAddDays(date, n) {
+  const [Y, M, D] = date.split('-').map(Number);
+  return ymd(new Date(Y, M - 1, D + n));
+}
+
+/* الأزرار السريعة: بتملا المدى من اليوم اللي إنت واقف عليه فوق */
+function jdPreset(n) {
+  const base = (document.getElementById('jdDate') || {}).value || relDate(0);
+  document.getElementById('jdFrom').value = base;
+  document.getElementById('jdTo').value   = jdAddDays(base, n - 1);
+  jdRangeChanged();
+}
+
+function jdRangeChanged() {
+  const f = document.getElementById('jdFrom');
+  const t = document.getElementById('jdTo');
+  const lbl = document.getElementById('jdRangeLbl');
+  if (!f || !t || !lbl) return;
+
+  // لو قلبتهم بالغلط، بنصلّحها بدل ما نقولك غلط
+  if (f.value && t.value && t.value < f.value) { const x = f.value; f.value = t.value; t.value = x; }
+
+  const n = jdDaysBetween(f.value, t.value);
+  document.querySelectorAll('.date-row .d-btn[data-days]').forEach(b => {
+    b.classList.toggle('on', n > 0 && n === parseInt(b.dataset.days, 10)
+      && f.value === ((document.getElementById('jdDate') || {}).value || relDate(0)));
+  });
+
+  // ⚠️ ممنوع فاصل «·» جنب رقم عربي — بيتقرا صفر (٠) وييطلع «٣٠» بدل «٣».
+  const ar = x => String(x).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  if (!n) { lbl.textContent = 'جلب المدى'; }
+  else if (n > JD_MAX_RANGE) { lbl.textContent = 'المدى أطول من ' + ar(JD_MAX_RANGE) + ' يوم'; }
+  else if (n === 1) { lbl.textContent = 'جلب يوم واحد'; }
+  else if (n === 2) { lbl.textContent = 'جلب يومين'; }
+  else { lbl.textContent = 'جلب ' + ar(n) + (n <= 10 ? ' أيام' : ' يوم'); }
+  document.getElementById('jdWeekBtn').disabled = !n || n > JD_MAX_RANGE;
+}
+
+function to12h(t) {
+  if (!t) return '--:--';
+  if (/[مص]/.test(t)) return t;
+  const m = t.match(/(\d{1,2}):(\d{2})/);
+  if (!m) return t;
+  let h = +m[1];
+  const p = h>=12?'م':'ص';
+  if(h===0)h=12; else if(h>12)h-=12;
+  return h+':'+m[2]+' '+p;
+}
+
+function showSt(id, html, type='info') {
+  const el = document.getElementById(id);
+  el.className = 'status on '+type;
+  const ico = type==='ok' ? '✅' : type==='err' ? '⛔' : '<div class="spin"></div>';
+  el.innerHTML = `<span style="flex-shrink:0">${ico}</span><span>${html}</span>`;
+}
+
+function hideSt(id) { document.getElementById(id).className='status'; }
+
+
+/* ── الفرق المنشورة (نفس الملف اللي الأدمن والتطبيق بيقروا منه) ──
+   ⚠️ مهم: Firestore والملف المنشور مش نفس القايمة بالظبط. فيه فرق
+   بلوجوهاتها موجودة في الملف بس مش في Firestore — والأداة كانت بتقرا
+   من Firestore بس، فماكانتش بتشوف لوجوهاتك دي وتعمل الفريق من جديد.
+   بنقرا الاتنين وندمجهم. الملف ده مجاني (مفيش Firestore reads). */
+const TEAMS_JSON_BASES = ['https://satair-6983b.web.app/data', './data', '/data'];
+async function loadPublishedTeams() {
+  for (const base of TEAMS_JSON_BASES) {
+    try {
+      const r = await fetch(base + '/teams.json?v=' + Date.now());
+      if (!r.ok) continue;
+      const j = await r.json();
+      if (Array.isArray(j) && j.length) return j;
+    } catch (e) {}
+  }
+  return [];
+}
+
+// بيدمج فرق الملف المنشور مع فرق Firestore.
+// اللي من الملف بس بيتعلّم _json — بنقرا لوجوه بس ومابنكتبش عليه.
+function mergeTeams(fsTeams, pubTeams) {
+  const haveId  = new Set(fsTeams.map(t => t.id));
+  const haveKey = new Set(fsTeams.map(t => _tmNorm(t.name) + '|' + (t.logo || '')));
+  const extra = (pubTeams || [])
+    .filter(p => p && p.name && !haveId.has(p.id)
+                 && !haveKey.has(_tmNorm(p.name) + '|' + (p.logo || '')))
+    .map(p => Object.assign({}, p, { _json: true }));
+  return fsTeams.concat(extra);
+}
+
+/* ── Firebase helpers ── */
+async function loadDb() {
+  const [c,ch,t,pub] = await Promise.all([
+    db.collection('competitions').get(),
+    db.collection('channels').get(),
+    db.collection('teams').get(),
+    loadPublishedTeams()
+  ]);
+  return {
+    comps:    c.docs.map(d=>({id:d.id,...d.data()})),
+    channels: ch.docs.map(d=>({id:d.id,...d.data()})),
+    teams:    mergeTeams(t.docs.map(d=>({id:d.id,...d.data()})), pub),
+    pubCount: (pub || []).length
+  };
+}
+
+async function getOrCreateComp(name, logo, comps) {
+  const c = comps.find(x=>x.name.toLowerCase().trim()===name.toLowerCase().trim());
+  if(c) return c.logo||logo;
+  const ref = await db.collection('competitions').add({name,logo});
+  comps.push({id:ref.id,name,logo}); return logo;
+}
+
+async function getOrCreateCh(name, channels) {
+  const c = channels.find(x=>x.name.toLowerCase().trim()===name.toLowerCase().trim());
+  if(c) return c.id;
+  const ref = await db.collection('channels').add({name,satellite:'',frequency:'',free:true});
+  channels.push({id:ref.id,name}); return ref.id;
+}
+
+/* ── مطابقة الفريق بالبطولة ──────────────────────────────
+   المشكلة: فيه أكتر من فريق بنفس الاسم (الأهلي المصري / السعودي / الليبي).
+   الكود القديم كان بياخد أول واحد في القايمة — لوجو عشوائي.
+   الحل: نطابق كمان دوري الفريق (league) مع بطولة الماتش (competition). */
+function _tmNorm(s) {
+  return (s||'').toString().toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,'')
+    .replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627')
+    .replace(/\u0629/g,'\u0647')
+    .replace(/[\u0649\u0626]/g,'\u064A')
+    .replace(/\u0624/g,'\u0648')
+    .replace(/[^\p{L}\p{N}\s]/gu,' ')
+    .replace(/\s+/g,' ').trim();
+}
+/* كلمات موجودة في كل أسماء البطولات — مابتفرّقش بين دوري ودوري.
+   بنبنيها جوه دالة عشان ما تعتمدش على ترتيب تنفيذ باقي السكريبت. */
+var _TM_STOP_CACHE = null;
+function _tmStop(){
+  if(!_TM_STOP_CACHE) _TM_STOP_CACHE = new Set(['ال','دور','دوري','الدوري','كاس','الكاس',
+    'بطول','بطوله','البطوله','ممتاز','الممتاز','درج','درجه','الدرجه','اول','الاول','اولي',
+    'الاولي','كره','الكره','قدم','القدم','لكره','مجموعات','موسم','عام','محلي',
+    'league','cup','division','premier','first','the','of','liga','serie']);
+  return _TM_STOP_CACHE;
+}
+function _tmStem(w){ return w.replace(/^ال/,'').replace(/(يه|يا|ات|ين|ون|ه|ي)$/,''); }
+function _tmToks(s){
+  return _tmNorm(s).split(' ')
+    .filter(function(w){ return w && !_tmStop().has(w); })
+    .map(_tmStem)
+    .filter(function(w){ return w.length>=2 && !_tmStop().has(w); });
+}
+/* درجة القرب بين دوري الفريق وبطولة الماتش: من 0 لـ 1 */
+function _tmScore(league, competition){
+  var a=_tmNorm(league), b=_tmNorm(competition);
+  if(!a || !b) return 0;
+  if(a===b) return 1;
+  var A=_tmToks(league), B=_tmToks(competition);
+  if(!A.length || !B.length) return 0;
+  var near=function(x,y){ return x===y || (x.length>=3 && y.indexOf(x)===0) || (y.length>=3 && x.indexOf(y)===0); };
+  var hit=0;
+  A.forEach(function(x){ if(B.some(function(y){ return near(x,y); })) hit++; });
+  return hit/Math.min(A.length,B.length);
+}
+/* بطولات عابرة للدول: الفريق بيلعب فيها وهو محتفظ بدوريه المحلي.
+   يعني "الأهلي" في دوري أبطال أفريقيا = نفس "الأهلي" بتاع الدوري المصري،
+   مش نادي تاني. بس "الأهلي" في الدوري السعودي = نادي تاني خالص. */
+/* ⚠️ لازم نقارن كلمة كلمة مش بـ includes — "السعودي" جواها "ودي"،
+   فالدوري السعودي كان بيتحسب مباراة ودية! */
+/* ⚠️ الكاسات المحلية كمان بتتحسب "عابرة" — بورنموث في كأس الرابطة
+   هو نفس بورنموث بتاع الدوري الإنجليزي. من غير كدة الأداة كانت
+   بتعمله نسخة تانية وتحط لوجو ysscores بدل اللوجو اللي عندك. */
+var _TM_CROSS = ['ابطال','الابطال','كونفدراليه','الكونفدراليه','يوروبا','اليوروبا',
+  'سوبر','السوبر','مونديال','امم','الامم','اوروبا','افريقيا','العالم','القارات',
+  'العرب','عربي','عربيه','خليجي','خليجيه','تصفيات','التصفيات','ودي','وديه',
+  'دولي','دوليه','يويفا','فيفا','كونكاكاف','كوبا','ليبرتادوريس','كونميبول',
+  'كاس','الكاس','كؤوس','رابطه','الرابطه','درع','الدرع','شيلد'];
+function _tmIsCross(comp){
+  var c=_tmNorm(comp);
+  if(!c) return false;
+  var w=c.split(' ');
+  for(var i=0;i<w.length;i++){ if(_TM_CROSS.indexOf(w[i])!==-1) return true; }
+  return false;
+}
+
+/* كل البطولات اللي الفريق معروف إنه بيلعب فيها.
+   ⚠️ في الأدمن تقدر تكتب أكتر من بطولة في خانة الدوري مفصولين بفاصلة:
+      "الدوري السعودي للمحترفين، دوري أبطال آسيا"
+      وساعتها الماتشات في الاتنين هياخدوا لوجو الفريق ده. */
+function _tmLeagues(t){
+  var out=[];
+  if(t && t.league) String(t.league).split(/[،,|؛;]/).forEach(function(x){
+    x=x.trim(); if(x) out.push(x);
+  });
+  if(t && Array.isArray(t.leagues)) t.leagues.forEach(function(x){ if(x) out.push(x); });
+  return out;
+}
+function _tmBestScore(t, comp){
+  var ls=_tmLeagues(t), best=0;
+  for(var i=0;i<ls.length;i++){ var s=_tmScore(ls[i], comp); if(s>best) best=s; }
+  return best;
+}
+
+/* مطابقة الفريق — بالاسم والدوري بس، من بياناتك إنت.
+   ⚠️ مفيش أي أرقام ولا معرّفات من ysscores. جرّبنا كدة وكان بيلزق رقم
+      غلط على فريق ويفضل غلط في كل استيراد بعد كدة (الهلال السعودي أخد
+      لوجو الهلال بتاع دوري أبطال أفريقيا). الدوري بتاعك أوضح وأأمن.
+
+   القاعدة:
+     ١) الاسم موجود مرة واحدة  → هو ده، مهما كانت البطولة
+     ٢) موجود أكتر من مرة      → اللي دوريه يطابق بطولة الماتش
+     ٣) مش قادرين نختار        → مانخمّنش، ⚽ وتظبطه من الأدمن  */
+function teamSlot(name, comp, teams){
+  var n=_tmNorm(name);
+  var cands=(teams||[]).filter(function(t){ return _tmNorm(t.name)===n; });
+  if(!cands.length) return {team:null, score:0, nameExists:false};
+
+  /* ١) واحد بس بالاسم ده — مانسألش عن البطولة أصلاً.
+        ده اللي بيخلّي بورنموث في كأس الرابطة ياخد لوجوه من عندك. */
+  if(cands.length===1)
+    return {team:cands[0], score:1, nameExists:true,
+            viaName:_tmBestScore(cands[0], comp) < 0.5};
+
+  /* ٢) أكتر من نادي بنفس الاسم — هنا بس بنستعين بالدوري */
+  var best=null, bestScore=0, tie=false;
+  cands.forEach(function(t){
+    var sc=_tmBestScore(t, comp);
+    if(sc>bestScore){ bestScore=sc; best=t; tie=false; }
+    else if(sc===bestScore && sc>0){ tie=true; }
+  });
+  if(best && bestScore>=0.5 && !tie) return {team:best, score:bestScore, nameExists:true};
+
+  /* ٣) مفيش دوري مطابق (أو تعادل).
+        ⚠️ استثناء واحد: لو كلهم بنفس اللوجو يبقى مفيش حاجة نختار بينها —
+        ده بيحصل لما يكون فيه نسخة مكررة من نفس الفريق. */
+  var uniq=[];
+  cands.forEach(function(t){ if(t.logo && uniq.indexOf(t.logo)===-1) uniq.push(t.logo); });
+  if(uniq.length===1){
+    for(var j=0;j<cands.length;j++) if(cands[j].logo===uniq[0])
+      return {team:cands[j], score:0.5, nameExists:true, viaName:true};
+  }
+
+  /* ٤) أندية مختلفة فعلاً ومفيش دوري يفرّق — مانخمّنش */
+  return {team:null, score:bestScore, nameExists:true, ambiguous:true};
+}
+function teamLogo(name, teams, comp) {
+  return teamSlot(name, comp, teams).team?.logo || '';
+}
+
+async function isDup(t1,t2,date) {
+  const s = await db.collection('matches').where('team1','==',t1).where('team2','==',t2).where('date','==',date).get();
+  return !s.empty;
+}
+
+function dedup(arr) {
+  const seen=new Set();
+  return arr.filter(m=>{const k=m.team1+'|'+m.team2+'|'+m.time; if(seen.has(k))return false; seen.add(k); return true;});
+}
+
+/* ── Render helpers ── */
+function renderStats(pre, arr) {
+  const comps = [...new Set(arr.map(m=>m.competition))];
+  const chs   = [...new Set(arr.flatMap(m=>m.channels||[]))].filter(Boolean);
+  document.getElementById(pre+'Stats').innerHTML =
+    `<div class="stat"><span class="stat-n">${arr.length}</span><span class="stat-l">MATCHES</span></div>
+     <div class="stat"><span class="stat-n">${comps.length}</span><span class="stat-l">COMPETITIONS</span></div>
+     <div class="stat"><span class="stat-n">${chs.length}</span><span class="stat-l">CHANNELS</span></div>`;
+  document.getElementById(pre+'Count').textContent = arr.length+' نتيجة';
+}
+
+function renderCards(pre, arr, timeClass) {
+  document.getElementById(pre+'List').innerHTML = arr.map(m=>`
+    <div class="m-card">
+      <div class="m-comp">${m.competition||'—'}</div>
+      <div class="m-inner">
+        <div class="m-teams">${m.team1}<span class="m-vs">vs</span>${m.team2}</div>
+        ${(m.channels||[]).length?`<div class="m-chs">${(m.channels||[]).slice(0,5).map(c=>`<span class="ch-pill">${c}</span>`).join('')}</div>`:''}
+      </div>
+      <div class="m-time ${timeClass}">${m.time||'--:--'}</div>
+    </div>`).join('');
+}
+
+/* ════════════════════════════════════════
+   JDWEL.COM
+════════════════════════════════════════ */
+var jdData = [];
+
+/* ════════════════════════════════════════
+   YSSCORES — الجلب والقراءة
+   ────────────────────────────────────────
+   قايمة اليوم:  POST https://www.ysscores.com/ar/match_date_to
+                 body: get_date=September 11,2026
+   تفاصيل ماتش:  GET  https://www.ysscores.com/ar/match/<id>/<slug>
+
+   ⚠️ مواعيد الموقع بتوقيت القاهرة أصلاً — مفيش أي تعديل توقيت هنا.
+════════════════════════════════════════ */
+
+const YS_DAY_URL = 'https://www.ysscores.com/ar/match_date_to';
+const _ysClean = s => (s || '').replace(/\s+/g, ' ').trim();
+
+// صيغة التاريخ اللي الـ endpoint بيطلبها: "September 11,2026"
+// ⚠️ الشهر بالإنجليزي، ومفيش مسافة بعد الفاصلة.
+const _YS_MONTHS = ['January','February','March','April','May','June',
+                    'July','August','September','October','November','December'];
+function ysDateParam(ymdStr) {
+  const [y, m, d] = ymdStr.split('-').map(Number);
+  return _YS_MONTHS[m - 1] + ' ' + d + ',' + y;
+}
+
+// ⚠️ ده POST — والبروكسيهات المجانية بتعدّي GET بس.
+//    فالبروكسي بتاعنا هو الوحيد اللي ينفع هنا.
+// ⚠️ بيرجّع { html } أو { error } — عشان لما يفشل نعرف السبب الحقيقي
+//    بدل ما نقول "البروكسي مش راد" ونخمّن.
+async function ysFetchDay(date) {
+  if (!OWN_PROXY_URL) return { error: 'مفيش بروكسي متظبط' };
+  const body = 'get_date=' + encodeURIComponent(ysDateParam(date));
+  let r;
+  try {
+    r = await fetch(OWN_PROXY_URL + '/?url=' + encodeURIComponent(YS_DAY_URL), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+      body: body,
+    });
+  } catch (e) {
+    return { error: 'مقدرتش أوصل البروكسي (' + (e.message || 'شبكة') + ')' };
+  }
+
+  const up = r.headers.get('X-Proxy-Upstream-Status');
+  let txt = '';
+  try { txt = await r.text(); } catch (e) {}
+
+  if (!r.ok) {
+    return { error: 'البروكسي رد ' + r.status
+                  + (up ? ' · الموقع رد ' + up : '')
+                  + (txt ? ' · ' + txt.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90) : '') };
+  }
+  if (!txt) return { error: 'الرد فاضي' + (up ? ' (الموقع رد ' + up + ')' : '') };
+  if (txt.indexOf('matches-wrapper') === -1) {
+    return { error: 'الموقع رد ' + (up || r.status) + ' من غير مباريات · '
+                  + txt.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 110) };
+  }
+  return { html: txt };
+}
+
+// قراءة قايمة يوم.
+// الموقع حاطط كل البيانات في خصائص على وسم <a> — مش بنخمّن من النص،
+// يعني تغيير التصميم عندهم مايكسرش القراءة.
+function parseYSDay(html, date) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const out = [];
+
+  doc.querySelectorAll('.matches-wrapper').forEach(wrap => {
+    const comp     = _ysClean(wrap.getAttribute('champ_title'));
+    const compLogo = wrap.getAttribute('champ_img') || '';
+
+    wrap.querySelectorAll('a.ajax-match-item').forEach(a => {
+      const t1 = _ysClean(a.getAttribute('home_name'));
+      const t2 = _ysClean(a.getAttribute('away_name'));
+      if (!t1 || !t2) return;
+
+      // <b class="match-date">10:00<i class="mb-meridiem">م</i></b>
+      // ⚠️ لازم نفصل الـ <i> — من غير كدة بيطلع "10:00م" ملزوقة
+      let time = '';
+      const md = a.querySelector('.match-date');
+      if (md) {
+        const mer  = _ysClean(md.querySelector('.mb-meridiem') ? md.querySelector('.mb-meridiem').textContent : '');
+        const hhmm = _ysClean(md.textContent).replace(mer, '').trim();
+        time = mer ? (hhmm + ' ' + mer) : hhmm;
+      }
+
+      out.push({
+        team1: t1, team2: t2,
+        logo1: a.getAttribute('home_image') || '',
+        logo2: a.getAttribute('away_image') || '',
+        time: time || '--:--',
+        date: date,
+        competition: comp || 'غير محدد',
+        competitionLogo: compLogo || '🏆',
+        round:   _ysClean(a.getAttribute('title')),
+        matchId: a.getAttribute('match_id') || '',
+        url:     a.getAttribute('href') || '',
+        // دي بتتملى من صفحة الماتش وقت الاستيراد
+        channels: [], commentator: '', stadium: '', referee: '',
+        _detail: false,
+      });
+    });
+  });
+
+  return out;
+}
+
+// ⚠️ الموقع بيعرض المواعيد حسب جلسة المتصفح، والبروكسي مالوش جلسة —
+//    فالمواعيد اللي في القايمة ممكن تبقى بتوقيت تاني خالص.
+//    لكن كل صفحة ماتش فيها JSON-LD فيه startDate بتوقيت UTC صريح.
+//    ده المصدر الوحيد اللي مايتلخبطش، وInternational API بيظبط
+//    التوقيت الصيفي لوحده.
+function ysCairoTime(iso) {
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return null;
+  const p = {};
+  new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Africa/Cairo', hour12: false,
+    year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+  }).formatToParts(d).forEach(x => { p[x.type] = x.value; });
+
+  let h = parseInt(p.hour, 10);
+  if (h === 24) h = 0;                       // بعض المتصفحات بترجّع 24 لنص الليل
+  const mer = h >= 12 ? 'م' : 'ص';
+  let h12 = h % 12; if (h12 === 0) h12 = 12;
+
+  return {
+    date: p.year + '-' + p.month + '-' + p.day,   // ⚠️ ممكن يكون اليوم التالي
+    time: String(h12).padStart(2, '0') + ':' + p.minute + ' ' + mer,
+  };
+}
+
+// صفحة الماتش الواحد — مبنية أزواج .title / .content
+function parseYSMatch(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const notDash = v => (v === '-' ? '' : v);
+
+  // ⚠️ صفحة الماتش ليها تخطيطين مختلفين:
+  //    (أ) ناقل واحد  → سطر ".title=القناة" و".content=اسم القناة"
+  //    (ب) أكتر من ناقل → جدول جواه صف عناوين نصه "القناة | المعلق"
+  //                       وبعده صف لكل ناقل.
+  //    من غير استبعاد صف العناوين، البحث عن ".title = القناة" كان بيلاقيه
+  //    ويرجّع كلمة "المعلق" كأنها اسم قناة.
+  const box = (label) => {
+    const titles = doc.querySelectorAll('.title');
+    for (let i = 0; i < titles.length; i++) {
+      if (titles[i].closest('.collapse-header')) continue;      // صف عناوين — مش بيانات
+      if (_ysClean(titles[i].textContent) !== label) continue;
+      const c = titles[i].parentElement && titles[i].parentElement.querySelector('.content');
+      if (c) return c;
+    }
+    return null;
+  };
+  const txt = (label) => { const c = box(label); return c ? _ysClean(c.textContent) : ''; };
+
+  // ⚠️ الموقع بيدي معلق *لكل قناة*. لازم نحتفظ بالربط ده — التطبيق عندك
+  //    بيعرض المعلق جوه كرت القناة (channelCommentators[chId])، فلو حفظنا
+  //    الاسم لوحده من غير ما نربطه بقناة، المعلق مايظهرش خالص.
+  const pairs = [];   // [{ channel, commentator }]
+
+  // ── (ب) تخطيط الجدول: صف لكل قناة ──
+  const rows = doc.querySelectorAll('.match-info-collapse .collapse-content .match-info-item');
+  rows.forEach(r => {
+    const tEl = r.querySelector('.title'), cEl = r.querySelector('.content');
+    const ch = _ysClean((tEl && (tEl.querySelector('a.channel_info') || tEl)).textContent);
+    const cm = cEl ? _ysClean((cEl.querySelector('a') || cEl).textContent) : '';
+    if (ch && notDash(ch)) pairs.push({ channel: ch, commentator: notDash(cm) || '' });
+  });
+
+  // ── (أ) التخطيط البسيط: قناة واحدة (أو أكتر) ومعلق واحد ──
+  if (!pairs.length) {
+    const chBox = box('القناة');
+    let chList = [];
+    if (chBox) {
+      chList = [].slice.call(chBox.querySelectorAll('a.channel_info'))
+                 .map(a => _ysClean(a.textContent)).filter(Boolean);
+      if (!chList.length) {
+        const one = notDash(_ysClean(chBox.textContent));
+        if (one) chList = [one];
+      }
+    }
+    const oneComm = notDash(txt('المعلق'));
+    chList.forEach(ch => pairs.push({ channel: ch, commentator: oneComm }));
+    // معلق من غير قناة مذكورة — نسيبه كمعلق عام
+    if (!chList.length && oneComm) pairs.push({ channel: '', commentator: oneComm });
+  }
+
+  // ⚠️ الصفحة بتكرّر كتلة القنوات (نسخة موبايل + نسخة ديسكتوب) — نشيل
+  //    المكرر عشان العدّادات تبقى صادقة ومانعملش نفس الشغل مرتين.
+  const seenCh = {}, uniq = [];
+  pairs.forEach(p => {
+    const k = _ysClean(p.channel);
+    if (!k || seenCh[k]) return;
+    seenCh[k] = 1;
+    uniq.push(p);
+  });
+  const finalPairs = uniq.length ? uniq : pairs.filter(p => p.commentator).slice(0, 1);
+
+  const channels = finalPairs.map(p => p.channel).filter(Boolean);
+  const commentator = (finalPairs.find(p => p.commentator) || {}).commentator || '';
+
+  // ⚠️ خانة الحكم فيها الطاقم كله ("... المزيد حكم الساحة ...") — عايزين الأول بس
+  const refBox = box('الحكم');
+  let referee = '';
+  if (refBox) {
+    const a = refBox.querySelector('a');
+    referee = _ysClean(a ? a.textContent : refBox.textContent.split('المزيد')[0]);
+  }
+
+  // التوقيت المطلق من JSON-LD — ده اللي بنعتمد عليه
+  let startDate = '';
+  const scripts = doc.querySelectorAll('script[type="application/ld+json"]');
+  for (let i = 0; i < scripts.length && !startDate; i++) {
+    try {
+      const j = JSON.parse(scripts[i].textContent);
+      if (j && j['@type'] === 'SportsEvent' && j.startDate) startDate = j.startDate;
+    } catch (e) {}
+  }
+
+  return {
+    channels: channels,
+    pairs: finalPairs,
+    commentator: commentator,
+    stadium:     notDash(txt('ملعب المباراة')),
+    competition: txt('البطولة'),
+    round:       txt('الجولة'),
+    referee:     referee,
+    startDate:   startDate,
+  };
+}
+
+// ⚠️ ysscores بيحدّ الطلبات (429). لما ييجي 429:
+//    - مانجريش على بروكسي تاني — البروكسيهات المجانية بتفشل على CORS
+//      وبتضيع وقت من غير فايدة.
+//    - نستنى ونعيد، ونبطّأ الإيقاع لباقي الاستيراد.
+let ysDelay = 700;                  // الفاصل الحالي بين الطلبات
+const YS_DELAY_MAX = 4000;
+let ysWasThrottled = false;
+
+function ysResetPace() { ysDelay = 700; ysWasThrottled = false; }
+
+// بيلخّص أسباب الفشل: "٣× الموقع بيحدّ الطلبات · ١× الصفحة رجعت ناقصة"
+function ysWhySummary(list) {
+  if (!list.length) return '';
+  const c = {};
+  list.forEach(x => { c[x.why] = (c[x.why] || 0) + 1; });
+  const parts = Object.keys(c).sort((a, b) => c[b] - c[a]).map(k => c[k] + '× ' + k);
+  try {
+    console.group('%c[SatAir] الماتشات اللي ماجابتش تفاصيل', 'color:#f59e0b;font-weight:700');
+    console.table(list);
+    console.groupEnd();
+  } catch (e) {}
+  return parts.join(' · ');
+}
+
+// بيرجّع { data } أو { reason } — عشان نعرف سبب كل فشل بدل ما نخمّن
+// بيرجّع { data } أو { reason } — عشان نعرف سبب كل فشل بدل ما نخمّن
+async function ysFetchMatch(url) {
+  if (!OWN_PROXY_URL) return { reason: 'مفيش بروكسي' };
+  const RETRY_WAIT = [0, 2000, 5000];
+  let last = 'مش معروف';
+  const forceFresh = !!(document.getElementById('jdFresh') || {}).checked;
+
+  for (let i = 0; i < RETRY_WAIT.length; i++) {
+    if (RETRY_WAIT[i]) await new Promise(r => setTimeout(r, RETRY_WAIT[i]));
+
+    // ⚠️ الإعادة (أو "تجاهل الكاش") بتضيف بارامتر عشوائي عشان تتخطى
+    //    أي رد قديم متخزّن في كاش Cloudflare.
+    const bust = (i || forceFresh)
+      ? '&cb=' + Date.now() + Math.random().toString(36).slice(2, 7) : '';
+    let r;
+    try {
+      r = await fetch(OWN_PROXY_URL + '/?url=' + encodeURIComponent(url) + bust,
+                      { headers: { Accept: 'text/html' } });
+    } catch (err) { last = 'الشبكة قطعت'; continue; }
+
+    const up = r.headers.get('X-Proxy-Upstream-Status');
+    if (r.status === 429 || up === '429') {
+      ysWasThrottled = true;
+      ysDelay = Math.min(Math.round(ysDelay * 1.6), YS_DELAY_MAX);
+      last = 'الموقع بيحدّ الطلبات (429)';
+      continue;
+    }
+    if (!r.ok) { last = 'الموقع رد ' + (up || r.status); continue; }
+
+    let html = '';
+    try { html = await r.text(); } catch (err) { last = 'مقدرتش أقرا الرد'; continue; }
+    if (!html || html.length < 2000) { last = 'الصفحة رجعت ناقصة (' + html.length + ' حرف)'; continue; }
+
+    let d;
+    try { d = parseYSMatch(html); } catch (err) { return { reason: 'مقدرتش أقرا الصفحة' }; }
+    d._raw = {
+      len: html.length, sess: r.headers.get('X-Proxy-Session') || '?',
+      up: up || '?', tries: i + 1,
+      hasComm: html.indexOf('المعلق') !== -1,
+      hasCollapse: html.indexOf('match-info-collapse') !== -1,
+      hasChannelInfo: html.indexOf('channel_info') !== -1,
+      title: ((html.match(/<title>([^<]*)<\/title>/) || [])[1] || '').replace(/\s+/g, ' ').trim().slice(0, 60),
+    };
+
+    if (!d.channels.length && !d.commentator && !d.stadium && !d.startDate) {
+      return { reason: 'الصفحة مالهاش تخطيط نعرفه' };
+    }
+    return { data: d };
+  }
+  return { reason: last };
+}
+
+/* ════════════════════════════════════════
+   الجلب — يوم واحد / أسبوع / لصق يدوي
+════════════════════════════════════════ */
+
+function ysRenderResult(days) {
+  const logoCount = jdData.filter(m => m.logo1).length;
+  const parts = ['✅ ' + jdData.length + ' مباراة'];
+  if (days > 1) parts.push('📅 ' + days + ' أيام');
+  parts.push('🏆 ' + new Set(jdData.map(m => m.competition)).size + ' بطولة');
+  if (logoCount) parts.push('📷 ' + logoCount + ' لوجو');
+  showSt('jdStatus', parts.join(' · '), 'ok');
+  renderStats('jd', jdData);
+  renderCards('jd', jdData, 'bl');
+  document.getElementById('jdPreview').classList.add('on');
+  jdShowCompFilter();
+}
+
+const YS_NO_PROXY = 'البروكسي مش راد. اتأكد إنك عملت Deploy لنسخة الـ worker اللي بتعدّي POST.';
+
+async function jdSearch() {
+  const date = document.getElementById('jdDate').value;
+  if (!date) { showSt('jdStatus', 'اختر تاريخ أولاً', 'err'); return; }
+  showSt('jdStatus', '⏳ جاري الجلب من ysscores...');
+  document.getElementById('jdPreview').classList.remove('on');
+  document.getElementById('jdFetchBtn').disabled = true;
+  document.getElementById('jdWeekBtn').disabled  = true;
+  jdData = [];
+
+  try {
+    const res = await ysFetchDay(date);
+    if (res.error) throw new Error(res.error);
+    jdData = parseYSDay(res.html, date);
+    if (!jdData.length) throw new Error('مفيش مباريات في اليوم ده');
+    ysRenderResult(1);
+  } catch (e) {
+    showSt('jdStatus', e.message, 'err');
+  }
+  document.getElementById('jdFetchBtn').disabled = false;
+  jdRangeChanged();   // بيرجّع حالة زرار المدى صح — مش دايماً مفتوح
+}
+
+// أسبوع كامل بدءاً من التاريخ المحدد
+async function jdSearchRange() {
+  const from = document.getElementById('jdFrom').value;
+  const to   = document.getElementById('jdTo').value;
+  if (!from || !to) { showSt('jdStatus', 'اختار «من» و«إلى» الأول', 'err'); return; }
+  const totalDays = jdDaysBetween(from, to);
+  if (totalDays < 1) { showSt('jdStatus', 'المدى مش مظبوط', 'err'); return; }
+  if (totalDays > JD_MAX_RANGE) {
+    showSt('jdStatus', 'المدى ' + totalDays + ' يوم — الحد ' + JD_MAX_RANGE + ' يوم في المرة', 'err'); return;
+  }
+  const startDate = from;
+  document.getElementById('jdPreview').classList.remove('on');
+  document.getElementById('jdFetchBtn').disabled = true;
+  document.getElementById('jdWeekBtn').disabled  = true;
+  jdData = [];
+
+  const all = [];
+  let failed = 0, lastErr = '';
+  const [Y, M, D] = startDate.split('-').map(Number);
+
+  for (let i = 0; i < totalDays; i++) {
+    // ⚠️ بنبني التاريخ من المكوّنات المحلية — toISOString() بينزّل يوم
+    //    في أي توقيت شرق جرينتش (إحنا UTC+2/+3).
+    const date = ymd(new Date(Y, M - 1, D + i));
+    showSt('jdStatus', `⏳ يوم ${i + 1}/${totalDays} · ${date}...`);
+    try {
+      const res = await ysFetchDay(date);
+      if (res.html) all.push(...parseYSDay(res.html, date));
+      else { failed++; lastErr = res.error || ''; }
+    } catch (e) { failed++; lastErr = e.message; }
+  }
+
+  if (!all.length) {
+    showSt('jdStatus', failed === totalDays ? (lastErr || YS_NO_PROXY) : 'مفيش مباريات', 'err');
+    document.getElementById('jdFetchBtn').disabled = false;
+    jdRangeChanged();   // بيرجّع حالة زرار المدى صح — مش دايماً مفتوح
+    return;
+  }
+
+  jdData = all;
+  ysRenderResult(totalDays - failed);
+  if (failed) showSt('jdStatus', document.getElementById('jdStatus').textContent + ' · ⚠️ ' + failed + ' يوم فشل', 'ok');
+  document.getElementById('jdFetchBtn').disabled = false;
+  jdRangeChanged();   // بيرجّع حالة زرار المدى صح — مش دايماً مفتوح
+}
+
+// ── Competition Filter ──
+var jdSelectedComps = new Set();
+
+function jdShowCompFilter() {
+  // Get unique competitions
+  const comps = [...new Set(jdData.map(m => m.competition))].sort();
+  if (!comps.length) return;
+  
+  // Load saved selections from localStorage
+  try {
+    const saved = JSON.parse(localStorage.getItem('jdSavedComps') || '[]');
+    if (saved.length) {
+      jdSelectedComps = new Set(saved);
+    } else {
+      // First time: select all
+      jdSelectedComps = new Set(comps);
+    }
+  } catch(e) { jdSelectedComps = new Set(comps); }
+  
+  const list = document.getElementById('jdCompList');
+  list.innerHTML = comps.map(c => {
+    const count = jdData.filter(m => m.competition === c).length;
+    const checked = jdSelectedComps.has(c);
+    return `<label style="display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;cursor:pointer;font-size:12px;border:1px solid ${checked ? 'rgba(99,102,241,0.5)' : 'var(--rim)'};background:${checked ? 'rgba(99,102,241,0.15)' : 'var(--card)'};transition:all .2s;user-select:none" onclick="setTimeout(()=>jdToggleComp(this),0)">
+      <input type="checkbox" data-comp="${c.replace(/"/g,'&quot;')}" ${checked ? 'checked' : ''} style="accent-color:#6366f1;cursor:pointer">
+      <span style="color:${checked ? '#a5b4fc' : 'var(--sub)'}">${c}</span>
+      <span style="color:var(--sub);font-size:10px">(${count})</span>
+    </label>`;
+  }).join('');
+  
+  document.getElementById('jdCompFilter').style.display = 'block';
+  jdUpdateCompCount();
+}
+
+function jdToggleComp(label) {
+  const cb = label.querySelector('input');
+  const comp = cb.dataset.comp;
+  if (cb.checked) {
+    jdSelectedComps.add(comp);
+    label.style.border = '1px solid rgba(99,102,241,0.5)';
+    label.style.background = 'rgba(99,102,241,0.15)';
+    label.querySelector('span').style.color = '#a5b4fc';
+  } else {
+    jdSelectedComps.delete(comp);
+    label.style.border = '1px solid var(--rim)';
+    label.style.background = 'var(--card)';
+    label.querySelector('span').style.color = 'var(--sub)';
+  }
+  jdSaveComps();
+  jdUpdateCompCount();
+}
+
+function jdSelectAllComps(selectAll) {
+  const cbs = document.querySelectorAll('#jdCompList input[type=checkbox]');
+  cbs.forEach(cb => {
+    cb.checked = selectAll;
+    const label = cb.closest('label');
+    const comp = cb.dataset.comp;
+    if (selectAll) {
+      jdSelectedComps.add(comp);
+      label.style.border = '1px solid rgba(99,102,241,0.5)';
+      label.style.background = 'rgba(99,102,241,0.15)';
+      label.querySelector('span').style.color = '#a5b4fc';
+    } else {
+      jdSelectedComps.delete(comp);
+      label.style.border = '1px solid var(--rim)';
+      label.style.background = 'var(--card)';
+      label.querySelector('span').style.color = 'var(--sub)';
+    }
+  });
+  jdSaveComps();
+  jdUpdateCompCount();
+}
+
+function jdUpdateCompCount() {
+  const selected = jdData.filter(m => jdSelectedComps.has(m.competition));
+  document.getElementById('jdSelectedCount').textContent = jdSelectedComps.size;
+  document.getElementById('jdSelectedMatches').textContent = selected.length;
+  document.getElementById('jdImportBtn').textContent = '✅ استيراد ' + selected.length + ' مباراة';
+}
+
+function jdSaveComps() {
+  try { localStorage.setItem('jdSavedComps', JSON.stringify([...jdSelectedComps])); } catch(e) {}
+}
+
+/* الفرق اللي اتعملت جديدة — بالبطولة والسبب، عشان تعرف على طول
+   لو فيه فريق اتعمل نسخة تانية بالغلط ولا ده فعلاً نادي مختلف. */
+function jdRenderNewTeams(list) {
+  const box = document.getElementById('jdNewTeams');
+  if (!box) return;
+  if (!list || !list.length) { box.style.display = 'none'; box.innerHTML = ''; return; }
+  const esc = s => String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const dup = list.filter(t => /بطولة تانية/.test(t.why || ''));
+  const rows = list.map(t =>
+    '<div style="display:flex;gap:8px;align-items:baseline;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05)">'
+    + '<b style="min-width:130px;color:#c7d2fe">' + esc(t.name) + '</b>'
+    + '<span style="opacity:.8">' + esc(t.comp) + '</span>'
+    + (t.same ? '<span style="color:#fbbf24;font-size:11px">عندك ' + t.same + ' بنفس الاسم</span>' : '')
+    + '</div>').join('');
+  box.style.display = 'block';
+  box.innerHTML =
+    '<div style="color:#a5b4fc;font-weight:800;margin-bottom:7px">👥 ' + list.length + ' فريق جديد اتحفظ في Firestore</div>'
+    + rows
+    + (dup.length
+        ? '<div style="margin-top:9px;color:#fbbf24">⚠️ ' + dup.length + ' منهم اسمهم موجود عندك بالفعل بس في بطولة تانية — '
+          + 'يعني الأداة اعتبرتهم أندية مختلفة (زي الأهلي المصري والسعودي). '
+          + 'راجعهم، ولو طلع واحد فيهم هو نفس النادي امسحه من الأدمن.</div>'
+        : '')
+    + '<div style="margin-top:7px;opacity:.65">مش هيظهروا في الأدمن غير لما تدوس '
+    + '«📥 جلب القنوات والفرق والبطولات الجديدة من Firestore» وبعدين تنشر.</div>';
+}
+
+async function jdImport() {
+  // Filter by selected competitions
+  const importData = jdData.filter(m => jdSelectedComps.has(m.competition));
+  if (!importData.length) { showSt('jdStatus','اختر بطولة واحدة على الأقل','err'); return; }
+  const skipDup = document.getElementById('jdSkipDup').checked;
+  const updateDup = document.getElementById('jdUpdateDup').checked;
+  const autoCh  = document.getElementById('jdAutoChannels').checked;
+  const shiftMin = jdShiftMin();   // تعديل مؤقت على الميعاد المحفوظ
+
+  document.getElementById('jdImportBtn').disabled = true;
+  document.getElementById('jdProg').style.display = 'block';
+  const fill = document.getElementById('jdFill');
+  const txt  = document.getElementById('jdProgTxt');
+
+  try {
+    const {comps, channels, teams} = await loadDb();
+    let imp = 0, skip = 0, noLogo = 0, newTeams = 0, det = 0, detFail = 0, timeFixed = 0, dupQueued = 0;
+
+    // ── تجميعة ٠: تفاصيل كل ماتش (القناة + المعلق + الملعب) ──
+    // ⚠️ دي صفحة لكل ماتش، فبنجيبها للبطولات اللي إنت مختارها بس.
+    //    مع فاصل بسيط بين الطلبات — ماينفعش نضرب الموقع ٥٠ طلب في ثانية.
+    ysResetPace();
+    const failReasons = [];
+
+    // ⚠️ المعلق بيتحفظ في المباراة كنسخة: الاسم + الصورة + الصوت.
+    //    الأدمن بيملّى التلاتة لما تختار الاسم من القايمة المحفوظة،
+    //    والاستيراد كان بيحفظ الاسم بس — فالتطبيق كان بيعرض الاسم
+    //    من غير صورة ولا صوت رغم إنهم موجودين عندك.
+    const savedComms = {};
+    try {
+      const cd = await db.collection('settings').doc('commentators').get();
+      ((cd.exists ? cd.data().list : []) || []).forEach(c => {
+        if (c && c.name) savedComms[_tmNorm(c.name)] = c;
+      });
+    } catch (e) {}
+    const commCount = Object.keys(savedComms).length;
+    let commMatched = 0, chLinked = 0;
+    // لما "تجاهل الكاش" شغال، نعيد جلب كل التفاصيل حتى اللي اتجابت قبل كدة
+    const freshMode = !!(document.getElementById('jdFresh') || {}).checked;
+    const needDet = importData.filter(m => m.url && (freshMode || !m._detail));
+    for (let i = 0; i < needDet.length; i++) {
+      const m = needDet[i];
+      fill.style.width = Math.round((i + 1) / needDet.length * 30) + '%';
+      txt.textContent = '📡 ' + (i + 1) + '/' + needDet.length + ' تفاصيل · ' + m.team1 + ' × ' + m.team2
+                      + (ysWasThrottled ? ' · بمهل عشان الموقع بيحدّ الطلبات' : '');
+      const res = await ysFetchMatch(m.url);
+      const d = res.data;
+      if (!d) failReasons.push({ name: m.team1 + ' × ' + m.team2, why: res.reason, url: m.url });
+      if (d) {
+        if (d.channels && d.channels.length) m.channels = d.channels;
+        if (d.pairs && d.pairs.length) m.pairs = d.pairs;
+        if (d.commentator) m.commentator = d.commentator;
+        if (d.stadium)     m.stadium     = d.stadium;
+        if (d.referee)     m.referee     = d.referee;
+        /* ⚠️ المرحلة من **صفحة الماتش** بتغلب اللي من صفحة اليوم.
+           السبب: صفحة اليوم بتدي الاسم قصير («ربع نهائي»)، وصفحة الماتش
+           بتدي الذهاب والإياب كمان («ربع نهائي - مباراة الذهاب») — وده
+           فرق حقيقي، وأزرار المرحلة في الأدمن نفسها فيها ذهاب وإياب. */
+        if (d.round)       m.round       = d.round;
+        // ⚠️ الميعاد الحقيقي من UTC — بيصلّح التاريخ كمان لو الماتش
+        //    بعد نص الليل بتوقيت القاهرة.
+        const c = d.startDate ? ysCairoTime(d.startDate) : null;
+        if (c) { m.time = c.time; m.date = c.date; m._utc = true; timeFixed++; }
+        m._detail = true;
+        det++;
+      } else detFail++;
+      if (i < needDet.length - 1) await new Promise(r => setTimeout(r, ysDelay));
+    }
+
+    // ⚠️ مفيش رفع صور هنا خالص.
+    //    صور ysscores (imgs.ysscores.com) مفيش عليها حجب — اتأكدت.
+    //    فبنحفظ رابطهم على طول كلوجو للفريق. لو حبيت تنقلهم على R2
+    //    بعدين، أداة الترحيل في لوحة الأدمن بتعمل كدة.
+    //
+    // ⚠️ الترتيب مهم: بنجمّع الأسامي الأول وبعدين نعملها. لو عملناها
+    //    وإحنا ماشيين، أول "الأهلي" هيتحفظ في teams، وبعدين teamSlot
+    //    هيلاقي مرشّح واحد بالاسم ده فيرجّعه من غير ما يبص على البطولة —
+    //    يعني الأهلي السعودي كان هياخد لوجو المصري.
+    // المفتاح: رقم ysscores لو موجود — هو الهوية الحقيقية.
+    // من غيره بنرجع للاسم + البطولة زي الأول.
+    const KEY = (name, comp) => _tmNorm(name) + '|' + _tmNorm(comp || '');
+
+    // ── تجميعة ١: مين مش موجود عندنا؟ (على teams من غير ما نلمسها) ──
+    // ⚠️ الاستيراد مابيعدّلش أي فريق موجود عندك — لا لوجو ولا دوري ولا
+    //    أي حاجة. بيعمل الفرق الجديدة بس. أي تعديل على فريق بيتم من
+    //    الأدمن بإيدك.
+    const need = new Map();
+    const wantTeam = (name, comp) => {
+      if (!name) return;
+      const slot = teamSlot(name, comp, teams);
+      if (slot.team) return;               // موجود — سيبه زي ما هو
+      const k = KEY(name, comp);
+      if (need.has(k)) return;
+      // ⚠️ لوجو فاضي — هتحطه إنت من الأدمن. مفيش صور من ysscores.
+      need.set(k, { name: name, comp: comp,
+                    // ليه اتعمل جديد؟ عشان تقدر تراجع من غير ما تخمّن
+                    same: slot.nameExists
+                            ? teams.filter(function(t){ return _tmNorm(t.name) === _tmNorm(name); }).length
+                            : 0,
+                    why: slot.nameExists ? 'الاسم موجود عندك بس بدوري تاني — نادي مختلف'
+                                         : 'اسم جديد مش موجود عندك' });
+    };
+    importData.forEach(m => {
+      wantTeam(m.team1, m.competition);
+      wantTeam(m.team2, m.competition);
+    });
+
+    // ── تجميعة ٢: اعمل الفرق الجديدة ──
+    const madeNames = [];
+    const madeDetail = [];
+    const needList = [...need.entries()];
+    for (let i = 0; i < needList.length; i++) {
+      const [k, e] = needList[i];
+      fill.style.width = (30 + Math.round((i + 1) / needList.length * 25)) + '%';
+      txt.textContent = '👥 ' + (i + 1) + '/' + needList.length + ' فريق جديد · ' + e.name;
+      try {
+        // ⚠️ الدوري بيتحفظ من البطولة اللي شفنا الفريق فيها — من غيره
+        //    الاستيراد الجاي مايعرفش يفرّق بينه وبين نادي بنفس الاسم.
+        //    واللوجو فاضي دايماً — بتحطه إنت من الأدمن.
+        const doc = { name: e.name, logo: '', league: e.comp || '', stadium: '' };
+        const ref = await db.collection('teams').add(doc);
+        teams.push(Object.assign({ id: ref.id }, doc));
+        madeNames.push(e.name);
+        madeDetail.push({ name: e.name, comp: e.comp || '—', why: e.why || '', same: e.same || 0 });
+        newTeams++;
+      } catch (err) {}
+    }
+
+    for (let i = 0; i < importData.length; i++) {
+      const m = importData[i];
+      fill.style.width = (30 + Math.round((i+1)/importData.length*70)) + '%';
+      txt.textContent = (i+1) + '/' + importData.length + ' · ' + m.team1 + ' vs ' + m.team2;
+
+      // ⚠️ لو مكررة: مانتخطاش هنا. بنبني البيانات الأول وبعدين نقرر
+      //    نحدّث الموجود ولا نتجاهله — لأن التخطي المبكر هو اللي كان
+      //    بيمنع المعلق الجديد من إنه يوصل لمباراة مستوردة قبل كدة.
+      const isDup = await isDupMD(m.team1, m.team2, m.date);
+      if (isDup && !updateDup) { skip++; continue; }
+
+      const cl = await getOrCreateComp(m.competition, '🏆', comps);
+      // ⚠️ الربط بالصورة/الصوت هنا مش وقت جلب التفاصيل — عشان لو استوردت
+      //    تاني بعد ما ضفت صورة لمعلق، الاستيراد الجديد ياخدها حتى لو
+      //    التفاصيل نفسها مخزّنة من المرة اللي فاتت.
+      const commOf = (name) => {
+        const sc = name ? savedComms[_tmNorm(name)] : null;
+        return { name: name || '', image: (sc && sc.image) || '', audio: (sc && sc.audio) || '' };
+      };
+
+      // ⚠️ التطبيق بيعرض المعلق جوه كرت القناة (channelCommentators[chId]).
+      //    الحقل العام commentator بيتعرض بس لو "يعرض على" متملّي — وهو
+      //    فاضي في الاستيراد. فلازم نربط كل معلق بقناته.
+      let chIds = [];
+      const chComms = {};
+      if (autoCh) {
+        const pairs = (m.pairs && m.pairs.length)
+          ? m.pairs
+          : (m.channels || []).map(c => ({ channel: c, commentator: m.commentator || '' }));
+        for (const p of pairs) {
+          if (!p.channel) continue;
+          const id = await getOrCreateCh(p.channel, channels);
+          if (chIds.indexOf(id) === -1) chIds.push(id);
+          if (p.commentator) {
+            const c = commOf(p.commentator);
+            chComms[id] = { name: c.name, image: c.image, audio: c.audio };
+            if (c.image || c.audio) commMatched++;
+            chLinked++;
+          }
+        }
+      }
+
+      const topComm = commOf(m.commentator);
+      const commImg = topComm.image, commAud = topComm.audio;
+
+      const l1 = teamLogo(m.team1, teams, m.competition) || '⚽';
+      const l2 = teamLogo(m.team2, teams, m.competition) || '⚽';
+      if (l1 === '⚽') noLogo++;
+      if (l2 === '⚽') noLogo++;
+
+      // ⚠️ الميعاد اللي بيتحفظ — ممكن يكون متعدّل ساعة (حل مؤقت للنسخة
+      //    القديمة على جوجل بلاي). التاريخ مابيتغيّرش.
+      const outTime = jdShiftTime(m.time, shiftMin);
+
+      const payload = {
+        team1: m.team1, team2: m.team2,
+        logo1: l1, logo2: l2,
+        time: outTime,
+        competition: m.competition, competitionLogo: cl,
+        // ⚠️ رقم الماتش على ysscores. ده رقم **مباراة** مش فريق — آمن
+        //    تماماً، عكس أرقام الفرق اللي شيلناها. من غيره، جالب النتايج
+        //    هيضطر يطابق بالأسماء، وده بيغلط مع الفرق اللي ليها أكتر من
+        //    اسم ("مانشستر سيتي" / "مان سيتي").
+        ysMatchId: m.matchId || '',
+        // المرحلة — بتظهر في التطبيق بين قوسين جنب اسم البطولة
+        competitionStage: jdStageOf(m),
+        channelIds: chIds,
+        importedChannelIds: chIds,   // اللي الاستيراد حطه — عشان يعرف يشيله بعدين
+        stadium: m.stadium || '', broadcastOn: '',
+        channelCommentators: chComms,
+        commentator: m.commentator || '',
+        commentatorImage: commImg,
+        commentatorAudio: commAud
+      };
+
+      if (isDup) {
+        // بنحدّث التفاصيل بس — الحقول اللي ممكن الموقع يضيفها بعدين
+        queueUpdateMatch(m.date, m.team1, m.team2, {
+          time: outTime,
+          ysMatchId: m.matchId || '',   // بيتملّي للماتشات القديمة كمان
+          channelIds: chIds,
+          importedChannelIds: chIds,
+          channelCommentators: chComms,
+          stadium: m.stadium || '',
+          commentator: m.commentator || '',
+          commentatorImage: commImg,
+          commentatorAudio: commAud,
+          logo1: l1 === '⚽' ? '' : l1,
+          logo2: l2 === '⚽' ? '' : l2,
+          competitionStage: jdStageOf(m),
+        }, {
+          // القنوات: بيحدّث بتوعه ويسيب بتوعك
+          channelIds: 'ownedList',
+          channelCommentators: 'mergeMap',
+          /* ⚠️⚠️ المرحلة **بتتكتب بس لو الخانة فاضية**.
+             في الأدمن فيه زرار «تطبيق المرحلة على كل ماتشات البطولة»،
+             وناس بتعدّل الصيغة بإيدها. لو الاستيراد كتب فوقها كل مرة،
+             شغلك اليدوي بيتمسح في كل إعادة استيراد — نفس الباج اللي
+             حصل مع القنوات والمعلقين بالظبط. */
+          competitionStage: 'fillEmpty',
+        });
+        dupQueued++;
+      } else {
+        queueAddMatch(m.date, payload);
+        imp++;
+      }
+    }
+
+    await flushAllAdds();                       // المباريات الجديدة
+    const updated = await flushAllUpdates();    // تحديث الموجودة
+
+    fill.style.width = '100%';
+    const withCh   = importData.filter(m => m.channels && m.channels.length).length;
+    const withComm = importData.filter(m => m.commentator).length;
+    const withStad = importData.filter(m => m.stadium).length;
+
+    txt.textContent = '✅ ' + imp + ' مباراة' + (updated ? ' · ' + updated + ' اتحدّثت' : '')
+                    + (skip ? ' · ' + skip + ' مكررة' : '')
+                    + (newTeams ? ' · ' + newTeams + ' فريق جديد' : '')
+                    + (shiftMin ? ' · ⏰ معدّل ' + (shiftMin < 0 ? '−' : '+') + '١ ساعة' : '');
+    showSt('jdStatus',
+      'تم استيراد ' + imp + ' مباراة'
+      + (updated ? ' · 🔄 ' + updated + ' مباراة موجودة اتحدّثت' : '')
+      + (dupQueued && !updated ? ' · ' + dupQueued + ' موجودة من غير جديد يتحدّث' : '')
+      + (skip ? ' (' + skip + ' مكررة اتجاهلت)' : '')
+      + ' · 📡 ' + withCh + ' قناة · 🎙️ ' + withComm + ' معلق · 🏟️ ' + withStad + ' ملعب'
+      + ' · ⏰ ' + timeFixed + ' ميعاد بتوقيت القاهرة'
+      + (chLinked ? ' · 🔗 ' + chLinked + ' معلق مربوط بقناته' : '')
+      + (commMatched ? ' · 🖼️ ' + commMatched + ' منهم بصورته وصوته' : '')
+      + (withComm && !commMatched && commCount
+           ? ' · ⚠️ مفيش معلق اتطابق مع الـ ' + commCount + ' المحفوظين عندك' : '')
+      + (detFail ? ' · ⚠️ ' + detFail + ' ماجابش تفاصيل — ' + ysWhySummary(failReasons) : '')
+      + (newTeams ? ' · اتعمل ' + newTeams + ' فريق جديد' : '')
+      + (shiftMin ? ' · ⚠️ المواعيد اتحفظت ' + (shiftMin < 0 ? 'ناقص' : 'زايد')
+                    + ' ساعة (تعديل مؤقت — مش الميعاد الحقيقي)' : ''),
+      'ok');
+    jdRenderNewTeams(madeDetail);
+  } catch(e) {
+    showSt('jdStatus', 'خطأ: ' + e.message, 'err');
+  }
+  document.getElementById('jdImportBtn').disabled = false;
+}
+
+function jdCancel() {
+  document.getElementById('jdPreview').classList.remove('on');
+  document.getElementById('jdProg').style.display = 'none';
+  document.getElementById('jdFill').style.width = '0%';
+  document.getElementById('jdCompFilter').style.display = 'none';
+  jdData = [];
+}
+
+
+/* ════ تشغيل أوّلي — لازم يفضل آخر حاجة في الملف ════
+   ⚠️ بيستخدم ثوابت const (زي JD_MAX_RANGE) واللي مابتتعرّفش قبل
+      سطرها، فلو اتحرك لفوق الصفحة هترمي ReferenceError وتقف. */
+(function () {
+  const el = document.getElementById('jdShift');
+  if (!el) return;
+  try {
+    const v = localStorage.getItem('jdShift');
+    if (v !== null && ['0', '-60', '60'].indexOf(v) !== -1) el.value = v;
+  } catch (e) {}
+  jdShiftChanged();   // بينادي jdOptsBadge() جواه
+
+  // كل تغيير في الخيارات بيحدّث الشارة على طول
+  Object.keys(JD_OPT_DEFAULTS).forEach(id => {
+    const c = document.getElementById(id);
+    if (c) c.addEventListener('change', jdOptsBadge);
+  });
+
+  // اللوحة بتفضل مقفولة إلا لو إنت سيبتها مفتوحة آخر مرة
+  let open = false;
+  try { open = localStorage.getItem('jdOptsOpen') === '1'; } catch (e) {}
+  jdToggleOpts(open);
+
+  // الافتراضي: اليوم — والهالة عليه
+  if (!document.getElementById('jdDate').value) setJdDate(0);
+  else jdSyncDayBtns();
+  jdRangeChanged();
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,2735 @@
+[
+  {
+    "id": "Ylj3TVppLBG1S6gXqF8n",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b7f1877aaef2383ea1fae2adb26f148e8b5d5dfe.png",
+    "competitions": [
+      "الدوري البولندي الممتاز",
+      "الدوري الإسباني",
+      "الدوري الإسباني الدرجة الثانية"
+    ],
+    "satellite": [
+      "Hotbird 13.0E"
+    ],
+    "updatedAt": "2026-08-19T13:52:56.128Z",
+    "frequencies": [
+      {
+        "satellite": "Hotbird 13.0E",
+        "free": false,
+        "encryption": "",
+        "bundle": "عامة",
+        "frequency": "11278 V 27500",
+        "frequencies": [
+          "11278 V 27500",
+          "11488 H 27500",
+          "11449 H 27500",
+          "10719 V 27500"
+        ]
+      }
+    ],
+    "channel": "CANAL+SPORT"
+  },
+  {
+    "id": "6dc9m6mNeagFjnrZlQbJ",
+    "channel": "CANAL+EXTRA",
+    "frequencies": [
+      {
+        "satellite": "Hotbird 13.0E",
+        "encryption": "",
+        "free": false,
+        "frequency": "11278 V 27500",
+        "frequencies": [
+          "11278 V 27500",
+          "11411 H 27500"
+        ],
+        "bundle": "عامة"
+      }
+    ],
+    "updatedAt": "2026-08-19T13:53:11.562Z",
+    "satellite": [
+      "Hotbird 13.0E"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b2c3b57dab295e1bcb4b0bf0624f7b9023bdb4f7.png",
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "دوري أبطال أوروبا",
+      "كأس السوبر الأوروبي"
+    ]
+  },
+  {
+    "id": "EaDtQuFA1OPu6DL4EMY9",
+    "satellite": [
+      "Hotbird 13.0E"
+    ],
+    "frequencies": [
+      {
+        "satellite": [
+          "Hotbird 13.0E"
+        ],
+        "bundle": "عامة",
+        "encryption": "",
+        "free": false,
+        "frequency": "10796 V 27500",
+        "frequencies": [
+          "10796 V 27500",
+          "11117 V 27500"
+        ]
+      }
+    ],
+    "channel": "Eleven Sports",
+    "competitions": [
+      "الدوري الإيطالي",
+      "الدوري الفرنسي",
+      "الدوري الألماني",
+      "الدوري البرتغالي الممتاز",
+      "الدوري البلجيكي",
+      "كأس السوبر الإسباني",
+      "كأس فرنسا",
+      "كأس السوبر الفرنسي",
+      "الدوري الألماني الدرجة الثانية"
+    ],
+    "updatedAt": "2026-08-19T13:54:42.551Z",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/bfcd16f67fa1e0a072ddc6f4989afab1297507cb.png"
+  },
+  {
+    "id": "2GPy7C3DyP1sQufgnf7c",
+    "satellite": [
+      "Hotbird 13.0E"
+    ],
+    "channel": "Nova Sprots",
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الألماني",
+      "الدوري الفرنسي",
+      "الدوري الهولندي الممتاز",
+      "الدوري البلجيكي",
+      "دوري البطولة الإنجليزية",
+      "الدوري الإنجليزي الدرجة الثانية",
+      "كأس الرابطة الإنجليزية",
+      "كأس إيطاليا",
+      "كأس السوبر الإيطالي",
+      "كأس فرنسا",
+      "كأس السوبر الفرنسي"
+    ],
+    "updatedAt": "2026-08-31T06:14:21.901Z",
+    "frequencies": [
+      {
+        "frequencies": [
+          "11804 V 30000",
+          "12130 H 30000",
+          "12169 H 30000",
+          "11938 H 30000"
+        ],
+        "satellite": [
+          "Hotbird 13.0E"
+        ],
+        "free": false,
+        "encryption": "Apollo",
+        "bundle": "ضيقة",
+        "frequency": "11804 V 30000"
+      }
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/07fc9cac3be8108ef796cf000c4839e99e051833.png"
+  },
+  {
+    "id": "y0AnSbjiuo63Qry4rXub",
+    "frequencies": [
+      {
+        "frequencies": [
+          "11258 V 30000"
+        ],
+        "satellite": [
+          "Amos 4.0W"
+        ],
+        "bundle": "عامة",
+        "free": false,
+        "encryption": "",
+        "frequency": "11258 V 30000"
+      }
+    ],
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الإيطالي",
+      "الدوري الألماني",
+      "الدوري التركي الممتاز",
+      "الدوري البرتغالي الممتاز",
+      "الدوري الهولندي الممتاز",
+      "الدوري البلجيكي",
+      "دوري الدرجة الأولى الأرجنتيني",
+      "الدوري البرازيلي",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "دوري أبطال آسيا للنخبة",
+      "دوري البطولة الإنجليزية",
+      "الدوري الإنجليزي الدرجة الثانية",
+      "كأس الاتحاد الإنجليزي",
+      "كأس الرابطة الإنجليزية",
+      "درع الاتحاد الإنجليزي",
+      "كوبا ليبرتادوريس",
+      "كوبا سودا أمريكانا",
+      "كأس ملك إسبانيا",
+      "كأس السوبر الإسباني",
+      "كأس إيطاليا",
+      "كأس السوبر الإيطالي",
+      "كأس ألمانيا",
+      "كأس السوبر الألماني",
+      "كأس فرنسا"
+    ],
+    "channel": "Sport",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/2978f1e962ec4499ec50526b0e6a4c22b12722f6.png",
+    "updatedAt": "2026-08-19T14:01:22.353Z",
+    "satellite": [
+      "Amos 4.0W"
+    ]
+  },
+  {
+    "id": "4s0IW1KbZ8H9f3IuiMJH",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/420e3d13a1deae0eebbf6f9e83a7d6716b355dd0.png",
+    "frequencies": [
+      {
+        "bundle": "عامة",
+        "frequencies": [
+          "11258 V 30000"
+        ],
+        "satellite": [
+          "Amos 4.0W"
+        ],
+        "free": false,
+        "frequency": "11258 V 30000",
+        "encryption": ""
+      }
+    ],
+    "competitions": [
+      "الدوري الإسباني",
+      "الدوري الإيطالي",
+      "الدوري الإسباني الدرجة الثانية"
+    ],
+    "channel": "ONE",
+    "satellite": [
+      "Amos 4.0W"
+    ],
+    "updatedAt": "2026-08-19T14:01:40.332Z"
+  },
+  {
+    "id": "gfjUZNZgKo438INmePKr",
+    "updatedAt": "2026-09-09T12:59:28.539Z",
+    "channel": "Cosmote Sport",
+    "satellite": [
+      "Hotbird 13.0E"
+    ],
+    "competitions": [
+      "الدوري الإسباني",
+      "الدوري الإيطالي",
+      "الدوري البرتغالي الممتاز",
+      "الدوري السعودي للمحترفين",
+      "الدوري اليوناني",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي",
+      "كوبا ليبرتادوريس",
+      "دوري البطولة الإنجليزية",
+      "كأس الاتحاد الإنجليزي",
+      "الدوري الإسباني الدرجة الثانية"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/46a599967bb9e43dd2e13949282e9eeb000e09b0.png",
+    "frequencies": [
+      {
+        "bundle": "ضيقة",
+        "encryption": "Apollo",
+        "frequency": "11804 V 30000",
+        "frequencies": [
+          "11804 V 30000",
+          "12130 H 30000",
+          "12169 H 30000",
+          "11938 H 30000"
+        ],
+        "satellite": [
+          "Hotbird 13.0E"
+        ],
+        "free": false
+      }
+    ]
+  },
+  {
+    "id": "XYPYwDY1ZyrvgUPoiLEE",
+    "updatedAt": "2026-08-19T13:57:05.112Z",
+    "competitions": [
+      "الدوري الهولندي الممتاز",
+      "الدوري الإسكتلندي الممتاز",
+      "الدوري السعودي للمحترفين",
+      "الدوري البرازيلي",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كوبا ليبرتادوريس",
+      "كوبا سودا أمريكانا",
+      "كأس فرنسا"
+    ],
+    "satellite": [
+      "Hotbird 13.0E"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a3027564cda2932139eda1edaacfe2924684e68e.png",
+    "frequencies": [
+      {
+        "encryption": "",
+        "satellite": [
+          "Hotbird 13.0E"
+        ],
+        "frequencies": [
+          "11117 V 27500",
+          "12265 V 27500",
+          "12284 H 27500",
+          "10911 V 27500"
+        ],
+        "free": false,
+        "frequency": "11117 V 27500",
+        "bundle": "عامة"
+      }
+    ],
+    "channel": "Polsat Sport"
+  },
+  {
+    "id": "KvtILuIl9oGPtmciswsa",
+    "competitions": [
+      "الدوري البولندي الممتاز",
+      "دوري أبطال أوروبا",
+      "كأس ملك إسبانيا"
+    ],
+    "satellite": [
+      "Hotbird 13.0E"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/94d3bc8c407d6426f6b0a73ff399e98e8fa8c971.png",
+    "frequencies": [
+      {
+        "bundle": "عامة",
+        "satellite": [
+          "Hotbird 13.0E"
+        ],
+        "frequency": "11449 H 27500",
+        "frequencies": [
+          "11449 H 27500",
+          "10719 V 27500",
+          "12265 V 27500"
+        ],
+        "free": false,
+        "encryption": ""
+      }
+    ],
+    "updatedAt": "2026-08-09T12:19:48.471Z",
+    "channel": "TVP SPORT"
+  },
+  {
+    "id": "XBSxMqJqKA4wiBPPFptq",
+    "channel": "Sky Sport Italy",
+    "satellite": [
+      "Hotbird 13.0E"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/297a12455176f53ca61070baa32694221a16baea.png",
+    "frequencies": [
+      {
+        "frequencies": [
+          "11958 V 27500",
+          "11996 V 29900",
+          "12073 V 29900",
+          "12341 V 29900",
+          "11843 V 29900"
+        ],
+        "frequency": "11958 V 27500",
+        "encryption": "ليست مكسورة",
+        "bundle": "عامة",
+        "satellite": [
+          "Hotbird 13.0E"
+        ],
+        "free": false
+      }
+    ],
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الإيطالي",
+      "الدوري الألماني",
+      "الدوري الفرنسي",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس ألمانيا",
+      "كأس السوبر الألماني",
+      "الدوري الألماني الدرجة الثانية",
+      "الدوري الإيطالي الدرجة الثانية"
+    ],
+    "updatedAt": "2026-08-19T13:57:41.626Z"
+  },
+  {
+    "id": "6SfJM2DG1OoHDj4k7js6",
+    "frequencies": [
+      {
+        "frequency": "12673 V 30000",
+        "satellite": [
+          "Hotbird 13.0E"
+        ],
+        "free": false,
+        "bundle": "ضيقة",
+        "frequencies": [
+          "12673 V 30000"
+        ],
+        "encryption": ""
+      }
+    ],
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الألماني",
+      "الدوري الفرنسي",
+      "دوري أبطال آسيا للنخبة",
+      "دوري البطولة الإنجليزية",
+      "الدوري الإنجليزي الدرجة الثانية",
+      "كأس الاتحاد الإنجليزي",
+      "كأس الرابطة الإنجليزية",
+      "درع الاتحاد الإنجليزي",
+      "كأس السوبر الفرنسي",
+      "كأس ألمانيا",
+      "كأس السوبر الألماني",
+      "الدوري الألماني الدرجة الثانية"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/e6bfee971a477461fe38ec3b921b3410c7873168.png",
+    "satellite": [
+      "Hotbird 13.0E"
+    ],
+    "updatedAt": "2026-08-19T13:58:24.117Z",
+    "channel": "Diema Sport"
+  },
+  {
+    "id": "FvaPk4NY0lD1odL2KZKx",
+    "competitions": [
+      "الدوري الإيطالي",
+      "الدوري الفرنسي",
+      "الدوري البرتغالي الممتاز",
+      "الدوري التركي الممتاز",
+      "الدوري الهولندي الممتاز",
+      "الدوري الإسكتلندي الممتاز",
+      "دوري الدرجة الأولى الأرجنتيني",
+      "الدوري السعودي للمحترفين",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كوبا ليبرتادوريس",
+      "كوبا سودا أمريكانا",
+      "دوري البطولة الإنجليزية",
+      "كأس الاتحاد الإنجليزي",
+      "كأس الرابطة الإنجليزية",
+      "درع الاتحاد الإنجليزي",
+      "كأس ملك إسبانيا",
+      "كأس فرنسا",
+      "كأس إيطاليا",
+      "كأس السوبر الإيطالي",
+      "كأس أمم أفريقيا",
+      "دوري الأمم الأوروبية"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/42d26855e3741188f7ec6a2c554bc0d37983abe5.png",
+    "satellite": [
+      "Hispasat 30.0W"
+    ],
+    "updatedAt": "2026-08-31T06:10:03.095Z",
+    "channel": "SPORT TV",
+    "frequencies": [
+      {
+        "encryption": "",
+        "bundle": "عامة",
+        "frequency": "12360 H 27500",
+        "satellite": [
+          "Hispasat 30.0W"
+        ],
+        "frequencies": [
+          "12360 H 27500"
+        ],
+        "free": false
+      }
+    ]
+  },
+  {
+    "id": "JPzqdWMpvdlPFb0r3SgQ",
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الإسباني",
+      "الدوري الألماني",
+      "الدوري البلجيكي",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي",
+      "دوري البطولة الإنجليزية",
+      "الدوري الإنجليزي الدرجة الثانية",
+      "كأس السوبر الفرنسي",
+      "الدوري الإسباني الدرجة الثانية",
+      "الدوري الألماني الدرجة الثانية"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/f0bc28c59431e5529894924cb5e208ddc99eda4c.png",
+    "frequencies": [
+      {
+        "frequencies": [
+          "12399 H 27500"
+        ],
+        "satellite": [
+          "Hispasat 30.0W"
+        ],
+        "bundle": "عامة",
+        "free": false,
+        "frequency": "12399 H 27500",
+        "encryption": ""
+      }
+    ],
+    "channel": "DAZN Portugal",
+    "updatedAt": "2026-08-19T14:05:13.653Z",
+    "satellite": [
+      "Hispasat 30.0W"
+    ]
+  },
+  {
+    "id": "MxjuKW1wjWEUXY3NLKCa",
+    "competitions": [
+      "الدوري الفرنسي",
+      "الدوري الإسكتلندي الممتاز",
+      "دوري أبطال أوروبا",
+      "كأس السوبر الأوروبي",
+      "دوري أبطال أفريقيا",
+      "كأس الكونفدرالية",
+      "كأس السوبر الأفريقي",
+      "كأس السوبر الفرنسي",
+      "كأس أمم أفريقيا",
+      "الدوري الفرنسي الدرجة الثانية",
+      "الدوري الإيطالي الدرجة الثانية"
+    ],
+    "updatedAt": "2026-08-31T06:12:09.684Z",
+    "channelLogo": "",
+    "frequencies": [
+      {
+        "satellite": [
+          "Amos 4.0W"
+        ],
+        "free": false,
+        "bundle": "عامة",
+        "encryption": "",
+        "frequency": "11258 V 30000",
+        "frequencies": [
+          "11258 V 30000"
+        ]
+      }
+    ],
+    "channel": "5Sport",
+    "satellite": [
+      "Amos 4.0W"
+    ]
+  },
+  {
+    "id": "NisoJHOTmRcuOzmT65i0",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/781016b243ee54ab747afdf6ce201271e353184c.png",
+    "frequencies": [
+      {
+        "frequency": "12012 V 29700",
+        "encryption": "ليست مكسورة",
+        "frequencies": [
+          "12012 V 29700",
+          "12090 V 29700",
+          "12402 V 29700"
+        ],
+        "free": false,
+        "bundle": "عامة",
+        "satellite": [
+          "Astra 19.2E"
+        ]
+      }
+    ],
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي"
+    ],
+    "satellite": [
+      "Astra 19.2E"
+    ],
+    "updatedAt": "2026-08-19T14:06:02.105Z",
+    "channel": "CANAL+ France"
+  },
+  {
+    "id": "iIFcz7xOiw7Td5X18MT5",
+    "updatedAt": "2026-08-19T14:06:57.260Z",
+    "channel": "beIN SPORTS FR",
+    "frequencies": [
+      {
+        "satellite": [
+          "Astra 19.2E"
+        ],
+        "free": false,
+        "frequency": "12168 V 29700",
+        "frequencies": [
+          "12168 V 29700",
+          "11856 V 29700",
+          "12324 V 29700"
+        ],
+        "encryption": "ليست مكسورة",
+        "bundle": "ضيقة"
+      }
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/f8a0757c52f42fdc6442f45707b5039ee46c10dd.png",
+    "satellite": [
+      "Astra 19.2E"
+    ],
+    "competitions": [
+      "الدوري الإسباني",
+      "الدوري الإيطالي",
+      "الدوري الألماني",
+      "الدوري التركي الممتاز",
+      "دوري البطولة الإنجليزية",
+      "الدوري الإنجليزي الدرجة الثانية",
+      "كأس الاتحاد الإنجليزي",
+      "كأس الرابطة الإنجليزية للمحترفين",
+      "درع الاتحاد الإنجليزي",
+      "كأس ملك إسبانيا",
+      "كأس السوبر الإسباني",
+      "كأس إيطاليا",
+      "كأس السوبر الإيطالي",
+      "كأس ألمانيا",
+      "كأس السوبر الألماني",
+      "كأس أمم أفريقيا",
+      "دوري أبطال أفريقيا",
+      "كأس الكونفدرالية الأفريقية",
+      "كأس السوبر الأفريقي",
+      "الدوري الإسباني الدرجة الثانية",
+      "الدوري الفرنسي الدرجة الثانية"
+    ]
+  },
+  {
+    "id": "GBMlUBYUTpJLRQsAXbWv",
+    "updatedAt": "2026-08-19T14:08:22.370Z",
+    "channel": "Movistar Plus+",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/fb9fabb4379d86126a7d50388e0ccb875d52f064.png",
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الإسباني",
+      "الدوري الإيطالي",
+      "الدوري الألماني",
+      "دوري الدرجة الأولى الأرجنتيني",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي",
+      "كوبا ليبرتادوريس",
+      "كوبا سودا أمريكانا",
+      "كأس ملك إسبانيا",
+      "كأس السوبر الإسباني",
+      "كأس السوبر الإيطالي",
+      "كأس أمم أفريقيا",
+      "الدوري الإسباني الدرجة الثانية"
+    ],
+    "frequencies": [
+      {
+        "free": false,
+        "encryption": "VIP",
+        "satellite": [
+          "Astra 19.2E"
+        ],
+        "frequency": "11259 V 22000",
+        "bundle": "ضيقة",
+        "frequencies": [
+          "11259 V 22000",
+          "10758 V 22000",
+          "10979 V 22000",
+          "10936 V 22000",
+          "10818 V 22000"
+        ]
+      }
+    ],
+    "satellite": [
+      "Astra 19.2E"
+    ]
+  },
+  {
+    "id": "l0IfgIN8oYr9fXLS85fG",
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الإسباني",
+      "الدوري الإيطالي",
+      "الدوري الألماني",
+      "الدوري البلجيكي",
+      "الدوري السعودي للمحترفين",
+      "كأس إيطاليا",
+      "كأس السوبر الإيطالي",
+      "كأس ألمانيا",
+      "كأس السوبر الألماني",
+      "الدوري الألماني الدرجة الثانية"
+    ],
+    "updatedAt": "2026-08-19T14:10:11.249Z",
+    "frequencies": [
+      {
+        "frequency": "10788 V 22000",
+        "satellite": [
+          "Astra 19.2E"
+        ],
+        "frequencies": [
+          "10788 V 22000",
+          "11156 V 22000",
+          "10979 V 22000",
+          "10758 V 22000"
+        ],
+        "encryption": "VIP",
+        "bundle": "ضيقة",
+        "free": false
+      }
+    ],
+    "channel": "DAZN Spain",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b56c9e26739ec59bd11b0d3d585ef48c0f899f48.png",
+    "satellite": [
+      "Astra 19.2E"
+    ]
+  },
+  {
+    "id": "tKSjqgdjSSPLs7SRmLtS",
+    "updatedAt": "2026-08-19T14:11:37.337Z",
+    "frequencies": [],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/5462604ddd946479b8db66c020cbec61cb54ebf2.png",
+    "satellite": [
+      "Astra 19.2E"
+    ],
+    "channel": "DAZN Germany",
+    "competitions": [
+      "الدوري الإسباني",
+      "الدوري الألماني",
+      "الدوري الفرنسي",
+      "الدوري البرتغالي الممتاز",
+      "الدوري الهولندي الممتاز",
+      "الدوري البلجيكي",
+      "الدوري السعودي للمحترفين",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي",
+      "كأس ملك إسبانيا",
+      "كأس السوبر الإسباني",
+      "كأس الاتحاد الإنجليزي",
+      "درع الاتحاد الإنجليزي",
+      "كأس ألمانيا",
+      "كأس السوبر الألماني",
+      "كأس إيطاليا",
+      "كأس السوبر الإيطالي",
+      "الدوري الفرنسي الدرجة الثانية"
+    ]
+  },
+  {
+    "id": "AklnysE55PG8MuDdhe97",
+    "frequencies": [
+      {
+        "frequencies": [
+          "11186 V 22000"
+        ],
+        "satellite": [
+          "Astra 19.2E"
+        ],
+        "frequency": "11186 V 22000",
+        "free": false,
+        "bundle": "ضيقة",
+        "encryption": ""
+      }
+    ],
+    "competitions": [
+      "الدوري البرتغالي الممتاز",
+      "دوري الدرجة الأولى الأرجنتيني",
+      "الدوري البلجيكي",
+      "الدوري الإسكتلندي الممتاز",
+      "الدوري البولندي الممتاز",
+      "دوري أبطال آسيا للنخبة",
+      "كوبا ليبرتادوريس",
+      "كوبا سودا أمريكانا",
+      "كأس السوبر الإسباني"
+    ],
+    "channel": "Sportdigital",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/99607e0f3b8d80f975dd26efaf67510489542dfd.png",
+    "satellite": [
+      "Astra 19.2E"
+    ],
+    "updatedAt": "2026-08-19T14:12:13.408Z"
+  },
+  {
+    "id": "QhTQhhr0sexpi8vvTPds",
+    "frequencies": [
+      {
+        "free": false,
+        "frequencies": [
+          "11914 H 27500",
+          "11758 H 27500",
+          "12304 H 27500",
+          "12032 H 27500",
+          "11798 H 27500",
+          "12382 H 27500"
+        ],
+        "encryption": "",
+        "satellite": [
+          "Astra 19.2E"
+        ],
+        "bundle": "ضيقة",
+        "frequency": "11914 H 27500"
+      }
+    ],
+    "updatedAt": "2026-08-19T14:12:38.487Z",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/f55257f9d57248f6831349b6165e89536ad206e5.png",
+    "satellite": [
+      "Astra 19.2E"
+    ],
+    "channel": "Sky Sport Germany",
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الألماني",
+      "كأس ألمانيا",
+      "كأس السوبر الألماني"
+    ]
+  },
+  {
+    "id": "Qmx1IcbjGlNsSWj502uW",
+    "channel": "Sky Sport Austria",
+    "frequencies": [
+      {
+        "satellite": [
+          "Astra 19.2E"
+        ],
+        "encryption": "",
+        "bundle": "ضيقة",
+        "free": false,
+        "frequencies": [
+          "12032 H 27500",
+          "11992 H 27500",
+          "11758 H 27500",
+          "12382 H 27500",
+          "12304 H 27500",
+          "11914 H 27500"
+        ],
+        "frequency": "12032 H 27500"
+      }
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/5c5d42092eb0c090c436285a6712c6201b16964a.png",
+    "satellite": [
+      "Astra 19.2E"
+    ],
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الألماني",
+      "الدوري النمساوي",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي"
+    ],
+    "updatedAt": "2026-08-19T14:13:02.217Z"
+  },
+  {
+    "id": "zHQkdWNVHpV4p8JzPFWY",
+    "updatedAt": "2026-08-19T13:58:49.744Z",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/911565e2fd0cb625f43fdd0a5e40d9aa4d93debf.png",
+    "channel": "MAX Sport",
+    "competitions": [
+      "الدوري الإسباني",
+      "الدوري الهولندي الممتاز",
+      "الدوري التركي الممتاز",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كوبا ليبرتادوريس",
+      "كوبا سودا أمريكانا",
+      "كأس فرنسا",
+      "كأس إيطاليا",
+      "كأس السوبر الإيطالي",
+      "كأس أمم أفريقيا",
+      "الدوري الإسباني الدرجة الثانية"
+    ],
+    "satellite": [
+      "Hotbird 13.0E",
+      "Bulgariasat 1.9E"
+    ],
+    "frequencies": [
+      {
+        "bundle": "ضيقة",
+        "satellite": [
+          "Hotbird 13.0E"
+        ],
+        "frequencies": [
+          "12713 V 30000",
+          "12673 V 30000"
+        ],
+        "frequency": "12713 V 30000",
+        "free": false,
+        "encryption": ""
+      },
+      {
+        "frequencies": [
+          "12303 H 30000",
+          "12322 V 30000"
+        ],
+        "bundle": "عامة",
+        "satelliteAr": "البلغاري",
+        "frequency": "12303 H 30000",
+        "encryption": "",
+        "satellite": "Bulgariasat 1.9E",
+        "free": false
+      }
+    ]
+  },
+  {
+    "id": "YkNQBzBQCQ9M3qckk2j9",
+    "updatedAt": "2026-08-19T13:59:19.758Z",
+    "competitions": [
+      "الدوري الإيطالي",
+      "الدوري البرتغالي الممتاز",
+      "الدوري الهولندي الممتاز",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي",
+      "كأس ملك إسبانيا",
+      "كأس السوبر الإسباني"
+    ],
+    "satellite": [
+      "Hotbird 13.0E",
+      "Bulgariasat 1.9E"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/9663710ecc09f790af5f5f5cb1064da50aeb1e72.png",
+    "channel": "RING - bTV Action",
+    "frequencies": [
+      {
+        "satellite": [
+          "Hotbird 13.0E"
+        ],
+        "encryption": "",
+        "bundle": "ضيقة",
+        "free": false,
+        "frequency": "12673 V 30000",
+        "frequencies": [
+          "12673 V 30000"
+        ]
+      },
+      {
+        "encryption": "",
+        "frequency": "12322 V 30000",
+        "bundle": "عامة",
+        "frequencies": [
+          "12322 V 30000",
+          "12341 H 30000"
+        ],
+        "satelliteAr": "البلغاري",
+        "free": false,
+        "satellite": "Bulgariasat 1.9E"
+      }
+    ]
+  },
+  {
+    "id": "tCwPIShqYUfP1L4Rf4Gh",
+    "channel": "Arena Sport Croatia",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/99cbd6866fafd337ef9295b912f7c9423532baf0.png",
+    "updatedAt": "2026-08-31T06:15:19.067Z",
+    "satellite": [
+      "Eutel 16.0E"
+    ],
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الإيطالي",
+      "الدوري الفرنسي",
+      "الدوري البرتغالي الممتاز",
+      "الدوري الإسكتلندي الممتاز",
+      "الدوري البلجيكي",
+      "الدوري البولندي الممتاز",
+      "دوري الدرجة الأولى الأرجنتيني",
+      "الدوري البرازيلي",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي",
+      "كوبا ليبرتادوريس",
+      "كوبا سودا أمريكانا",
+      "كأس الاتحاد الإنجليزي",
+      "درع الاتحاد الإنجليزي",
+      "كأس الرابطة الإنجليزية",
+      "كأس ملك إسبانيا",
+      "كأس السوبر الإسباني",
+      "كأس إيطاليا",
+      "كأس السوبر الإيطالي",
+      "كأس ألمانيا",
+      "كأس السوبر الألماني"
+    ],
+    "frequencies": [
+      {
+        "satellite": [
+          "Eutel 16.0E"
+        ],
+        "frequencies": [
+          "11678 H 30000",
+          "11554 V 30000",
+          "11512 H 30000",
+          "11595 H 30000",
+          "11637 H 30000"
+        ],
+        "frequency": "11678 H 30000",
+        "encryption": "",
+        "free": false,
+        "bundle": "عامة"
+      }
+    ]
+  },
+  {
+    "id": "jXqf2tpmGaof6OBlGIxW",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/8170655cfedcdb386f7e210ddfc2cded2e11df4d.png",
+    "channel": "Ziggo Sport",
+    "frequencies": [
+      {
+        "frequencies": [
+          "12129 V 29900"
+        ],
+        "satellite": [
+          "Astra 23.5E"
+        ],
+        "bundle": "ضيقة",
+        "frequency": "12129 V 29900",
+        "encryption": "",
+        "free": false
+      }
+    ],
+    "competitions": [
+      "الدوري الإسباني",
+      "الدوري الإيطالي",
+      "الدوري البرتغالي الممتاز",
+      "الدوري البلجيكي",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي",
+      "كأس إيطاليا",
+      "كأس السوبر الإيطالي",
+      "كأس ألمانيا",
+      "كأس السوبر الألماني",
+      "كأس أمم أفريقيا",
+      "الدوري الإسباني الدرجة الثانية"
+    ],
+    "updatedAt": "2026-08-19T14:30:35.554Z",
+    "satellite": [
+      "Astra 23.5E"
+    ]
+  },
+  {
+    "id": "nAVy7NcNVdWbWDpXW2SA",
+    "frequencies": [
+      {
+        "frequencies": [
+          "11973 V 29900",
+          "12012 V 29900"
+        ],
+        "satellite": [
+          "Astra 23.5E"
+        ],
+        "encryption": "",
+        "frequency": "11973 V 29900",
+        "free": false,
+        "bundle": "ضيقة"
+      }
+    ],
+    "channel": "CANAL+SPORT CZ",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/13d51eca6aea383fd528a216694a523e6c370bbe.png",
+    "competitions": [
+      "الدوري الإنجليزي الممتاز"
+    ],
+    "satellite": [
+      "Astra 23.5E"
+    ],
+    "updatedAt": "2026-08-19T14:30:55.184Z"
+  },
+  {
+    "id": "acfgEh5JTMEtsTpNp6rF",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b9f67a066432a2468cd51e7bfd794e69cc9c2891.png",
+    "channel": "ESPN Netherlands",
+    "frequencies": [
+      {
+        "encryption": "",
+        "frequency": "11739 V 29900",
+        "frequencies": [
+          "11739 V 29900",
+          "11856 V 29900"
+        ],
+        "bundle": "ضيقة",
+        "free": false,
+        "satellite": [
+          "Astra 23.5E"
+        ]
+      }
+    ],
+    "competitions": [
+      "الدوري الهولندي الممتاز",
+      "كوبا ليبرتادوريس",
+      "كوبا سودا أمريكانا",
+      "دوري أبطال آسيا للنخبة"
+    ],
+    "updatedAt": "2026-08-19T14:31:14.462Z",
+    "satellite": [
+      "Astra 23.5E"
+    ]
+  },
+  {
+    "id": "KbDO2QeWOkmmNySNulL9",
+    "competitions": [
+      "الدوري الإسباني",
+      "الدوري الإيطالي",
+      "الدوري الألماني",
+      "الدوري الروماني",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي",
+      "كأس ملك إسبانيا",
+      "الدوري الألماني الدرجة الثانية"
+    ],
+    "channel": "Digi Sport",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/96dc0310fc0c4432893430cec505aba3017eedee.png",
+    "satellite": [
+      "Thor 0.8W"
+    ],
+    "frequencies": [
+      {
+        "encryption": "",
+        "frequency": "11823 H 30000",
+        "free": false,
+        "bundle": "ضيقة",
+        "frequencies": [
+          "11823 H 30000",
+          "12687 H 27500"
+        ],
+        "satellite": [
+          "Thor 0.8W"
+        ]
+      }
+    ],
+    "updatedAt": "2026-08-19T14:44:38.573Z"
+  },
+  {
+    "id": "bNHpBhB15HWRPfRMfRMm",
+    "updatedAt": "2026-08-19T14:45:12.174Z",
+    "frequencies": [
+      {
+        "frequency": "12130 H 28000",
+        "bundle": "ضيقة",
+        "satellite": [
+          "Thor 0.8W"
+        ],
+        "frequencies": [
+          "12130 H 28000",
+          "11727 V 28000"
+        ],
+        "encryption": "",
+        "free": false
+      }
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/680cd7ef7f26393fd9bc8e028870bb1c9dfbb03f.png",
+    "satellite": [
+      "Thor 0.8W"
+    ],
+    "channel": "Spíler TV",
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الإسباني",
+      "الدوري الألماني",
+      "الدوري السعودي للمحترفين",
+      "كأس فرنسا",
+      "كأس الاتحاد الإنجليزي"
+    ]
+  },
+  {
+    "id": "p7u3o2O5joEbLSKMRe5u",
+    "channel": "Match 4",
+    "satellite": [
+      "Thor 0.8W"
+    ],
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الألماني",
+      "دوري البطولة الإنجليزية",
+      "كأس ألمانيا",
+      "كأس السوبر الألماني",
+      "كأس الاتحاد الإنجليزي",
+      "الدوري الألماني الدرجة الثانية"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/c4ff564856427f850fbc616d2dcc7df23988347d.png",
+    "frequencies": [
+      {
+        "encryption": "",
+        "free": false,
+        "satellite": [
+          "Thor 0.8W"
+        ],
+        "frequencies": [
+          "12188 V 28000",
+          "12148 V 30000"
+        ],
+        "frequency": "12188 V 28000",
+        "bundle": "عامة"
+      }
+    ],
+    "updatedAt": "2026-08-19T14:45:49.515Z"
+  },
+  {
+    "id": "kxVs54LxlASmIf0YKzbm",
+    "competitions": [
+      "الدوري الإيطالي",
+      "الدوري الألماني",
+      "دوري البطولة الإنجليزية",
+      "كأس ألمانيا",
+      "كأس السوبر الألماني",
+      "كأس الاتحاد الإنجليزي",
+      "الدوري الألماني الدرجة الثانية"
+    ],
+    "channel": "Arena 4",
+    "satellite": [
+      "Thor 0.8W"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/6255d15c1e99c4aa3c315c06cca796328eaa8d93.png",
+    "frequencies": [
+      {
+        "satellite": [
+          "Thor 0.8W"
+        ],
+        "encryption": "",
+        "frequencies": [
+          "12188 V 28000",
+          "12148 V 30000"
+        ],
+        "bundle": "عامة",
+        "free": false,
+        "frequency": "12188 V 28000"
+      }
+    ],
+    "updatedAt": "2026-08-19T14:47:03.546Z"
+  },
+  {
+    "id": "yEYPj3X4QnsD6tpDloEK",
+    "competitions": [
+      "الدوري الإسباني",
+      "الدوري الإيطالي",
+      "الدوري الألماني",
+      "الدوري الفرنسي",
+      "الدوري الهولندي الممتاز",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي",
+      "دوري البطولة الإنجليزية",
+      "كأس الاتحاد الإنجليزي",
+      "كأس الرابطة الإنجليزية",
+      "درع الاتحاد الإنجليزي",
+      "كأس السوبر الإسباني",
+      "كأس ألمانيا",
+      "كأس السوبر الألماني",
+      "كأس فرنسا",
+      "الدوري الإسباني الدرجة الثانية"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/cb58f820039463c0746bd13e9dbf21159cb01db1.png",
+    "frequencies": [
+      {
+        "bundle": "ضيقة",
+        "satelliteAr": "ثور",
+        "encryption": "",
+        "frequency": "12380 V 30000",
+        "frequencies": [
+          "12380 V 30000",
+          "12456 V 30000"
+        ],
+        "satellite": "Thor 0.8W",
+        "free": false
+      },
+      {
+        "satelliteAr": "يوتل 16",
+        "encryption": "",
+        "satellite": "Eutel 16.0E",
+        "free": false,
+        "frequencies": [
+          "11055 V 27500"
+        ],
+        "bundle": "عامة",
+        "frequency": "11055 V 27500"
+      },
+      {
+        "frequency": "11973 V 29900",
+        "encryption": "",
+        "free": false,
+        "satelliteAr": "استرا 23",
+        "frequencies": [
+          "11973 V 29900",
+          "12090 V 29900"
+        ],
+        "satellite": "Astra 23.5E",
+        "bundle": "ضيقة"
+      }
+    ],
+    "channel": "Nova Sport CZ",
+    "satellite": [
+      "Thor 0.8W",
+      "Eutel 16.0E",
+      "Astra 23.5E"
+    ],
+    "updatedAt": "2026-08-31T06:12:50.248Z"
+  },
+  {
+    "id": "rmuMEMUobH5iE2Xq0UeC",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/31a96663a72860c13c9de899d1303f75a48e42d0.png",
+    "satellite": [
+      "Eutel 16.0E",
+      "Astra 23.5E"
+    ],
+    "updatedAt": "2026-08-19T14:21:29.911Z",
+    "frequencies": [
+      {
+        "free": false,
+        "bundle": "عامة",
+        "frequency": "11366 V 30000",
+        "frequencies": [
+          "11366 V 30000",
+          "11429 V 28330",
+          "10721 H 30000"
+        ],
+        "satellite": "Eutel 16.0E",
+        "encryption": "Apollo",
+        "satelliteAr": "يوتل 16"
+      },
+      {
+        "satelliteAr": "استرا 23",
+        "satellite": "Astra 23.5E",
+        "bundle": "ضيقة",
+        "frequencies": [
+          "12402 V 30000",
+          "12422 H 30000",
+          "12246 V 30000",
+          "12304 H 30000",
+          "12460 H 30000",
+          "12480 V 30000",
+          "12441 V 30000"
+        ],
+        "encryption": "ليست مكسورة",
+        "free": false,
+        "frequency": "12402 V 30000"
+      }
+    ],
+    "channel": "Arena Sport Serbia",
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الإسباني",
+      "الدوري الإيطالي",
+      "الدوري الألماني",
+      "الدوري الفرنسي",
+      "الدوري البرتغالي الممتاز",
+      "الدوري الهولندي الممتاز",
+      "الدوري التركي الممتاز",
+      "الدوري البلجيكي",
+      "دوري الدرجة الأولى الأرجنتيني",
+      "الدوري البرازيلي",
+      "الدوري النرويجي",
+      "الدوري الدنماركي",
+      "الدوري الصربي الممتاز",
+      "الدوري البولندي الممتاز",
+      "الدوري الروسي",
+      "الدوري السويدي الممتاز",
+      "الدوري الروماني",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي",
+      "كوبا ليبرتادوريس",
+      "كوبا سودا أمريكانا",
+      "دوري البطولة الإنجليزية",
+      "الدوري الإنجليزي الدرجة الثانية",
+      "كأس الاتحاد الإنجليزي",
+      "الدوري الإسباني الدرجة الثانية",
+      "الدوري الألماني الدرجة الثانية"
+    ]
+  },
+  {
+    "id": "xZos30ekS9e5Bxo1OYD3",
+    "channel": "Arena Sport Bosnia",
+    "satellite": [
+      "Eutel 16.0E",
+      "Astra 23.5E"
+    ],
+    "updatedAt": "2026-08-19T14:23:49.295Z",
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الإسباني",
+      "الدوري الإيطالي",
+      "الدوري الألماني",
+      "الدوري الفرنسي",
+      "الدوري البرتغالي الممتاز",
+      "الدوري الهولندي الممتاز",
+      "الدوري التركي الممتاز",
+      "الدوري الإسكتلندي الممتاز",
+      "الدوري الروسي",
+      "الدوري الصربي الممتاز",
+      "دوري الدرجة الأولى الأرجنتيني",
+      "الدوري البرازيلي",
+      "الدوري الكرواتي الممتاز",
+      "الدوري البولندي الممتاز",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي",
+      "دوري البطولة الإنجليزية",
+      "الدوري الإنجليزي الدرجة الثانية",
+      "كأس الاتحاد الإنجليزي",
+      "الدوري الإسباني الدرجة الثانية",
+      "الدوري الألماني الدرجة الثانية"
+    ],
+    "frequencies": [
+      {
+        "bundle": "عامة",
+        "satellite": "Eutel 16.0E",
+        "free": false,
+        "frequencies": [
+          "11595 V 30000",
+          "11231 V 42000",
+          "11471 H 30000",
+          "11554 H 30000"
+        ],
+        "frequency": "11595 V 30000",
+        "encryption": "Apollo",
+        "satelliteAr": "يوتل 16"
+      }
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/2d340da903ed6908444efa9b7566c4f3d3d8cbdc.png"
+  },
+  {
+    "id": "hVw8ZkDX4BwWOzaOVxqn",
+    "channel": "Super Sport",
+    "frequencies": [
+      {
+        "frequency": "10845 H 30000",
+        "frequencies": [
+          "10845 H 30000",
+          "10804 H 29950",
+          "10762 H 30000"
+        ],
+        "encryption": "",
+        "free": false,
+        "bundle": "عامة",
+        "satellite": [
+          "Eutel 16.0E"
+        ]
+      }
+    ],
+    "updatedAt": "2026-08-31T06:16:09.733Z",
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الإسباني",
+      "الدوري الفرنسي",
+      "الدوري الهولندي الممتاز",
+      "الدوري التركي الممتاز",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس الاتحاد الإنجليزي",
+      "كأس الرابطة الإنجليزية",
+      "درع الاتحاد الإنجليزي",
+      "كأس ملك إسبانيا",
+      "كأس السوبر الإسباني",
+      "كأس ألمانيا",
+      "كأس السوبر الألماني",
+      "كأس فرنسا",
+      "كأس السوبر الفرنسي",
+      "الدوري الإسباني الدرجة الثانية",
+      "الدوري الفرنسي الدرجة الثانية"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/8dc44c69cd89ffd9b61876d86d2246f410b8b02e.png",
+    "satellite": [
+      "Eutel 16.0E"
+    ]
+  },
+  {
+    "id": "5Ok1j6MKst2hBf7Ilkpu",
+    "competitions": [
+      "الدوري الإيطالي",
+      "الدوري الألماني",
+      "دوري أبطال أوروبا",
+      "كأس السوبر الأوروبي",
+      "كأس إيطاليا",
+      "كأس السوبر الإيطالي",
+      "الدوري الألماني الدرجة الثانية"
+    ],
+    "frequencies": [
+      {
+        "frequency": "10804 H 29950",
+        "encryption": "",
+        "frequencies": [
+          "10804 H 29950",
+          "10887 H 30000",
+          "10845 H 30000"
+        ],
+        "satellite": [
+          "Eutel 16.0E"
+        ],
+        "free": false,
+        "bundle": "عامة"
+      }
+    ],
+    "channel": "Tring Sport",
+    "updatedAt": "2026-08-19T14:25:28.773Z",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/e8ff9391c0062be89cefaa22e6f9345d3c921eed.jpg",
+    "satellite": [
+      "Eutel 16.0E"
+    ]
+  },
+  {
+    "id": "odEhOEGQrl3pVgBYlZBW",
+    "satellite": [
+      "Eutel 16.0E"
+    ],
+    "frequencies": [
+      {
+        "encryption": "",
+        "satellite": [
+          "Eutel 16.0E"
+        ],
+        "bundle": "عامة",
+        "frequency": "11471 H 30000",
+        "frequencies": [
+          "11471 H 30000",
+          "11678 V 30000",
+          "11387 H 32000",
+          "11595 V 30000"
+        ],
+        "free": false
+      }
+    ],
+    "channel": "Sportklub Croatia",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/35fdb335c023947e98235fc67d80cd3bede40fde.png",
+    "updatedAt": "2026-08-31T06:16:45.159Z",
+    "competitions": [
+      "الدوري الإسباني",
+      "الدوري الألماني",
+      "الدوري التركي الممتاز",
+      "الدوري السعودي للمحترفين",
+      "دوري أبطال آسيا للنخبة",
+      "كأس أمم أفريقيا",
+      "دوري أبطال أفريقيا",
+      "كأس الكونفدرالية",
+      "الدوري الألماني الدرجة الثانية"
+    ]
+  },
+  {
+    "id": "pQUFPWRqR7o6nyEwVU3h",
+    "frequencies": [
+      {
+        "frequencies": [
+          "11895 V 29700"
+        ],
+        "frequency": "11895 V 29700",
+        "free": false,
+        "bundle": "عامة",
+        "encryption": "",
+        "satellite": [
+          "Astra 19.2E"
+        ]
+      }
+    ],
+    "updatedAt": "2026-04-08T16:19:22.676Z",
+    "competitions": [
+      "كأس ملك إسبانيا",
+      "كأس السوبر الإسباني",
+      "كأس ألمانيا"
+    ],
+    "satellite": [
+      "Astra 19.2E"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/18d8fbef66df88871ab41759e390279df1d84505.png",
+    "channel": "L'Équipe France"
+  },
+  {
+    "id": "H9ni4XlcxygYGTlySxxv",
+    "competitions": [
+      "الدوري الإسباني",
+      "الدوري البرتغالي الممتاز",
+      "الدوري التركي الممتاز",
+      "الدوري النمساوي",
+      "الدوري السلوفيني",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي",
+      "دوري أبطال آسيا للنخبة",
+      "دوري أبطال آسيا 2"
+    ],
+    "satellite": [
+      "Eutel 16.0E"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/3514ad93d0048dcb1cf9599f56bf40372e51eccb.png",
+    "frequencies": [
+      {
+        "free": false,
+        "encryption": "Apollo",
+        "bundle": "عامة",
+        "frequency": "11387 H 32000",
+        "satellite": [
+          "Eutel 16.0E"
+        ],
+        "frequencies": [
+          "11387 H 32000",
+          "11231 V 42000",
+          "11471 H 30000"
+        ]
+      }
+    ],
+    "channel": "SportKlub Slovenia",
+    "updatedAt": "2026-08-19T14:26:48.230Z"
+  },
+  {
+    "id": "u5ogrie9GGU12962mp1y",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/85481a49d9bab25cdba98ddc192d4e9e94ec91ce.png",
+    "updatedAt": "2026-08-19T14:27:52.065Z",
+    "channel": "Sport CZ",
+    "competitions": [
+      "الدوري الإيطالي",
+      "الدوري التركي الممتاز",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس ملك إسبانيا"
+    ],
+    "frequencies": [
+      {
+        "bundle": "عامة",
+        "free": false,
+        "frequency": "11055 V 27500",
+        "encryption": "",
+        "satellite": [
+          "Eutel 16.0E"
+        ],
+        "frequencies": [
+          "11055 V 27500",
+          "11094 V 27500"
+        ]
+      }
+    ],
+    "satellite": [
+      "Eutel 16.0E"
+    ]
+  },
+  {
+    "id": "I5Ac0TZAGptGZewWQnLV",
+    "satellite": [
+      "Hispasat 30.0W"
+    ],
+    "frequencies": [
+      {
+        "satellite": [
+          "Hispasat 30.0W"
+        ],
+        "free": false,
+        "bundle": "عامة",
+        "frequency": "12437 H 27500",
+        "frequencies": [
+          "12437 H 27500"
+        ],
+        "encryption": ""
+      }
+    ],
+    "channel": "Canal 11",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/6ca98975dddc3124253119640db041b561edf3cb.png",
+    "updatedAt": "2026-04-08T16:07:56.374Z",
+    "competitions": [
+      "دوري أبطال آسيا للنخبة",
+      "كأس البرتغال"
+    ]
+  },
+  {
+    "id": "3y4ubxP0Ow5XIX7SYuMO",
+    "channel": "beIN SPORTS",
+    "frequencies": [
+      {
+        "bundle": "عامة",
+        "encryption": "VIP",
+        "frequencies": [
+          "11054 H 27500",
+          "11013 H 27500",
+          "12188 H 27500",
+          "11054 H 27500",
+          "12245 V 27500"
+        ],
+        "satellite": [
+          "Nilesat 7.0W"
+        ],
+        "frequency": "11054 H 27500",
+        "free": false
+      },
+      {
+        "frequency": "10850 H 27500",
+        "free": false,
+        "encryption": "VIP",
+        "bundle": "عامة",
+        "satelliteAr": "بدر 26",
+        "frequencies": [
+          "10850 H 27500",
+          "10850 V 27500",
+          "10810 H 27500",
+          "10810 V 27500"
+        ],
+        "satellite": "Badr 26.0E"
+      }
+    ],
+    "satellite": [
+      "Nilesat 7.0W",
+      "Badr 26.0E"
+    ],
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الإسباني",
+      "الدوري الفرنسي",
+      "الدوري التركي الممتاز",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي",
+      "دوري أبطال أفريقيا",
+      "كأس الكونفدرالية",
+      "كأس السوبر الأفريقي",
+      "كوبا ليبرتادوريس",
+      "كوبا سودا أمريكانا",
+      "كأس الاتحاد الإنجليزي",
+      "كأس الرابطة الإنجليزية",
+      "دوري البطولة الإنجليزية",
+      "الدوري الإنجليزي الدرجة الثانية",
+      "دوري أبطال آسيا للنخبة",
+      "كأس فرنسا",
+      "كأس أمم أفريقيا"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/20b21089ff0b070886cd85648cd90095116c263e.png",
+    "updatedAt": "2026-08-31T06:11:02.657Z"
+  },
+  {
+    "id": "qdaz5Nhjx19c7VOY2U9g",
+    "frequencies": [
+      {
+        "frequency": "11919 H 27500",
+        "free": true,
+        "bundle": "عامة",
+        "satellite": "Badr 26.0E",
+        "frequencies": [
+          "11919 H 27500"
+        ],
+        "encryption": "",
+        "satelliteAr": "بدر 26"
+      }
+    ],
+    "competitions": [
+      "الدوري السعودي للمحترفين",
+      "كأس خادم الحرمين الشريفين"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/316eb841a93ea00145d358e0fbfa996ab75c7c6e.png",
+    "satellite": [
+      "Badr 26.0E"
+    ],
+    "channel": "Thmanyah",
+    "updatedAt": "2026-08-19T14:40:17.890Z"
+  },
+  {
+    "id": "eHrUOkFZMdtQGH6t9SjZ",
+    "channel": "ON Sport",
+    "updatedAt": "2026-08-19T14:43:41.892Z",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/71d9bfcfd7dd38321e8e9602706bc5306cabf3ea.png",
+    "frequencies": [
+      {
+        "frequency": "11977 V 27500",
+        "encryption": "",
+        "bundle": "عامة",
+        "free": true,
+        "satellite": [
+          "Nilesat 7.0W"
+        ],
+        "frequencies": [
+          "11977 V 27500"
+        ]
+      }
+    ],
+    "competitions": [
+      "الدوري المصري",
+      "كأس مصر",
+      "كأس الرابطة المصرية",
+      "الدوري الإسباني لكرة السلة",
+      "الدوري الإسباني لكرة اليد",
+      "دوري أبطال اوروبا لكرة اليد",
+      "دوري أبطال أوروبا للكرة الطائرة"
+    ],
+    "satellite": [
+      "Nilesat 7.0W"
+    ]
+  },
+  {
+    "id": "ffM2T7vSyVH2X0hEqUuS",
+    "satellite": [
+      "Nilesat 7.0W",
+      "SES-4 22.0W"
+    ],
+    "channel": "Programme National",
+    "updatedAt": "2026-08-31T06:11:30.528Z",
+    "competitions": [
+      "الرابطة المحترفة الجزائرية الأولى",
+      "دوري أبطال أفريقيا",
+      "كأس الكونفدرالية",
+      "كأس السوبر الأفريقي",
+      "كأس أمم أفريقيا"
+    ],
+    "frequencies": [
+      {
+        "satellite": [
+          "Nilesat 7.0W"
+        ],
+        "free": true,
+        "bundle": "عامة",
+        "frequency": "11680 H 27500",
+        "frequencies": [
+          "11680 H 27500"
+        ],
+        "encryption": ""
+      },
+      {
+        "frequency": "12674 H 20740",
+        "bundle": "عامة",
+        "free": true,
+        "satellite": "SES-4 22.0W",
+        "frequencies": [
+          "12674 H 20740"
+        ],
+        "encryption": "",
+        "satelliteAr": "إس إي إس"
+      }
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a593d143903d8bc1b37a2a5d633d75424c57f48d.png"
+  },
+  {
+    "id": "ivnwvgYeTxXliD3nI8ZG",
+    "satellite": [
+      "Nilesat 7.0W",
+      "Badr 26.0E"
+    ],
+    "updatedAt": "2026-08-19T14:39:36.361Z",
+    "competitions": [
+      "الدوري الهولندي الممتاز",
+      "دوري الدرجة الأولى الأرجنتيني",
+      "الدوري الإماراتي للمحترفين"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/ffc21ae73c27f8406fa7d94f0285167e5166ccbb.png",
+    "channel": "Dubai Sports",
+    "frequencies": [
+      {
+        "satellite": [
+          "Nilesat 7.0W"
+        ],
+        "bundle": "عامة",
+        "frequencies": [
+          "12418 H 30000"
+        ],
+        "frequency": "12418 H 30000",
+        "free": true,
+        "encryption": ""
+      },
+      {
+        "encryption": "",
+        "free": true,
+        "frequencies": [
+          "12130 V 30000"
+        ],
+        "frequency": "12130 V 30000",
+        "satelliteAr": "بدر 26",
+        "bundle": "عامة",
+        "satellite": "Badr 26.0E"
+      }
+    ]
+  },
+  {
+    "id": "NVd49rOASd5xFi70AIpF",
+    "channel": "Sharjah Sports",
+    "frequencies": [
+      {
+        "frequency": "11013 V 27500",
+        "encryption": "",
+        "free": true,
+        "satellite": [
+          "Nilesat 7.0W"
+        ],
+        "frequencies": [
+          "11013 V 27500"
+        ],
+        "bundle": "عامة"
+      }
+    ],
+    "updatedAt": "2026-08-19T14:44:07.253Z",
+    "satellite": [
+      "Nilesat 7.0W"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a8de49e953e5cbfa565b8adb2efa66c3502f78ba.png",
+    "competitions": [
+      "الدوري الإسكتلندي الممتاز",
+      "الدوري الإماراتي للمحترفين"
+    ]
+  },
+  {
+    "id": "SG76xm0YEP77WxSTqRmj",
+    "channel": "KTV Sport",
+    "frequencies": [
+      {
+        "satellite": "Nilesat 7.0W",
+        "bundle": "عامة",
+        "encryption": "",
+        "satelliteAr": "نايل سات",
+        "free": true,
+        "frequency": "11054 V 27500",
+        "frequencies": [
+          "11054 V 27500",
+          "12169 V 27500"
+        ]
+      },
+      {
+        "encryption": "",
+        "free": true,
+        "bundle": "عامة",
+        "frequency": "12523 H 27500",
+        "satelliteAr": "بدر 26",
+        "frequencies": [
+          "12523 H 27500",
+          "10890 V 27500"
+        ],
+        "satellite": "Badr 26.0E"
+      }
+    ],
+    "updatedAt": "2026-08-19T14:39:10.037Z",
+    "satellite": [
+      "Nilesat 7.0W",
+      "Badr 26.0E"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/706b56d8f1208e24e034412362b1aa8fe6979792.png",
+    "competitions": [
+      "الدوري الكويتي"
+    ]
+  },
+  {
+    "id": "OBL6i7xz0H8lRfzpffnQ",
+    "frequencies": [
+      {
+        "bundle": "عامة",
+        "frequency": "11785 H 27500",
+        "free": false,
+        "satellite": [
+          "Al Yah 52.5E"
+        ],
+        "frequencies": [
+          "11785 H 27500"
+        ],
+        "encryption": "BISS"
+      }
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/3615cfe52134e9ac0ad38696447c1436e474df3d.png",
+    "channel": "Varzish TV",
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الإيطالي",
+      "الدوري الفرنسي",
+      "الدوري الأوروبي",
+      "دوري أبطال آسيا للنخبة",
+      "دوري أبطال آسيا 2"
+    ],
+    "updatedAt": "2026-08-19T14:38:19.579Z",
+    "satellite": [
+      "Al Yah 52.5E"
+    ]
+  },
+  {
+    "id": "NE2hup7BxeKKA4Vuhr7I",
+    "channel": "CT Sport",
+    "competitions": [
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي"
+    ],
+    "updatedAt": "2026-08-08T12:01:18.631Z",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/379203d49631aaba566bd5fa80e4fa887c6d2d9c.png",
+    "satellite": [
+      "Astra 23.5E",
+      "Thor 0.8W"
+    ],
+    "frequencies": [
+      {
+        "satelliteAr": "ثور",
+        "free": false,
+        "satellite": "Thor 0.8W",
+        "encryption": "",
+        "frequencies": [
+          "12456 V 30000"
+        ],
+        "frequency": "12456 V 30000",
+        "bundle": "ضيقة"
+      },
+      {
+        "encryption": "",
+        "bundle": "ضيقة",
+        "satellite": "Astra 23.5E",
+        "satelliteAr": "استرا 23",
+        "free": false,
+        "frequencies": [
+          "12344 H 29900"
+        ],
+        "frequency": "12344 H 29900"
+      }
+    ]
+  },
+  {
+    "id": "UUvtIdQ0PyaDx2dvnW6T",
+    "channel": "Prima Sport",
+    "updatedAt": "2026-08-19T14:37:19.944Z",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/4e1db69fe3f06846375b2de6fe39a5342355a06a.png",
+    "satellite": [
+      "Thor 0.8W",
+      "HellaSat 39.0E"
+    ],
+    "competitions": [
+      "الدوري الإيطالي",
+      "الدوري البلجيكي",
+      "الدوري السعودي للمحترفين",
+      "الدوري الروماني",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي"
+    ],
+    "frequencies": [
+      {
+        "encryption": "",
+        "satellite": "Thor 0.8W",
+        "frequency": "11900 H 28000",
+        "frequencies": [
+          "11900 H 28000",
+          "12723 H 27500"
+        ],
+        "free": false,
+        "bundle": "ضيقة",
+        "satelliteAr": "ثور"
+      },
+      {
+        "encryption": "",
+        "bundle": "عامة",
+        "frequency": "12290 V 30000",
+        "satelliteAr": "هيلاسات 39",
+        "satellite": "HellaSat 39.0E",
+        "frequencies": [
+          "12290 V 30000"
+        ],
+        "free": false
+      }
+    ]
+  },
+  {
+    "id": "vJYyXqbIYSgbmuVCmmLd",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/3ce9613169565b019287900ef6a017a6239b7f2f.png",
+    "channel": "M4 Sport",
+    "updatedAt": "2026-08-08T12:02:12.204Z",
+    "satellite": [
+      "Thor 0.8W",
+      "Eutel 9.0E",
+      "Astra 23.5E"
+    ],
+    "competitions": [
+      "الدوري المجري الممتاز",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي"
+    ],
+    "frequencies": [
+      {
+        "frequency": "12149 V 30000",
+        "frequencies": [
+          "12149 V 30000",
+          "12188 V 28000"
+        ],
+        "free": false,
+        "encryption": "",
+        "bundle": "عامة",
+        "satelliteAr": "ثور",
+        "satellite": "Thor 0.8W"
+      },
+      {
+        "frequency": "11958 V 27500",
+        "encryption": "",
+        "free": true,
+        "satelliteAr": "يوتل 9",
+        "bundle": "عامة",
+        "frequencies": [
+          "11958 V 27500"
+        ],
+        "satellite": "Eutel 9.0E"
+      },
+      {
+        "satelliteAr": "استرا 23",
+        "encryption": "ليست مكسورة",
+        "satellite": "Astra 23.5E",
+        "frequencies": [
+          "11739 V 29900"
+        ],
+        "free": false,
+        "frequency": "11739 V 29900",
+        "bundle": "ضيقة"
+      }
+    ]
+  },
+  {
+    "id": "9OkMdoHiRy0nnMZIG9jC",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/337a0a5fb80c1dbfb3f3503fcdbe359f79c2744e.png",
+    "competitions": [
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي"
+    ],
+    "frequencies": [
+      {
+        "bundle": "عامة",
+        "satellite": [
+          "Hotbird 13.0E"
+        ],
+        "encryption": "",
+        "frequency": "12073 V 29900",
+        "free": false,
+        "frequencies": [
+          "12073 V 29900"
+        ]
+      }
+    ],
+    "updatedAt": "2026-04-09T08:17:30.665Z",
+    "channel": "TV8 Italy",
+    "satellite": [
+      "Hotbird 13.0E"
+    ]
+  },
+  {
+    "id": "ESbmbc7exRo330HO3nVX",
+    "channel": "ZDF Germany",
+    "satellite": [
+      "Astra 19.2E"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/02712c3744936cf8ccab48af2f4bb40bb55b83a9.png",
+    "frequencies": [
+      {
+        "frequencies": [
+          "11362 H 22000"
+        ],
+        "encryption": "",
+        "frequency": "11362 H 22000",
+        "bundle": "ضيقة",
+        "free": true,
+        "satellite": [
+          "Astra 19.2E"
+        ]
+      }
+    ],
+    "updatedAt": "2026-08-09T12:24:00.952Z",
+    "competitions": [
+      "كأس ألمانيا"
+    ]
+  },
+  {
+    "id": "Yh3UIP0NFvmXEDScmmUr",
+    "updatedAt": "2026-08-09T12:24:12.676Z",
+    "frequencies": [
+      {
+        "frequency": "11303 H 22000",
+        "bundle": "ضيقة",
+        "encryption": "",
+        "frequencies": [
+          "11303 H 22000"
+        ],
+        "satellite": [
+          "Astra 19.2E"
+        ],
+        "free": true
+      }
+    ],
+    "satellite": [
+      "Astra 19.2E"
+    ],
+    "channel": "Servus TV",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/c69c5eb3633f5b7b7187fb491ea638e2d6c30fb2.png",
+    "competitions": [
+      "كأس ألمانيا"
+    ]
+  },
+  {
+    "id": "xgaAoLvami0bJzJit5sD",
+    "frequencies": [
+      {
+        "frequencies": [
+          "12687 H 30000"
+        ],
+        "satellite": [
+          "AzerSpace 46.0E"
+        ],
+        "free": true,
+        "encryption": "",
+        "frequency": "12687 H 30000",
+        "bundle": "عامة"
+      }
+    ],
+    "channel": "Idman TV",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/db705baba5f259f92cfe990ca57e6f6a75f75eae.png",
+    "satellite": [
+      "AzerSpace 46.0E"
+    ],
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الإسباني",
+      "الدوري الألماني"
+    ],
+    "updatedAt": "2026-08-19T14:36:13.040Z"
+  },
+  {
+    "id": "XZzbEiTvaZnlKx67nX82",
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الألماني",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي"
+    ],
+    "updatedAt": "2026-08-19T14:35:46.905Z",
+    "frequencies": [
+      {
+        "satellite": [
+          "AzerSpace 46.0E"
+        ],
+        "free": true,
+        "encryption": "",
+        "frequencies": [
+          "12687 H 30000"
+        ],
+        "bundle": "عامة",
+        "frequency": "12687 H 30000"
+      }
+    ],
+    "channel": "Ictimai TV",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/3bb01552addd62ab9824069c409d241f2b591e54.png",
+    "satellite": [
+      "AzerSpace 46.0E"
+    ]
+  },
+  {
+    "id": "bfNWZJUUfpAivpZ8vidK",
+    "competitions": [
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/7506b12fa39e0d46d92a39b039c0ebaa520d4035.png",
+    "updatedAt": "2026-08-09T12:32:35.031Z",
+    "channel": "VRT Belgium",
+    "satellite": [
+      "Astra 23.5E"
+    ],
+    "frequencies": [
+      {
+        "satellite": [
+          "Astra 23.5E"
+        ],
+        "bundle": "ضيقة",
+        "frequencies": [
+          "12188 H 29900"
+        ],
+        "encryption": "",
+        "free": false,
+        "frequency": "12188 H 29900"
+      }
+    ]
+  },
+  {
+    "id": "MKD1kJl1OPJuShO27LIw",
+    "satellite": [
+      "Eutel 16.0E",
+      "Astra 23.5E"
+    ],
+    "updatedAt": "2026-08-09T12:32:50.107Z",
+    "competitions": [
+      "دوري أبطال أوروبا",
+      "كأس السوبر الأوروبي",
+      "الدوري الكرواتي الممتاز"
+    ],
+    "frequencies": [
+      {
+        "satellite": "Eutel 16.0E",
+        "encryption": "",
+        "satelliteAr": "يوتل 16",
+        "free": false,
+        "frequency": "11595 H 30000",
+        "frequencies": [
+          "11595 H 30000"
+        ],
+        "bundle": "عامة"
+      },
+      {
+        "bundle": "ضيقة",
+        "frequencies": [
+          "12460 H 30000"
+        ],
+        "free": false,
+        "satellite": "Astra 23.5E",
+        "satelliteAr": "استرا 23",
+        "frequency": "12460 H 30000",
+        "encryption": "ليست مكسورة"
+      }
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/d0ed2332b04454836119be9f9a2c31367637cb87.png",
+    "channel": "HRT Croatia"
+  },
+  {
+    "id": "ji79BI5h2wfBAvblanyU",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/78564a14315d2caaa316b6328e45010787a3d1c2.png",
+    "updatedAt": "2026-04-08T17:01:10.746Z",
+    "satellite": [],
+    "frequencies": [],
+    "channel": "TV2 Denmark",
+    "competitions": [
+      "كأس العالم 2026"
+    ]
+  },
+  {
+    "id": "2bRVeKjPMlC9q0sD9C4L",
+    "competitions": [
+      "الدوري البرتغالي الممتاز",
+      "الدوري الهولندي الممتاز",
+      "الدوري البلجيكي",
+      "الدوري النمساوي",
+      "الدوري الألماني الدرجة الثانية"
+    ],
+    "satellite": [
+      "Eutel 16.0E"
+    ],
+    "channel": "Kanal 1 Sport",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/e1c3e31316e4c06ef5d69f663eccec34319331e9.png",
+    "frequencies": [
+      {
+        "bundle": "عامة",
+        "encryption": "",
+        "satellite": [
+          "Eutel 16.0E"
+        ],
+        "frequencies": [
+          "11055 V 27500",
+          "11094 V 27500"
+        ],
+        "frequency": "11055 V 27500",
+        "free": false
+      }
+    ],
+    "updatedAt": "2026-08-20T01:35:13.140Z"
+  },
+  {
+    "id": "7EBm1ok3g9fnbyuqxKYT",
+    "satellite": [
+      "Türksat 42.0E"
+    ],
+    "updatedAt": "2026-08-09T12:25:43.854Z",
+    "frequencies": [
+      {
+        "frequencies": [
+          "11054 V 30000",
+          "11794 V 30000"
+        ],
+        "frequency": "11054 V 30000",
+        "encryption": "",
+        "free": true,
+        "satellite": [
+          "Türksat 42.0E"
+        ],
+        "bundle": "عامة"
+      }
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/26872382300d9cb90b89dce555a6f276955124f8.png",
+    "channel": "TRT Turkey",
+    "competitions": [
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي",
+      "كأس إيطاليا",
+      "كأس السوبر الإيطالي",
+      "كأس الاتحاد الإنجليزي"
+    ]
+  },
+  {
+    "id": "WejGtHWWRclawAtrTKEb",
+    "frequencies": [
+      {
+        "bundle": "عامة",
+        "satelliteAr": "يوتل 16",
+        "satellite": "Eutel 16.0E",
+        "frequencies": [
+          "11554 H 30000"
+        ],
+        "free": false,
+        "encryption": "Apollo",
+        "frequency": "11554 H 30000"
+      },
+      {
+        "encryption": "ليست مكسورة",
+        "free": false,
+        "frequency": "11914 H 30000",
+        "bundle": "ضيقة",
+        "satelliteAr": "استرا 23",
+        "frequencies": [
+          "11914 H 30000"
+        ],
+        "satellite": "Astra 23.5E"
+      }
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/bcd4b9567af6f6d5a8e76472b779bf4a4ad974ed.png",
+    "competitions": [
+      "دوري أبطال أوروبا",
+      "كأس السوبر الأوروبي"
+    ],
+    "channel": "RTS Serbia",
+    "satellite": [
+      "Eutel 16.0E",
+      "Astra 23.5E"
+    ],
+    "updatedAt": "2026-08-09T12:33:00.394Z"
+  },
+  {
+    "id": "ezmuvvxjLKQOWfCIUJ3C",
+    "channel": "Match TV",
+    "competitions": [
+      "الدوري الإسباني",
+      "الدوري الإيطالي",
+      "الدوري الروسي",
+      "كأس ملك إسبانيا",
+      "كأس السوبر الإسباني",
+      "كأس إيطاليا",
+      "كأس السوبر الإيطالي"
+    ],
+    "frequencies": [
+      {
+        "satellite": [
+          "Express 80.0E"
+        ],
+        "free": false,
+        "frequencies": [
+          "11044 V 45000",
+          "11606 H 45000",
+          "10981 V 44950"
+        ],
+        "frequency": "11044 V 45000",
+        "bundle": "ضيقة",
+        "encryption": ""
+      }
+    ],
+    "updatedAt": "2026-08-19T14:34:11.821Z",
+    "satellite": [
+      "Express 80.0E"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/d6dcbb1cd85335d1cab603c4a0e37c6bdff2de64.png"
+  },
+  {
+    "id": "xOEDUw8NIXKNuItu0Ghu",
+    "updatedAt": "2026-08-08T12:02:52.677Z",
+    "frequencies": [
+      {
+        "encryption": "",
+        "satelliteAr": "ثور",
+        "frequency": "12149 V 30000",
+        "frequencies": [
+          "12149 V 30000"
+        ],
+        "bundle": "ضيقة",
+        "free": false,
+        "satellite": "Thor 0.8W"
+      },
+      {
+        "bundle": "عامة",
+        "satelliteAr": "يوتل 16",
+        "satellite": "Eutel 16.0E",
+        "frequencies": [
+          "11324 V 30000"
+        ],
+        "free": false,
+        "encryption": "",
+        "frequency": "11324 V 30000"
+      },
+      {
+        "satellite": "Astra 23.5E",
+        "frequencies": [
+          "12266 H 29900"
+        ],
+        "satelliteAr": "استرا 23",
+        "bundle": "ضيقة",
+        "free": false,
+        "encryption": "",
+        "frequency": "12266 H 29900"
+      }
+    ],
+    "competitions": [
+      "الدوري البولندي الممتاز",
+      "الدوري الأوروبي"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a3a05f081fd964b164596731f9f0ccd78f99ed08.png",
+    "satellite": [
+      "Thor 0.8W",
+      "Eutel 16.0E",
+      "Astra 23.5E"
+    ],
+    "channel": "JOJ Sport Slovakia"
+  },
+  {
+    "id": "5LmZC0CMeA2mltimb6Lo",
+    "competitions": [
+      "كأس إيطاليا"
+    ],
+    "channel": "Italia 1",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/72c155582898f5789fd9f56ca0aea3d9b7f4ec03.png",
+    "frequencies": [
+      {
+        "bundle": "عامة",
+        "frequencies": [
+          "11432 V 29900"
+        ],
+        "free": false,
+        "frequency": "11432 V 29900",
+        "satellite": [
+          "Hotbird 13.0E"
+        ],
+        "encryption": ""
+      }
+    ],
+    "satellite": [
+      "Hotbird 13.0E"
+    ],
+    "updatedAt": "2026-04-09T08:15:21.581Z"
+  },
+  {
+    "id": "cPOzpOEoAtW7wyEgZFC6",
+    "competitions": [
+      "الدوري البرازيلي"
+    ],
+    "frequencies": [
+      {
+        "frequency": "12130 H 27500",
+        "bundle": "عامة",
+        "encryption": "",
+        "frequencies": [
+          "12130 H 27500"
+        ],
+        "satellite": [
+          "Hispasat 30.0W"
+        ],
+        "free": false
+      }
+    ],
+    "channel": "Globo Portugal",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/06eeef41a414f023106fff4bbaf390174ee4d71d.png",
+    "satellite": [
+      "Hispasat 30.0W"
+    ],
+    "updatedAt": "2026-08-19T14:05:31.836Z"
+  },
+  {
+    "id": "Z4KLDzhjVZodEPqY4hka",
+    "frequencies": [],
+    "competitions": [
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي",
+      "دوري أبطال آسيا للنخبة",
+      "دوري أبطال آسيا 2",
+      "الدوري البرتغالي الممتاز",
+      "الدوري التركي الممتاز",
+      "الدوري النمساوي"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/88c4cb34f8c0f7e6c7985bf34f545b418d789aed.png",
+    "satellite": [],
+    "updatedAt": "2026-04-09T08:57:45.471Z",
+    "channel": "SportKlub Slovenia"
+  },
+  {
+    "id": "kza07l48nVAZeM0qQFHG",
+    "satellite": [
+      "Türksat 42.0E"
+    ],
+    "competitions": [
+      "الدوري البرتغالي الممتاز",
+      "دوري الدرجة الأولى الأرجنتيني",
+      "دوري أبطال آسيا للنخبة",
+      "دوري أبطال آسيا 2"
+    ],
+    "frequencies": [
+      {
+        "frequency": "12188 V 27500",
+        "bundle": "عامة",
+        "frequencies": [
+          "12188 V 27500",
+          "12245 H 27500"
+        ],
+        "encryption": "",
+        "satellite": [
+          "Türksat 42.0E"
+        ],
+        "free": false
+      }
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/6365d7360d30efa984a308248e50ddca9a9aaeba.png",
+    "updatedAt": "2026-08-19T14:35:05.234Z",
+    "channel": "Sport Smart"
+  },
+  {
+    "id": "YaJqMCZ2J2bTDi4IkIyD",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/eae65902e67ccfe12950abba7ade25f876ecbdf5.png",
+    "frequencies": [
+      {
+        "encryption": "",
+        "satellite": [
+          "Türksat 42.0E"
+        ],
+        "bundle": "عامة",
+        "frequency": "12356 H 7100",
+        "free": false,
+        "frequencies": [
+          "12356 H 7100"
+        ]
+      }
+    ],
+    "updatedAt": "2026-08-19T14:34:43.140Z",
+    "competitions": [
+      "الدوري الهولندي الممتاز",
+      "الدوري البلجيكي",
+      "دوري البطولة الإنجليزية"
+    ],
+    "channel": "TV8,5",
+    "satellite": [
+      "Türksat 42.0E"
+    ]
+  },
+  {
+    "id": "B9rlZkKgEAiKSpBiwM0Y",
+    "updatedAt": "2026-08-19T14:37:48.800Z",
+    "channel": "Football TV HD",
+    "satellite": [
+      "Al Yah 52.5E"
+    ],
+    "competitions": [
+      "الدوري الإنجليزي الممتاز",
+      "الدوري الإيطالي",
+      "الدوري الفرنسي",
+      "الدوري الأوروبي",
+      "دوري أبطال آسيا للنخبة",
+      "دوري أبطال آسيا 2"
+    ],
+    "frequencies": [
+      {
+        "satellite": [
+          "Al Yah 52.5E"
+        ],
+        "frequencies": [
+          "11785 H 27500"
+        ],
+        "free": false,
+        "encryption": "BISS",
+        "bundle": "عامة",
+        "frequency": "11785 H 27500"
+      }
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/fd4107d900b2b96206a29251bc8e574c82262cc8.png"
+  },
+  {
+    "id": "tLQbifmn5hVMPl8b1VK0",
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/c979b7c829198fef8c9915e4af6ae2d2d950007d.png",
+    "channel": "CBC Sport",
+    "updatedAt": "2026-08-19T14:35:28.193Z",
+    "frequencies": [
+      {
+        "bundle": "عامة",
+        "frequencies": [
+          "11175 H 30000"
+        ],
+        "frequency": "11175 H 30000",
+        "free": true,
+        "encryption": "",
+        "satellite": [
+          "AzerSpace 46.0E"
+        ]
+      }
+    ],
+    "satellite": [
+      "AzerSpace 46.0E"
+    ],
+    "competitions": [
+      "الدوري الإيطالي",
+      "دوري أذربيجان الممتاز",
+      "دوري أبطال أوروبا",
+      "الدوري الأوروبي",
+      "دوري المؤتمر الأوروبي",
+      "كأس السوبر الأوروبي"
+    ]
+  },
+  {
+    "id": "DV23HqoXZ2i3D98e5gJy",
+    "frequencies": [
+      {
+        "frequencies": [
+          "11555 V 30000"
+        ],
+        "frequency": "11555 V 30000",
+        "free": true,
+        "satellite": [
+          "Intelsat 62.0E"
+        ],
+        "bundle": "عامة",
+        "encryption": ""
+      }
+    ],
+    "competitions": [
+      "الدوري الإسباني",
+      "الدوري الإيطالي",
+      "الدوري الفرنسي",
+      "دوري أبطال أوروبا",
+      "كأس السوبر الأوروبي",
+      "دوري أبطال آسيا للنخبة",
+      "كأس الاتحاد الإنجليزي",
+      "كأس أمم أفريقيا"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/24e948dc1a1659bcdc93bff2962cddc83057de66.png",
+    "updatedAt": "2026-08-19T14:33:51.559Z",
+    "channel": "Varzesh TV",
+    "satellite": [
+      "Intelsat 62.0E"
+    ]
+  },
+  {
+    "id": "kTiqXzuTFMpQa68qj1uS",
+    "channel": "MBC Action",
+    "satellite": [
+      "Nilesat 7.0W",
+      "Badr 26.0E"
+    ],
+    "channelLogo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/84221e2e7bc3794753d656055666e57e8df2fe27.png",
+    "competitions": [
+      "الدوري الألماني",
+      "كأس ملك إسبانيا",
+      "كأس إيطاليا"
+    ],
+    "frequencies": [
+      {
+        "satellite": "Nilesat 7.0W",
+        "encryption": "",
+        "bundle": "عامة",
+        "satelliteAr": "نايل سات",
+        "free": true,
+        "frequency": "11471 V 27500",
+        "frequencies": [
+          "11471 V 27500"
+        ]
+      },
+      {
+        "bundle": "عامة",
+        "frequency": "11270 V 27500",
+        "frequencies": [
+          "11270 V 27500"
+        ],
+        "satellite": "Badr 26.0E",
+        "free": true,
+        "encryption": "",
+        "satelliteAr": "بدر 26"
+      }
+    ],
+    "updatedAt": "2026-08-28T02:57:04.107Z"
+  }
+]

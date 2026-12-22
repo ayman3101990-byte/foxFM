@@ -1,0 +1,51 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'cc.vulpfm.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'cc.vulpfm.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 174
+        versionName "1.6.15"
+        resourceConfigurations += ['ar', 'en']
+    }
+    signingConfigs {
+        release {
+            if (System.getenv('KEYSTORE_FILE') != null) {
+                storeFile file(System.getenv('KEYSTORE_FILE'))
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (System.getenv('KEYSTORE_FILE') != null) signingConfig signingConfigs.release
+        }
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+    dependencies {
+        implementation 'androidx.media3:media3-exoplayer:1.3.1'
+        // 1.40: HLS (.m3u8) stations need this module; without it ExoPlayer throws
+        // IllegalStateException from setMediaItem and the app closes on play.
+        implementation 'androidx.media3:media3-exoplayer-hls:1.3.1'
+        implementation 'androidx.media3:media3-ui:1.3.1'
+        implementation 'androidx.media3:media3-session:1.3.1'
+    implementation 'androidx.webkit:webkit:1.11.0'
+        implementation 'androidx.media:media:1.7.0'
+        testImplementation 'junit:junit:4.13.2'
+        testImplementation 'org.robolectric:robolectric:4.14.1'
+    }
+    testOptions { unitTests.includeAndroidResources = true }
+    tasks.withType(Test).configureEach {
+        maxHeapSize = '550m'
+        systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+        if (project.findProperty('previewDir')) systemProperty 'previewDir', project.property('previewDir')
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SatAir · الرياضات الأخرى</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#090b12; --paper:#0d1117; --card:#111520; --rim:#1d2233; --rim2:#262d42;
+  --txt:#dce2f0; --sub:#5a637d; --green:#00e5a0; --blue:#3d8eff; --orange:#ff6b35;
+  --red:#ff3d5a; --yellow:#f0c94a;
+  --mono:'IBM Plex Mono',monospace; --sans:'Cairo',sans-serif;
+}
+body{background:var(--ink);color:var(--txt);font-family:var(--sans);min-height:100vh;padding:18px 14px 60px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:22px;font-weight:900;margin-bottom:4px}
+.lede{color:var(--sub);font-size:12.5px;line-height:1.9;margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--rim);border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2{font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:5px}
+.fld label{font-size:11px;color:var(--sub);font-weight:700}
+input[type=date],input[type=number],input[type=text],input[type=email],input[type=password],select{
+  background:var(--paper);border:1px solid var(--rim2);border-radius:9px;padding:9px 11px;
+  color:var(--txt);font-family:var(--sans);font-size:13px;outline:0}
+input[type=date]{font-family:var(--mono)}
+.chk{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--txt);cursor:pointer;padding:8px 0}
+.chk input{width:16px;height:16px;accent-color:var(--green);cursor:pointer}
+button{border:0;border-radius:10px;padding:11px 18px;font-family:var(--sans);font-size:13.5px;
+  font-weight:800;cursor:pointer;color:#06121c;background:var(--green);transition:.15s}
+button:hover{filter:brightness(1.1)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.ghost{background:transparent;border:1px solid var(--rim2);color:var(--txt)}
+button.blue{background:var(--blue);color:#04101f}
+button.sm{padding:6px 12px;font-size:12px;border-radius:8px}
+.bar{height:6px;background:var(--rim);border-radius:99px;overflow:hidden;margin:12px 0 8px}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:.25s}
+.stat{font-size:12.5px;color:var(--sub);font-family:var(--mono);min-height:18px}
+.log{background:#070910;border:1px solid var(--rim);border-radius:11px;padding:10px 12px;
+  max-height:260px;overflow:auto;font-family:var(--mono);font-size:11.5px;line-height:1.95;direction:ltr;text-align:left}
+.log div{white-space:pre-wrap;word-break:break-word}
+.log .ok{color:var(--green)} .log .warn{color:var(--yellow)} .log .err{color:var(--red)}
+.log .dim{color:var(--sub)} .log .info{color:var(--blue)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 9px;text-align:right;border-bottom:1px solid var(--rim)}
+th{color:var(--sub);font-size:11px;font-weight:700;position:sticky;top:0;background:var(--card)}
+tbody tr:hover{background:rgba(255,255,255,.02)}
+.tag{display:inline-block;background:var(--rim);border-radius:6px;padding:2px 7px;font-size:10.5px;color:var(--sub)}
+.scroll{max-height:460px;overflow:auto;border:1px solid var(--rim);border-radius:11px}
+.sports{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sp{display:flex;align-items:center;gap:6px;background:var(--paper);border:1px solid var(--rim2);
+  border-radius:99px;padding:6px 12px;font-size:12px;cursor:pointer;user-select:none}
+.sp.off{opacity:.38}
+.sp b{font-weight:800}
+.sp span{color:var(--sub);font-family:var(--mono);font-size:11px}
+.note{font-size:11.5px;color:var(--yellow);background:rgba(240,201,74,.07);
+  border:1px solid rgba(240,201,74,.22);border-radius:10px;padding:10px 12px;line-height:1.85;margin-top:10px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>🏅 الرياضات الأخرى — SportEventz</h1>
+<p class="lede">
+  الأداة بتفحص صفحات الرياضات على <b>sporteventz.com</b> (كل حاجة ماعدا الكورة)،
+  بتجيب مباريات اليوم (أو مدى أيام) بأسماء القنوات، وبتستوردها في <b>matchDays</b>
+  زي أداة الاستيراد بالظبط.
+  <br>
+  ⚠️ <b>القنوات في المصدر ده أجنبية</b> — تشيك، بلغاري، كرواتي… مافيهوش قنوات عربية
+  حتى في ماتشات الأهلي طرابلس أو دبي. ده مش عيب في الأداة، ده اللي الموقع عنده.
+  <br>
+  📊 <b>وقِست الكمية بنفسي يوم ٢١ سبتمبر:</b> ٢٨ رياضة كلها فيها <b>٤٠ مباراة على مدى أسبوعين</b>
+  (سلة ١٥ · طائرة ٦ · هوكي جليد ٥ · بيسبول ٤ · تنس ٤ · يد ٣ · صالات ٢ · كرة ماء ١)،
+  و<b>٤ مباريات بس في اليوم نفسه</b>. ١٩ رياضة راجعة صفر خالص.
+  يعني «فحص اليوم» غالباً هيطلعلك ٢–٥ ماتشات — لو عايز حاجة تبان، زوّد عدد الأيام.
+</p>
+
+<!-- ═══ 1 · الإعدادات ═══ -->
+<div class="card">
+  <h2>⚙️ الفحص</h2>
+  <div class="row">
+    <div class="fld"><label>من يوم</label><input type="date" id="spDate"></div>
+    <div class="fld"><label>عدد الأيام</label><input type="number" id="spDays" value="1" min="1" max="14" style="width:90px"></div>
+    <div class="fld"><label>مهلة بين الطلبات (ms)</label><input type="number" id="spDelay" value="700" min="0" max="5000" step="100" style="width:120px"></div>
+    <div class="fld"><label>&nbsp;</label><button id="spScan" onclick="spRunScan()">🔍 افحص</button></div>
+    <div class="fld"><label>&nbsp;</label><button class="ghost" id="spStop" onclick="spAbort=true" disabled>إيقاف</button></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="spPrefix" checked> اكتب اسم الرياضة بالعربي مع اسم البطولة (مثال: «كرة السلة · NBL»)</label>
+  <label class="chk"><input type="checkbox" id="spUpdate" checked> حدّث المباريات الموجودة (الميعاد دايماً · القنوات والمرحلة لو فاضية بس)</label>
+  <div class="bar"><i id="spBar"></i></div>
+  <div class="stat" id="spStat">جاهز.</div>
+</div>
+
+<!-- ═══ 2 · السجل ═══ -->
+<div class="card">
+  <h2>📜 السجل</h2>
+  <div class="log" id="spLog"><div class="dim">— لسه مافيش حاجة —</div></div>
+</div>
+
+<!-- ═══ 3 · النتيجة ═══ -->
+<div class="card hide" id="spResCard">
+  <h2>📋 اللي اتلقى</h2>
+  <div class="sports" id="spSports"></div>
+  <div class="row" style="margin-bottom:12px">
+    <button class="blue" id="spImport" onclick="spRunImport(false)">⬆️ استورد المحدد</button>
+    <button class="ghost sm" onclick="spRunImport(true)">🧪 تجربة من غير كتابة</button>
+    <button class="ghost sm" onclick="spToggleAll(true)">اختار الكل</button>
+    <button class="ghost sm" onclick="spToggleAll(false)">امسح الكل</button>
+  </div>
+  <div class="scroll">
+    <table>
+      <thead><tr>
+        <th style="width:34px"></th><th>اليوم</th><th>الساعة</th><th>الفريقين</th>
+        <th>البطولة</th><th>القنوات</th>
+      </tr></thead>
+      <tbody id="spRows"></tbody>
+    </table>
+  </div>
+  <div class="note" id="spResNote"></div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+/* ════════════════════════════════════════
+   FIREBASE  (نفس إعدادات IMPORT.html)
+════════════════════════════════════════ */
+firebase.initializeApp({
+  apiKey:"AIzaSyCwNuRAtzHoXmPbkGELobjs4yucml2h8yo",
+  authDomain:"satair-6983b.firebaseapp.com",
+  projectId:"satair-6983b",
+  storageBucket:"satair-6983b.firebasestorage.app",
+  messagingSenderId:"127845839253",
+  appId:"1:127845839253:web:b2578d14fe9626a896469c"
+});
+const db = firebase.firestore();
+
+/* ⚠️⚠️ ysscores قفل على سيرفرات Cloudflare (بيرجّع 403 وصفحة
+   «Just a moment»)، فالبروكسي المستضاف بطّل يعدّي. الأداة دلوقتي
+   بتشتغل من جهازك: شغّل  node tools\satair-local.mjs  وافتحها من
+   http://localhost:8787 — ساعتها بتجيب الصفحات من جهازك مباشرة.
+   ولو فتحتها من الاستضافة زي زمان، بترجع للبروكسي القديم لوحدها
+   (ومش هيشتغل طول ما الحجب موجود — بس مابنكسرش حاجة). */
+const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
+const RUNNING_LOCAL = LOCAL_HOSTS.indexOf(location.hostname) !== -1;
+const OWN_PROXY_URL = RUNNING_LOCAL
+  ? location.origin
+  : 'https://satairimage.naderelalmy.workers.dev';
+
+/* ════════════════════════════════════════
+   SE-CORE  ·  دوال نقية — دي اللي الاختبارات بتقراها
+   ⚠️ ماتشيلش التعليقات دي، ملف الاختبارات بيقص الجزء ده بيها.
+════════════════════════════════════════ */
+/* ==== SE-CORE START ==== */
+
+const SE_ROOT = 'https://www.sporteventz.com';
+const SE_SEED = SE_ROOT + '/en/other-sport/basketball.html';
+const SE_TZ   = '+0300';   // القاهرة — الموقع بيرجّع المواعيد متظبطة عليه
+
+const SE_MONTHS = ['January','February','March','April','May','June',
+                   'July','August','September','October','November','December'];
+
+function sePad(n){ return (n < 10 ? '0' : '') + n; }
+
+/* «Tuesday, 22 September 2026 12:30» → { date:'2026-09-22', time:'12:30' }
+   ⚠️ بنقرا الأرقام بالتعبير النمطي مش بـ new Date(): لو المتصفح فسّر
+      النص بتوقيته المحلي هيطلع يوم غلط للماتشات اللي بعد نص الليل.
+      الرقم اللي الموقع كتبه هو اللي بيتحفظ زي ما هو. */
+function seParseBegin(s){
+  const t = String(s || '').trim();
+  const m = t.match(/(\d{1,2})\s+([A-Za-z]{3,})\s+(\d{4})\s+(\d{1,2}):(\d{2})/);
+  if (!m) return null;
+  const key = m[2].toLowerCase().slice(0, 3);
+  const mi = SE_MONTHS.findIndex(x => x.toLowerCase().slice(0, 3) === key);
+  if (mi === -1) return null;
+  const d = Number(m[1]), y = Number(m[3]), hh = Number(m[4]), mm = Number(m[5]);
+  if (d < 1 || d > 31 || hh > 23 || mm > 59) return null;
+  return { date: y + '-' + sePad(mi + 1) + '-' + sePad(d), time: sePad(hh) + ':' + sePad(mm) };
+}
+
+/* الرد أصله XML متحوّل JSON، فأي حقل ممكن يكون نص أو {'#text':...} */
+function seText(v){
+  if (v == null) return '';
+  if (typeof v === 'string') return v.trim();
+  if (typeof v === 'number') return String(v);
+  if (typeof v === 'object'){
+    if (typeof v['#text'] === 'string') return v['#text'].trim();
+    if (typeof v['#text'] === 'number') return String(v['#text']);
+  }
+  return '';
+}
+
+/* ⚠️ نفس الحكاية مع القوايم: عنصر واحد بيرجع **كائن مش مصفوفة**،
+   وصفر عناصر بيرجع [] أو {} — التلاتة لازم يبقوا مصفوفة. */
+function seArr(v){
+  if (v == null) return [];
+  if (Array.isArray(v)) return v;
+  if (typeof v === 'object'){
+    if (Object.keys(v).length === 0) return [];
+    return [v];
+  }
+  return [];
+}
+
+/* ⚠️ أكواد الدول في المصدر مضروبة: فلامنجو RJ مكتوب «CN»، وإيلاوارا
+   هوكس «AR»، والأهلي طرابلس «CN» بعدين «LT». فمابنستخرجش منها أعلام
+   ولا جنسية — بنستعملها بس في الترتيب، وأي غلطة فيها أقصى ضررها إن
+   قناة تسبق قناة. */
+const SE_AR_CC = ['EG','SA','AE','QA','MA','DZ','TN','LY','JO','KW','IQ',
+                  'SY','LB','OM','BH','YE','SD','PS','MR','SO','DJ','KM'];
+const SE_AR_RX = /bein|ssc\b|ad sports|abu ?dhabi|dubai|al ?kass|ar?riyadi|arryadia|nile ?sat|nilesat|shahid|thmanyah|on ?time|on ?sport|dmc|cbc|mbc|starzplay|قناة|رياض/i;
+
+function seChannelRank(ch){
+  const nm = String((ch && ch.name) || '');
+  if (SE_AR_RX.test(nm)) return 0;
+  if (SE_AR_CC.indexOf(String((ch && ch.country) || '').toUpperCase()) !== -1) return 1;
+  return 2;
+}
+
+/* ترتيب: العربي الأول، والباقي بترتيب الموقع زي ما هو.
+   الفهرس (a.i - b.i) مكتوب بالإيد عشان النية تبان — المتصفحات
+   الحديثة sort فيها مستقر أصلاً، فهو توثيق أكتر منه إصلاح.
+   ⚠️ عشان كدة مفيش اختبار بيمسك شيله: لو شيلته النتيجة واحدة في
+      نود وفي أي متصفح حديث. سايبينه عن قصد مش نسيان. */
+function seSortChannels(list){
+  return (list || []).map((c, i) => ({ c: c, i: i }))
+    .sort((a, b) => (seChannelRank(a.c) - seChannelRank(b.c)) || (a.i - b.i))
+    .map(x => x.c);
+}
+
+function seChannels(rec){
+  const c = rec && rec.Channels;
+  let list = [];
+  if (Array.isArray(c)) list = c;
+  else if (c && typeof c === 'object') list = seArr(c.Channel);
+  const out = [], seen = {};
+  for (let i = 0; i < list.length; i++){
+    const ch = list[i];
+    const name = seText(ch && ch.Name) || seText(ch);
+    if (!name) continue;
+    const key = name.toLowerCase();
+    if (seen[key]) continue;
+    seen[key] = 1;
+    out.push({ name: name, country: String((ch && ch.Country) || '').trim() });
+  }
+  return out;
+}
+
+/* ⚠️ «American Football» و «Australian Football» فيهم كلمة football
+   وهما مش كورة — فالمقارنة لازم تبقى على الاسم كله مش احتواء. */
+function seIsFootball(sport){
+  const s = String(sport || '').toLowerCase().replace(/[^a-z]/g, '');
+  return s === 'football' || s === 'soccer' || s === 'footballsoccer';
+}
+
+const SE_SPORT_AR = {
+  'Basketball':'كرة السلة', 'Tennis':'التنس', 'Volleyball':'الكرة الطائرة',
+  'Handball':'كرة اليد', 'Ice Hockey':'هوكي الجليد', 'Hockey':'الهوكي',
+  'American Football':'كرة القدم الأمريكية', 'Baseball':'البيسبول',
+  'Rugby':'الرجبي', 'Rugby Union':'رجبي يونيون', 'Rugby League':'رجبي ليج',
+  'Boxing':'الملاكمة', 'MMA':'فنون قتالية مختلطة', 'Wrestling':'المصارعة',
+  'Motorsport':'سباقات السيارات', 'Formula 1':'فورمولا 1', 'MotoGP':'موتو جي بي',
+  'Cricket':'الكريكت', 'Table Tennis':'تنس الطاولة', 'Badminton':'الريشة الطائرة',
+  'Golf':'الجولف', 'Cycling':'الدراجات', 'Swimming':'السباحة',
+  'Athletics':'ألعاب القوى', 'Darts':'الدارتس', 'Snooker':'السنوكر',
+  'Futsal':'الصالات', 'Beach Volleyball':'الطائرة الشاطئية',
+  'Water Polo':'كرة الماء', 'Judo':'الجودو', 'Karate':'الكاراتيه',
+  'Taekwondo':'التايكوندو', 'Chess':'الشطرنج', 'Esports':'الرياضات الإلكترونية',
+  'Sailing':'الإبحار', 'Skiing':'التزلج', 'Biathlon':'البياثلون',
+  'Curling':'الكيرلنج', 'Field Hockey':'هوكي الميدان', 'Netball':'النت بول',
+  'Squash':'الاسكواش', 'Bowling':'البولينج', 'Archery':'الرماية',
+  'Gymnastics':'الجمباز', 'Surfing':'ركوب الأمواج', 'Triathlon':'الترياثلون',
+  'Weightlifting':'رفع الأثقال', 'Fencing':'المبارزة', 'Horse Racing':'سباق الخيل'
+};
+const SE_SPORT_EMOJI = {
+  'Basketball':'🏀','Tennis':'🎾','Volleyball':'🏐','Handball':'🤾',
+  'Ice Hockey':'🏒','Hockey':'🏒','American Football':'🏈','Baseball':'⚾',
+  'Rugby':'🏉','Rugby Union':'🏉','Rugby League':'🏉','Boxing':'🥊','MMA':'🥋',
+  'Wrestling':'🤼','Motorsport':'🏎️','Formula 1':'🏎️','MotoGP':'🏍️',
+  'Cricket':'🏏','Table Tennis':'🏓','Badminton':'🏸','Golf':'⛳',
+  'Cycling':'🚴','Swimming':'🏊','Athletics':'🏃','Darts':'🎯','Snooker':'🎱',
+  'Futsal':'🥅','Beach Volleyball':'🏐','Water Polo':'🤽','Judo':'🥋',
+  'Karate':'🥋','Taekwondo':'🥋','Chess':'♟️','Esports':'🎮','Sailing':'⛵',
+  'Skiing':'⛷️','Biathlon':'🎿','Curling':'🥌','Field Hockey':'🏑',
+  'Netball':'🏐','Squash':'🎾','Bowling':'🎳','Archery':'🏹','Gymnastics':'🤸',
+  'Surfing':'🏄','Triathlon':'🏊','Weightlifting':'🏋️','Fencing':'🤺',
+  'Horse Racing':'🏇'
+};
+function seSportAr(s){ return SE_SPORT_AR[s] || String(s || ''); }
+function seSportEmoji(s){ return SE_SPORT_EMOJI[s] || '🏅'; }
+
+/* سجل واحد → مباراة جاهزة للاستيراد، أو { skip: السبب } */
+function seNorm(rec, opt){
+  opt = opt || {};
+  if (!rec || typeof rec !== 'object') return { skip: 'سجل فاضي' };
+
+  const sport = seText(rec.Sport);
+  if (!sport) return { skip: 'من غير رياضة' };
+  if (seIsFootball(sport)) return { skip: 'كورة' };
+
+  const when = seParseBegin(rec.Begin);
+  if (!when) return { skip: 'ميعاد مش مقروء' };
+
+  const t1 = seText(rec.Team1), t2 = seText(rec.Team2);
+  if (!t1 || !t2) return { skip: 'من غير فرق' };
+  /* ⚠️ في المصدر سجلات فيها الفريق ضد نفسه («Flamengo RJ × Flamengo RJ»،
+     «AL Ahly Tripoli × AL Ahly Tripoli»). دي بيانات مكسورة مش ماتشات. */
+  if (t1.toLowerCase() === t2.toLowerCase()) return { skip: 'نفس الفريق مرتين' };
+
+  const chs   = seSortChannels(seChannels(rec));
+  const names = chs.map(c => c.name);
+  const tour  = seText(rec.Tournament);
+  const cat   = seText(rec.Category);
+  const ar    = seSportAr(sport);
+
+  let comp = tour || cat || ar;
+  if (opt.prefixSport && ar && comp.toLowerCase().indexOf(ar.toLowerCase()) === -1)
+    comp = ar + ' · ' + comp;
+
+  /* البلد بيتحط في المرحلة (بتظهر بين قوسين جنب البطولة) — بس لو
+     مش مكتوب أصلاً في اسم البطولة، عشان مايطلعش «NBA (NBA)». */
+  let stage = '';
+  if (cat && (!tour || tour.toLowerCase().indexOf(cat.toLowerCase()) === -1)) stage = cat;
+
+  return {
+    date: when.date, time: when.time,
+    team1: t1, team2: t2,
+    sport: sport, sportAr: ar, emoji: seSportEmoji(sport),
+    competition: comp, competitionStage: stage,
+    channels: names,
+    broadcastOn:  names[0] || '',
+    broadcastOn2: names.slice(1, 5).join(' · '),
+    seId: String((rec['@id'] != null ? rec['@id'] : (rec.id != null ? rec.id : ''))).trim()
+  };
+}
+
+function seKey(m){
+  return m.date + '|' + String(m.team1).toLowerCase() + '|' + String(m.team2).toLowerCase();
+}
+
+function seOrigin(base){
+  const m = String(base || '').match(/^(https?:\/\/[^/]+)/);
+  return m ? m[1] : SE_ROOT;
+}
+/* ⚠️ نقطة النهاية موجودة على **جذر الموقع** مش جنب صفحة الرياضة.
+   لو حسبناها نسبة للصفحة هتطلع /en/other-sport/index.php وهي 404. */
+function seAbs(u, base){
+  const s = String(u || '');
+  if (/^https?:\/\//i.test(s)) return s;
+  if (s.charAt(0) === '/') return seOrigin(base) + s;
+  return seOrigin(base) + '/' + s.replace(/^\.?\//, '');
+}
+
+/* ⚠️⚠️ الصفحة فيها **ستة** روابط com_magictable، واحد بس منهم هو
+   اللي بيرجّع بيانات. الباقي روابط إعدادات:
+     …&return=<base64>&keep_channels_closed=1&&Itemid=257
+     …&return=<base64>&free_channels_only=0&&Itemid=257
+   دول بيرجّعوا صفحة HTML عادية. أول نسخة من الأداة كانت بتاخد أول
+   واحد تلاقيه، فكل الـ ٢٨ رياضة رجّعت «الرد مش JSON».
+   العلامة الفارقة: رابط البيانات لوحده هو اللي فيه accesskey و table=1.
+
+   ⚠️⚠️ والـ accesskey بيتغيّر **كل مرة الصفحة تتفتح** — قِسته:
+   1157442296 ← 53138925 ← 479948159 في تلات فتحات ورا بعض، والقديم
+   بيرجّع رد فاضي فوراً. يعني ممنوع يتكتب ثابت، ولازم صفحة الرياضة
+   تتقرا طازة (من غير كاش) قبل كل طلب بيانات على طول. */
+function seMagicUrl(html, pageUrl){
+  const s = String(html || '');
+  const all = s.match(/index\.php\?option=com_magictable[^"'`\s<>\\]+/gi) || [];
+  for (let i = 0; i < all.length; i++){
+    if (/[?&]accesskey=\d+/i.test(all[i]) && /[?&]table=1(&|$)/i.test(all[i]))
+      return seAbs(all[i], pageUrl);
+  }
+  const ak = (s.match(/accesskey["'\s]*[:=]["'\s]*(\d{4,})/i) || [])[1];
+  const it = (s.match(/Itemid["'\s]*[:=]["'\s]*(\d{2,})/i) || [])[1];
+  if (!ak || !it) return null;
+  return seAbs('index.php?option=com_magictable&language_code=en&table=1&accesskey=' + ak
+             + '&se_date=&se_module=&se_id=&Itemid=' + it, pageUrl);
+}
+
+/* الرد الفاضي معناه الكود خلص صلاحيته — مش إن مفيش ماتشات.
+   ⚠️ الفرق ده مهم: لو خلطناهم الأداة هتقول «مفيش مباريات» وهي
+      غلطانة، وده بالظبط نوع الغلط اللي بيفضل مخفي شهور. */
+function seKeyExpired(txt){ return String(txt || '').trim() === ''; }
+
+/* بنجبر توقيت القاهرة والإنجليزي مهما كانت الصفحة كاتبة إيه */
+function seTuneUrl(url, tz){
+  let u = String(url || '');
+  const t = encodeURIComponent(tz || SE_TZ);
+  if (/[?&]client_tz_offset=/i.test(u)) u = u.replace(/([?&])client_tz_offset=[^&]*/i, '$1client_tz_offset=' + t);
+  else u += '&client_tz_offset=' + t;
+  if (/[?&]language_code=/i.test(u)) u = u.replace(/([?&])language_code=[^&]*/i, '$1language_code=en');
+  else u += '&language_code=en';
+  return u;
+}
+
+function seSportLinks(html, base){
+  const s = String(html || '');
+  const out = [], seen = {};
+  const rx = /href\s*=\s*["']([^"']*\/other-sport\/[^"'#?]+\.html)["']/gi;
+  let m;
+  while ((m = rx.exec(s))){
+    const abs = seAbs(m[1], base);
+    const slug = (abs.match(/\/other-sport\/([^/]+)\.html$/i) || [])[1];
+    if (!slug) continue;
+    const key = slug.toLowerCase();
+    if (seen[key]) continue;
+    seen[key] = 1;
+    out.push({ slug: slug, url: abs });
+  }
+  return out;
+}
+
+function seRecords(txt){
+  const raw = String(txt || '').trim();
+  if (!raw) return { error: 'الرد فاضي' };
+  let j;
+  try { j = JSON.parse(raw); }
+  catch (e){ return { error: 'الرد مش JSON · ' + raw.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 90) }; }
+  if (!j || typeof j !== 'object') return { error: 'رد مش متوقع' };
+  if (j.Result && String(j.Result).toUpperCase() !== 'OK') return { error: 'الموقع رد ' + j.Result };
+  const recs = Array.isArray(j.Records) ? j.Records : (j.Records ? [j.Records] : []);
+  return { records: recs };
+}
+
+function seDayList(fromYmd, days){
+  const n = Math.max(1, Math.min(60, Number(days) || 1));
+  const p = String(fromYmd || '').split('-').map(Number);
+  if (p.length !== 3 || !p[0] || !p[1] || !p[2]) return [];
+  const out = [];
+  /* Date.UTC عشان الحساب مايتأثرش بتوقيت جهاز المستخدم ولا بالتوقيت الصيفي */
+  let t = Date.UTC(p[0], p[1] - 1, p[2]);
+  for (let i = 0; i < n; i++){
+    const d = new Date(t + i * 86400000);
+    out.push(d.getUTCFullYear() + '-' + sePad(d.getUTCMonth() + 1) + '-' + sePad(d.getUTCDate()));
+  }
+  return out;
+}
+
+/* دمج تحديث على مباراة موجودة.
+   بيرجّع { merged, diff } — diff يعني اتغيّر فعلاً حاجة.
+   ⚠️ الاستراتيجية 'fillEmpty' هي اللي بتحمي شغلك اليدوي: الخانة
+      اللي فيها حاجة مابتتلمسش. ده نفس الدرس اللي اتعلمناه لما
+      الاستيراد كان بيمسح القنوات اللي محطوطة بالإيد. */
+function seMerge(mm, fields, strategies){
+  const merged = Object.assign({}, mm);
+  const st = strategies || {};
+  let diff = false;
+  Object.keys(fields || {}).forEach(k => {
+    const v = fields[k];
+    if (st[k] === 'fillEmpty'){
+      const cur = merged[k];
+      const curEmpty = cur === '' || cur == null;
+      const newEmpty = v === '' || v == null;
+      if (curEmpty && !newEmpty){ merged[k] = v; diff = true; }
+      return;
+    }
+    if (v !== undefined && merged[k] !== v){ merged[k] = v; diff = true; }
+  });
+  return { merged: merged, diff: diff };
+}
+
+/* ==== SE-CORE END ==== */
+
+/* ════════════════════════════════════════
+   LOG / UI
+════════════════════════════════════════ */
+let spAbort = false;
+let spFound = [];            // كل المباريات اللي اتلقت
+let spSportsOn = {};         // { sport: true/false }
+
+function spLog(msg, cls){
+  const box = document.getElementById('spLog');
+  if (box.dataset.clean !== '1'){ box.innerHTML = ''; box.dataset.clean = '1'; }
+  const d = document.createElement('div');
+  d.className = cls || '';
+  const now = new Date();
+  d.textContent = sePad(now.getHours()) + ':' + sePad(now.getMinutes()) + ':' + sePad(now.getSeconds()) + '  ' + msg;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+function spStat(s){ document.getElementById('spStat').textContent = s; }
+function spBar(p){ document.getElementById('spBar').style.width = Math.max(0, Math.min(100, p)) + '%'; }
+function spBusy(on){
+  document.getElementById('spScan').disabled = on;
+  document.getElementById('spStop').disabled = !on;
+  const imp = document.getElementById('spImport');
+  if (imp) imp.disabled = on;
+}
+
+/* ════════════════════════════════════════
+   الشبكة — كله عن طريق البروكسي بتاعنا
+════════════════════════════════════════ */
+async function spProxy(url, post){
+  if (!OWN_PROXY_URL) return { error: 'مفيش بروكسي متظبط' };
+  let r;
+  const opt = post
+    ? { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' }, body: '' }
+    : { headers: { Accept: 'text/html,application/json' } };
+  try { r = await fetch(OWN_PROXY_URL + '/?url=' + encodeURIComponent(url), opt); }
+  catch (e){ return { error: 'مقدرتش أوصل البروكسي (' + (e.message || 'شبكة') + ')' }; }
+
+  const up = r.headers.get('X-Proxy-Upstream-Status');
+  let txt = '';
+  try { txt = await r.text(); } catch (e){}
+
+  if (r.status === 429 || up === '429') return { error: 'الموقع بيحدّ الطلبات (429)', throttled: true };
+  if (!r.ok) return { error: 'البروكسي رد ' + r.status + (up ? ' · الموقع رد ' + up : '') };
+  if (seKeyExpired(txt)) return { error: 'الرد فاضي' + (up ? ' (الموقع رد ' + up + ')' : ''), expired: true };
+  return { text: txt, up: up };
+}
+
+/* ⚠️ لازم الصفحة تتقرا طازة: الـ accesskey بيموت مع أول فتحة جديدة،
+   فلو البروكسي رجّع نسخة متخزّنة الكود اللي فيها ميت أصلاً. */
+function spBust(u){ return u + (u.indexOf('?') === -1 ? '?' : '&') + 'cb=' + Date.now() + Math.random().toString(36).slice(2, 7); }
+
+/* صفحة الرياضة → كود طازة → بيانات. لو الكود مات في الطريق بنعيد مرة. */
+async function spSportData(sportUrl){
+  for (let attempt = 0; attempt < 2; attempt++){
+    const page = await spProxy(spBust(sportUrl), false);
+    if (page.error) return { error: 'الصفحة · ' + page.error, throttled: page.throttled };
+
+    const raw = seMagicUrl(page.text, sportUrl);
+    if (!raw) return { error: 'مالقيتش رابط البيانات جوه الصفحة (فيه ' +
+        ((page.text.match(/com_magictable/g) || []).length) + ' رابط magictable بس ولا واحد فيه accesskey+table=1)' };
+
+    const res = await spMagic(seTuneUrl(raw, SE_TZ));
+    if (res.text) return { text: res.text, key: (raw.match(/accesskey=(\d+)/) || [])[1] };
+    if (res.expired && attempt === 0) continue;   // الكود مات — هات صفحة جديدة
+    return { error: 'الجدول · ' + res.error + (res.expired ? ' (الكود خلص صلاحيته)' : ''), throttled: res.throttled };
+  }
+  return { error: 'الكود بيموت قبل ما نستعمله — جرّب تقلّل المهلة' };
+}
+
+/* الطلب POST زي ما الموقع بيعمله. لو فشل بنجرّب GET —
+   ⚠️ مش تخمين: الرد لو رجع بأي طريقة نقراه، والسجل بيقول إيه اللي نجح. */
+async function spMagic(url){
+  const r = await spProxy(url, true);
+  if (r.text) return r;
+  /* الرد الفاضي = كود ميت، مش مشكلة في طريقة الطلب — GET مش هيصلحها */
+  if (r.expired) return r;
+  const g = await spProxy(url, false);
+  if (g.text) return g;
+  return { error: r.error + ' · وجرّبت GET كمان: ' + g.error, throttled: r.throttled || g.throttled, expired: g.expired };
+}
+
+function spSleep(ms){ return new Promise(r => setTimeout(r, ms)); }
+
+/* ════════════════════════════════════════
+   الفحص
+════════════════════════════════════════ */
+async function spRunScan(){
+  if (!authReady){ spLog('لازم تسجل دخول الأول', 'err'); return; }
+  spAbort = false;
+  spBusy(true);
+  document.getElementById('spLog').dataset.clean = '0';
+  document.getElementById('spResCard').classList.add('hide');
+  spFound = []; spSportsOn = {};
+  spBar(0);
+
+  const from  = document.getElementById('spDate').value;
+  const days  = Number(document.getElementById('spDays').value) || 1;
+  const delay = Number(document.getElementById('spDelay').value) || 0;
+  const prefix = document.getElementById('spPrefix').checked;
+
+  const wanted = seDayList(from, days);
+  if (!wanted.length){ spLog('التاريخ مش مظبوط', 'err'); spBusy(false); return; }
+  const wantSet = {}; wanted.forEach(d => wantSet[d] = 1);
+  spLog('الأيام المطلوبة: ' + wanted.join(', '), 'info');
+
+  /* 1) قايمة الرياضات — بنقراها من قايمة الموقع نفسه مش من عندنا،
+        عشان لو ضافوا رياضة جديدة تيجي لوحدها. */
+  spStat('بجيب قايمة الرياضات…');
+  const seed = await spProxy(SE_SEED, false);
+  if (seed.error){
+    spLog('❌ مقدرتش أفتح صفحة البداية · ' + seed.error, 'err');
+    spStat('وقف.'); spBusy(false); return;
+  }
+  let sports = seSportLinks(seed.text, SE_SEED);
+  if (!sports.some(s => s.slug.toLowerCase() === 'basketball'))
+    sports.unshift({ slug: 'basketball', url: SE_SEED });
+  if (!sports.length){
+    spLog('❌ مالقيتش ولا رابط رياضة في الصفحة — شكل الموقع اتغيّر', 'err');
+    spStat('وقف.'); spBusy(false); return;
+  }
+  spLog('✅ لقيت ' + sports.length + ' رياضة: ' + sports.map(s => s.slug).join(', '), 'ok');
+
+  /* 2) كل رياضة: افتح صفحتها → اقرا نقطة النهاية منها → اطلب الجدول */
+  const byKey = {};
+  let okSports = 0, failSports = 0, throttled = 0;
+  const skipCount = {};
+
+  for (let i = 0; i < sports.length; i++){
+    if (spAbort){ spLog('⏹️ اتوقف بطلب منك', 'warn'); break; }
+    const sp = sports[i];
+    spBar((i / sports.length) * 100);
+    spStat('(' + (i + 1) + '/' + sports.length + ') ' + sp.slug + '…');
+
+    const res = await spSportData(sp.url);
+    if (res.error){
+      failSports++;
+      if (res.throttled) throttled++;
+      spLog('❌ ' + sp.slug + ' · ' + res.error, 'err');
+      await spSleep(delay + (res.throttled ? 2500 : 0));
+      continue;
+    }
+
+    const parsed = seRecords(res.text);
+    if (parsed.error){ failSports++; spLog('❌ ' + sp.slug + ' · ' + parsed.error, 'err'); await spSleep(delay); continue; }
+
+    let added = 0, out = 0;
+    for (const rec of parsed.records){
+      const m = seNorm(rec, { prefixSport: prefix });
+      if (m.skip){ skipCount[m.skip] = (skipCount[m.skip] || 0) + 1; continue; }
+      if (!wantSet[m.date]){ out++; continue; }
+      const k = seKey(m);
+      if (byKey[k]) continue;          // نفس الماتش ممكن يتكرر بين الرياضات
+      byKey[k] = m;
+      added++;
+    }
+    okSports++;
+    spLog('✅ ' + sp.slug + ' · ' + parsed.records.length + ' سجل · ' + added + ' في المدى'
+        + (out ? ' · ' + out + ' برّه المدى' : ''), added ? 'ok' : 'dim');
+    await spSleep(delay);
+  }
+
+  spBar(100);
+  spFound = Object.keys(byKey).map(k => byKey[k]).sort((a, b) =>
+    (a.date + a.time).localeCompare(b.date + b.time) || a.competition.localeCompare(b.competition));
+
+  const skipTxt = Object.keys(skipCount).map(k => k + ': ' + skipCount[k]).join(' · ');
+  if (skipTxt) spLog('ℹ️ اتجاهل — ' + skipTxt, 'dim');
+  spLog('📦 الإجمالي: ' + spFound.length + ' مباراة من ' + okSports + ' رياضة'
+      + (failSports ? ' · ' + failSports + ' رياضة فشلت' : '')
+      + (throttled ? ' · ' + throttled + ' منهم 429 (جرّب تزوّد المهلة)' : ''),
+      spFound.length ? 'ok' : 'warn');
+
+  spStat(spFound.length ? ('جاهز — ' + spFound.length + ' مباراة') : 'مالقيتش مباريات في المدى ده.');
+  spBusy(false);
+  spRender();
+}
+
+/* ════════════════════════════════════════
+   العرض
+════════════════════════════════════════ */
+function spRender(){
+  const card = document.getElementById('spResCard');
+  if (!spFound.length){ card.classList.add('hide'); return; }
+  card.classList.remove('hide');
+
+  const bySport = {};
+  spFound.forEach(m => { bySport[m.sport] = (bySport[m.sport] || 0) + 1; });
+  Object.keys(bySport).forEach(s => { if (spSportsOn[s] === undefined) spSportsOn[s] = true; });
+
+  document.getElementById('spSports').innerHTML = Object.keys(bySport).sort().map(s =>
+    '<div class="sp' + (spSportsOn[s] ? '' : ' off') + '" onclick="spToggle(' + JSON.stringify(s).replace(/"/g, '&quot;') + ')">'
+    + seSportEmoji(s) + ' <b>' + spEsc(seSportAr(s)) + '</b> <span>' + bySport[s] + '</span></div>').join('');
+
+  const rows = spFound.map((m, i) =>
+    '<tr' + (spSportsOn[m.sport] ? '' : ' style="opacity:.3"') + '>'
+    + '<td>' + m.emoji + '</td>'
+    + '<td class="tag">' + m.date + '</td>'
+    + '<td style="font-family:var(--mono)">' + m.time + '</td>'
+    + '<td>' + spEsc(m.team1) + ' <span style="color:var(--sub)">×</span> ' + spEsc(m.team2) + '</td>'
+    + '<td>' + spEsc(m.competition) + (m.competitionStage ? ' <span class="tag">' + spEsc(m.competitionStage) + '</span>' : '') + '</td>'
+    + '<td style="color:' + (m.channels.length ? 'var(--txt)' : 'var(--red)') + '">'
+    + (m.channels.length ? spEsc(m.channels.slice(0, 3).join(' · ')) + (m.channels.length > 3 ? ' +' + (m.channels.length - 3) : '') : 'مفيش قناة')
+    + '</td></tr>').join('');
+  document.getElementById('spRows').innerHTML = rows;
+
+  const noCh = spFound.filter(m => !m.channels.length).length;
+  document.getElementById('spResNote').innerHTML =
+    '📡 ' + (spFound.length - noCh) + ' مباراة معاها قناة · ' + noCh + ' من غير قناة.<br>'
+    + 'القنوات بتتكتب في خانة «يعرض على» اليدوية في التطبيق (broadcastOn / broadcastOn2) —'
+    + ' مش بتتربط بقنوات النايل سات، لأن مفيش قناة عربية في المصدر أصلاً.';
+}
+function spEsc(s){
+  return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+}
+function spToggle(s){ spSportsOn[s] = !spSportsOn[s]; spRender(); }
+function spToggleAll(v){ Object.keys(spSportsOn).forEach(s => spSportsOn[s] = v); spRender(); }
+
+/* ════════════════════════════════════════
+   الاستيراد  →  matchDays
+════════════════════════════════════════ */
+async function spRunImport(dry){
+  if (!authReady){ spLog('لازم تسجل دخول الأول', 'err'); return; }
+  const list = spFound.filter(m => spSportsOn[m.sport]);
+  if (!list.length){ spLog('مفيش حاجة محددة', 'warn'); return; }
+
+  spBusy(true); spAbort = false; spBar(0);
+  const doUpdate = document.getElementById('spUpdate').checked;
+  spLog((dry ? '🧪 تجربة' : '⬆️ استيراد') + ' — ' + list.length + ' مباراة', 'info');
+
+  let add = 0, upd = 0, dup = 0, err = 0;
+
+  for (let i = 0; i < list.length; i++){
+    if (spAbort){ spLog('⏹️ اتوقف بطلب منك', 'warn'); break; }
+    const m = list[i];
+    spBar((i / list.length) * 100);
+    spStat('(' + (i + 1) + '/' + list.length + ') ' + m.team1 + ' × ' + m.team2);
+
+    let exists;
+    try { exists = await isDupMD(m.team1, m.team2, m.date); }
+    catch (e){ err++; spLog('❌ ' + m.team1 + ' × ' + m.team2 + ' · ' + (e.message || 'قراءة فشلت'), 'err'); continue; }
+
+    if (exists){
+      dup++;
+      if (!doUpdate) continue;
+      /* ⚠️ الميعاد بس هو اللي بيتكتب فوق القديم — ده اللي الموقع بيغيّره فعلاً.
+         القنوات والمرحلة بيتكتبوا **لو فاضيين بس**: لو عدّلت قناة بإيدك من
+         الأدمن، إعادة الاستيراد ماتمسحهاش. نفس درس القنوات في IMPORT. */
+      queueUpdateMatch(m.date, m.team1, m.team2, {
+        time: m.time,
+        competitionLogo: m.emoji,
+        logo1: m.emoji, logo2: m.emoji,
+        broadcastOn: m.broadcastOn,
+        broadcastOn2: m.broadcastOn2,
+        competitionStage: m.competitionStage
+      }, {
+        competitionLogo: 'fillEmpty',
+        logo1: 'fillEmpty', logo2: 'fillEmpty',
+        broadcastOn: 'fillEmpty',
+        broadcastOn2: 'fillEmpty',
+        competitionStage: 'fillEmpty'
+      });
+      continue;
+    }
+
+    queueAddMatch(m.date, {
+      team1: m.team1, team2: m.team2,
+      logo1: m.emoji, logo2: m.emoji,
+      time: m.time,
+      competition: m.competition,
+      competitionLogo: m.emoji,
+      competitionStage: m.competitionStage,
+      /* ⚠️ فاضي عن قصد: جالب النتايج بيشتغل على أرقام ysscores بس،
+         والماتشات دي مش موجودة عنده. أي رقم هنا هيخلي التطبيق يفضل
+         يدوّر على نتيجة عمرها ما هتيجي. */
+      ysMatchId: '',
+      channelIds: [], importedChannelIds: [],
+      channelCommentators: {},
+      stadium: '',
+      broadcastOn: m.broadcastOn,
+      broadcastOn2: m.broadcastOn2,
+      commentator: '', commentatorImage: '', commentatorAudio: '',
+      /* علامة المصدر — عشان لو حبيت تلاقيهم أو تمسحهم بعدين */
+      src: 'sporteventz', sport: m.sport, seId: m.seId
+    });
+    add++;
+  }
+
+  if (dry){
+    spBar(100);
+    spClearQueues();
+    spLog('🧪 التجربة: ' + add + ' جديدة · ' + dup + ' موجودة' + (err ? ' · ' + err + ' غلط' : '') + ' — ماتكتبش حاجة', 'info');
+    spStat('تجربة خلصت.');
+    spBusy(false); return;
+  }
+
+  try {
+    await flushAllAdds();
+    upd = await flushAllUpdates();
+  } catch (e){
+    spLog('❌ الكتابة فشلت · ' + (e.message || 'غلط'), 'err');
+    spStat('فشل.'); spBusy(false); return;
+  }
+
+  spBar(100);
+  spLog('✅ اتكتب: ' + add + ' مباراة جديدة' + (upd ? ' · ' + upd + ' اتحدّثت' : '')
+      + (dup ? ' · ' + dup + ' موجودة' : '') + (err ? ' · ' + err + ' غلط' : ''), 'ok');
+  spStat('تم.');
+  spBusy(false);
+}
+
+function spClearQueues(){
+  Object.keys(_pendingAdds).forEach(d => delete _pendingAdds[d]);
+  Object.keys(_pendingUpd).forEach(d => delete _pendingUpd[d]);
+  clearDayCache();
+}
+
+/* ════════════════════════════════════════
+   matchDays Helpers  —  منقولة زي ما هي من IMPORT.html
+════════════════════════════════════════ */
+async function getMatchesByDate(date){
+  const docSnap = await db.collection('matchDays').doc(date).get();
+  if (!docSnap.exists) return [];
+  return (docSnap.data().matches || []).map(m => ({ ...m, date }));
+}
+const _dayCache = {};
+async function getCachedDayMatches(date){
+  if (_dayCache[date]) return _dayCache[date];
+  _dayCache[date] = await getMatchesByDate(date);
+  return _dayCache[date];
+}
+function clearDayCache(date){ if (date) delete _dayCache[date]; else Object.keys(_dayCache).forEach(k => delete _dayCache[k]); }
+
+async function saveDayMatches(date, matchesArray){
+  await db.collection('matchDays').doc(date).set({
+    date,
+    matches: matchesArray.map(m => { const { date: d, ...rest } = m; return rest; }),
+    updatedAt: new Date().toISOString()
+  });
+}
+
+const _pendingAdds = {};
+function queueAddMatch(date, matchData){
+  const newId = 'm_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+  const newMatch = { ...matchData, id: newId, date };
+  if (!_pendingAdds[date]) _pendingAdds[date] = [];
+  _pendingAdds[date].push(newMatch);
+  if (_dayCache[date]) _dayCache[date].push(newMatch);
+  return newMatch;
+}
+async function flushAllAdds(){
+  const dates = Object.keys(_pendingAdds);
+  if (!dates.length) return;
+  for (const date of dates){
+    try {
+      const existing = await getMatchesByDate(date);
+      const newMatches = _pendingAdds[date];
+      const all = [...existing, ...newMatches.map(m => { const { date: d, ...rest } = m; return rest; })];
+      const seen = new Set();
+      const deduped = all.filter(m => { if (seen.has(m.id)) return false; seen.add(m.id); return true; });
+      await saveDayMatches(date, deduped);
+    } catch (e){ spLog('❌ حفظ ' + date + ' · ' + e.message, 'err'); }
+  }
+  for (const d of dates) delete _pendingAdds[d];
+  clearDayCache();
+}
+
+const _pendingUpd = {};
+function queueUpdateMatch(date, team1, team2, fields, strategies){
+  if (!_pendingUpd[date]) _pendingUpd[date] = [];
+  _pendingUpd[date].push({ team1, team2, fields, strategies: strategies || {} });
+}
+async function flushAllUpdates(){
+  const dates = Object.keys(_pendingUpd);
+  if (!dates.length) return 0;
+  let changed = 0;
+  for (const date of dates){
+    let day;
+    try { day = await getMatchesByDate(date); } catch (e){ continue; }
+    let touched = false;
+    const next = day.map(mm => {
+      const u = _pendingUpd[date].find(x => x.team1 === mm.team1 && x.team2 === mm.team2);
+      if (!u) return mm;
+      const r = seMerge(mm, u.fields, u.strategies);
+      if (r.diff){ changed++; touched = true; const { date: d, ...rest } = r.merged; return { ...rest, date }; }
+      return mm;
+    });
+    if (touched){
+      try {
+        await saveDayMatches(date, next);
+        _dayCache[date] = next;
+      } catch (e){ spLog('❌ تحديث ' + date + ' · ' + e.message, 'err'); }
+    }
+  }
+  for (const d of dates) delete _pendingUpd[d];
+  return changed;
+}
+
+async function isDupMD(t1, t2, date){
+  const dayMatches = await getCachedDayMatches(date);
+  return dayMatches.some(m => m.team1 === t1 && m.team2 === t2);
+}
+
+/* ════════════════════════════════════════
+   Admin Auth Gate  —  نفس بوابة IMPORT.html
+════════════════════════════════════════ */
+let authReady = false;
+function showAuthGate(){
+  if (document.getElementById('authGate')) return;
+  const overlay = document.createElement('div');
+  overlay.id = 'authGate';
+  overlay.innerHTML =
+    '<div style="position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:9999">'
+  + '<div style="background:#1e293b;border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:32px;width:360px;text-align:center">'
+  + '<h2 style="font-size:20px;font-weight:800;margin-bottom:6px;color:#fff">🔒 تسجيل دخول الأدمن</h2>'
+  + '<p style="color:#94a3b8;font-size:12px;margin-bottom:20px">سجل دخول عشان تقدر تستورد البيانات</p>'
+  + '<input id="authEmail" type="email" placeholder="الإيميل" style="width:100%;background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:#fff;font-size:14px;margin-bottom:10px;outline:0">'
+  + '<input id="authPass" type="password" placeholder="الباسوورد" style="width:100%;background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:#fff;font-size:14px;margin-bottom:16px;outline:0">'
+  + '<button onclick="doLogin()" style="width:100%;border:none;color:#fff;padding:12px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#10b981,#059669)">دخول</button>'
+  + '<p id="authErr" style="color:#ef4444;font-size:12px;margin-top:10px;display:none"></p>'
+  + '</div></div>';
+  document.body.appendChild(overlay);
+}
+async function doLogin(){
+  const email = document.getElementById('authEmail').value;
+  const pass = document.getElementById('authPass').value;
+  const errEl = document.getElementById('authErr');
+  errEl.style.display = 'none';
+  try {
+    await firebase.auth().signInWithEmailAndPassword(email, pass);
+    document.getElementById('authGate').remove();
+    authReady = true;
+  } catch (e){
+    errEl.textContent = 'خطأ: إيميل أو باسوورد غلط';
+    errEl.style.display = 'block';
+  }
+}
+firebase.auth().onAuthStateChanged(user => {
+  if (user){ authReady = true; const g = document.getElementById('authGate'); if (g) g.remove(); }
+  else { showAuthGate(); }
+});
+
+/* INIT */
+(function(){
+  const d = new Date();
+  document.getElementById('spDate').value =
+    d.getFullYear() + '-' + sePad(d.getMonth() + 1) + '-' + sePad(d.getDate());
+})();
+</script>
+</body>
+</html>

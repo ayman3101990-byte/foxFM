@@ -1,0 +1,667 @@
+[
+  {
+    "id": "0gzkTBS2ScM34A3OrhiI",
+    "name": "دوري المحترفين العماني",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/f06301936bec154c9c8ab7bf14a397b8132e2f6c.png"
+  },
+  {
+    "id": "18YaBQNcrHI0IV7xNenP",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/c28397c93376b1ac223d81778e3b984cabb6418a.png",
+    "name": "الدوري الإسباني"
+  },
+  {
+    "id": "19j6OGYoyr24VvjW40mV",
+    "name": "دوري أبطال آسيا للنخبة",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/03de887f8d1a8cbb18db298c7cac8b7fddb1ea49.png"
+  },
+  {
+    "id": "3xvb4kKm9wJBIN1vDaKx",
+    "name": "الدوري الهولندي الممتاز",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/ee1ce65abc3d3557bef508accced5a437bf4c26c.png"
+  },
+  {
+    "id": "4ZHvz711clvurg4JZSqi",
+    "name": "الدوري السعودي للمحترفين",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/0d2ae3a1d838d015a980bc0293d719bd89f0b578.png"
+  },
+  {
+    "id": "4jHARVbr78VbZI5kUXv5",
+    "name": "دوري أبطال أفريقيا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a5bd8b1386384c4e2fffe7702253101e84dd9b1c.png"
+  },
+  {
+    "id": "4mXptXr5tmyqaiq4x5ZQ",
+    "name": "الدوري الأوروبي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/6a2e7025a52e6348fc89fe8f43b182718c1e62ac.png"
+  },
+  {
+    "id": "4t3bpqYgtPLeopmGQ5Ao",
+    "name": "الدوري الإنجليزي الدرجة الثانية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/6f288c105646e93fe854df75201bd7c4ded3c957.png"
+  },
+  {
+    "id": "5nBdQlqxq4tK3bZyKV16",
+    "name": "الدوري الأمريكي لكرة القدم",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/2abc5ff0f6920b3cf68d1f0985b7e0280b2b35b4.png"
+  },
+  {
+    "id": "71lvbxtphSwjklcSsoLc",
+    "name": "الدوري البلجيكي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/24237bfbcf9c33f48a09c014cf232fcb25d5782b.png"
+  },
+  {
+    "id": "8dZRTrEwVaRAYawqvW5y",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/f130239d048b14bc5fe6db602da65431995a1ccf.png",
+    "name": "دوري التحدي الآسيوي"
+  },
+  {
+    "id": "94XcniQTeyMD2PvBhGOu",
+    "name": "الدوري الإسكتلندي الممتاز",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/753aa5cd3286d1b897fbd5e1080e8d6624e32734.png"
+  },
+  {
+    "id": "AGqgdHVIxzWYyDBePVSp",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/bfdde189f96562bf911781b726440f3998dd3ab4.png",
+    "name": "كأس تونس"
+  },
+  {
+    "id": "BRcGFpEBPXRrnXtpgvqn",
+    "name": "دوري الدرجة الأولى الأرجنتيني",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/9c1aeb80e1789bfd4c93a8e357015bdb6c85f370.png"
+  },
+  {
+    "id": "C7D7tlvAbXVVnKUzw9D8",
+    "name": "الدوري المصري",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/c11f278b503ba9ee84b786521b28597c5a9c8831.png"
+  },
+  {
+    "id": "CXZTHxppSfRIW49IpMFC",
+    "name": "الدوري اللبناني",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/dd6f6c2fe6082c0e9d1e02aef2a877276e79d490.png"
+  },
+  {
+    "id": "FXMkVrfBeBRfC5a2aNyb",
+    "name": "الرابطة التونسية لكرة القدم",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/417b9e1abc09aa8981b5e7659efabc25312f15af.png"
+  },
+  {
+    "id": "FtRgQhjWJjnCmHGw34jz",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/fafcc05aa635b12c0e5735df65fc8ac169c38f71.png",
+    "name": "الدوري الإيطالي"
+  },
+  {
+    "id": "GfCLOYi21ClwFfOmmOnA",
+    "name": "الدوري المغربي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/1c470f1c9df6827b4d9d6f6da01ac4a7c3e9287e.png"
+  },
+  {
+    "id": "HjoZ4rP6hPzabe6faA1p",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/41a4f01e1f027e4d5190db4399a03a2fe8e8b119.png",
+    "name": "كأس خادم الحرمين الشريفين"
+  },
+  {
+    "id": "Hq8UclO91wWbYdD093xc",
+    "name": "الرابطة المحترفة الجزائرية الأولى",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/101246615b852968eb685ed2a940f9ae5a95cd6d.png"
+  },
+  {
+    "id": "IF3lRkBW8ttSm5EFZQWn",
+    "name": "الدوري البرازيلي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/565bdaa5942efa075add00559c4999d7a15a226d.png"
+  },
+  {
+    "id": "Ie9IurMH5CfLZpNoLu8b",
+    "name": "كأس مصر",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/05f264aee6b6fd7915c860ad3c930e7600878f25.png"
+  },
+  {
+    "id": "IilqK2KRWg2iGmLYQxb1",
+    "name": "دوري أبطال آسيا 2",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/cc661b8591c7e1d9d5daf057d8dfb8c7fc848243.png"
+  },
+  {
+    "id": "L7c3D3t2KDJgfwSVNoOC",
+    "name": "كأس الأرجنتين",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/d1096dea0a5ccc8fef5afbced8118e2f68f111c7.png"
+  },
+  {
+    "id": "MAjLuqsN7Gq3R5Gr4Zcz",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/573bcf3e0eccd9b65604f43f01ea04f81d99ebdb.png",
+    "name": "الدوري البحريني الممتاز"
+  },
+  {
+    "id": "OrrSXCCXKEuMKynFmxRf",
+    "name": "كأس إسكتلندا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/1bb49ac294ad39f1be165d4b4d20d545f8bb603b.png"
+  },
+  {
+    "id": "PcnVo27TvaKw1oC3AW4K",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/9e02174bb2e8338e8680a5f00c9e29e5c6653bd9.png",
+    "name": "الدوري الأردني للمحترفين"
+  },
+  {
+    "id": "SexZ21ScZqJ120704VCS",
+    "name": "دوري أبطال أوروبا للشباب",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/154aa21ef4d664eaf767ad376a2d0e33417f3b2b.png"
+  },
+  {
+    "id": "Ssy0Co382iTBzZdTjawF",
+    "name": "الدوري الإماراتي للمحترفين",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/3027bde837c312d5221b19f4cec4ffc419908bed.png"
+  },
+  {
+    "id": "YaS624LEFGjTodFhB7AP",
+    "name": "الدوري الموريتاني الممتاز",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/5a0e27f8d7599bdf76d8d0b90aca8348c25d104e.png"
+  },
+  {
+    "id": "ZvxreFofp4Q6eY0bnqVT",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/15c42a3831d0cdef4b29ac11dfb77503bbc37cba.png",
+    "name": "الدوري التركي الممتاز"
+  },
+  {
+    "id": "bla9dz7JeXj2B4kkBGX7",
+    "name": "الدوري الكويتي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/187cbce130da884f8740e097d62fcf3f376d9cdb.png"
+  },
+  {
+    "id": "epNMkVo5NXmpxSlFFl83",
+    "name": "كأس إيطاليا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/af479f5c379081812ca0ddbe71ea79c2a6b1e2f1.png"
+  },
+  {
+    "id": "fZtVTIBtXZkGgf8HZozU",
+    "name": "دوري المؤتمر الأوروبي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b891f779dbf4aefecc1a0cacedaea43754a3d461.png"
+  },
+  {
+    "id": "kZvAHIB2oH6m7W23fkox",
+    "name": "الدوري السويسري",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/451e4ab7ea17c0112ef957fda9c2c2141a226808.png"
+  },
+  {
+    "id": "lC1cHT0q8xV8nQvNwS5R",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/d5947ea5833535f9156ea7593766bb92be432aa9.png",
+    "name": "كأس فرنسا"
+  },
+  {
+    "id": "lhSSMlvAyxJTnpsZPP2f",
+    "name": "الدوري الألماني",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a7e43237217a86d98ff283c7f6cbec328b040fd8.png"
+  },
+  {
+    "id": "lj7cNaOarpQjvOpMCKQm",
+    "name": "كأس ملك البحرين",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/1b4b7df4304adf1ad6864e1127522f41cad90ff7.png"
+  },
+  {
+    "id": "niRhvKYAYTYAxvaTmCUb",
+    "name": "كأس الكونفدرالية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/7b7d0f2184a62ed21a476fb1a5f9c2a811630cb3.png"
+  },
+  {
+    "id": "o5TLfgoiCgb8OEesRteX",
+    "name": "كأس البرازيل",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b10312c540ca7aea6040b3f88db8120ac3aa0d36.png"
+  },
+  {
+    "id": "p38Y03oyPh8PWnlwzpW8",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a2dc2b0824a54ef3eef080bad65e8afa24bed53e.png",
+    "name": "الدوري البرتغالي الممتاز"
+  },
+  {
+    "id": "ptPpGNkqzPDFsgxsFbxn",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b49a187cc8fe78395e99acdb31267db77a3db094.png",
+    "name": "الدوري الليبي"
+  },
+  {
+    "id": "ptz5qD33Ng5azzZwwqt4",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/6338091f78192759dbf36fe417d74be262a347cc.png",
+    "name": "دوري البطولة الإنجليزية"
+  },
+  {
+    "id": "qI8VJtiguBBx4YIGjjTd",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/1ee1efdd4bb3c4532ea7678d2fd3a76882d05edf.png",
+    "name": "كأس ألمانيا"
+  },
+  {
+    "id": "sTe7HSGZTtDt5GUDs6YG",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/6f545974898773663df3009c7278dc3cea8b8bd1.png",
+    "name": "دوري أبطال أوروبا"
+  },
+  {
+    "id": "t5cFleSnUtBjRg499HEE",
+    "name": "كأس قطر",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/fce083769406bc079c156b801cc2a84c3c613749.png"
+  },
+  {
+    "id": "tEhC5QP2toFUs2jyQf0G",
+    "name": "كأس الكونكاكاف أمريكا الوسطى",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a19e4d83904a8767a10861a47db507ff78bd79e8.png"
+  },
+  {
+    "id": "u4IgfF99PpwPNxyDH1Nl",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/254e1d00f42df2682cf7d005a6eae8086549f45c.png",
+    "name": "الدوري الفرنسي"
+  },
+  {
+    "id": "vOyGtLwl1YSifVHGGLeV",
+    "name": "الدوري السوري الممتاز",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/c203990adb7a0a5988c4ba47ed3bc3479df1fc32.png"
+  },
+  {
+    "id": "vX1fBxf35E1b63RtE4SV",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/f86f519df2ec98579ba9f649587ad998e578bbfc.png",
+    "name": "كوبا ليبرتادوريس"
+  },
+  {
+    "id": "wEavwlBwzMkJ2D7Bed8s",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/32009a721dd3f44234fdde47abcc43a23f5295b9.png",
+    "name": "الدوري العراقي"
+  },
+  {
+    "id": "wVY8lauynim4zRBuwgEO",
+    "name": "كأس الرابطة المصرية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/f42fd2afc65466ad9ee9f9b6e91035f0ff8ad965.png"
+  },
+  {
+    "id": "xGwmWndLkYFuDksB1lDb",
+    "name": "الدوري القطري",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/2e6382cfc40e03cbf9c9c8851482de15ae5d62de.png"
+  },
+  {
+    "id": "zSF3SiNBOXFhIGjaJtYH",
+    "name": "الدوري الإنجليزي الممتاز",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b87f6ebf1cf6a89038ed35aa119405e27a0a9d8d.png"
+  },
+  {
+    "id": "zbEitpGlvSE5EevmWGmS",
+    "name": "كأس الاتحاد الإنجليزي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/e7da1af0838038f3198aeb06e9581d05fcc5194d.png"
+  },
+  {
+    "id": "0hhZShNOFcffZVtwTHFb",
+    "name": "تصفيات كأس العالم أوروبا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/081fa557d2911fb75c32668a2031290c638e15fd.png"
+  },
+  {
+    "id": "2BlbS1rqps13mFFLJ0Om",
+    "name": "دوري الأمم الأوروبية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a5a658f843e1a3d41311145e46075154343056bf.png"
+  },
+  {
+    "id": "6ZnCDEOcZjk5awJZO4m4",
+    "name": "الملحق العالمي لكأس العالم",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/0ee35caf7d4a96a7c63a03092b95da9fe71700f5.png"
+  },
+  {
+    "id": "KxB4NJyhiLdraUXAwhi4",
+    "name": "تصفيات كأس آسيا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/5b59375dac6ac68a00aa5982ecc8b26774547e2d.png"
+  },
+  {
+    "id": "IH9njL7huJr8wtL5edPT",
+    "name": "وديات منتخبات",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b711b59a42bc2b1276b66f9150b2382e306c31aa.png"
+  },
+  {
+    "id": "MPZYcTXKNmI8iA8VGCYy",
+    "name": "درع الاتحاد الإنجليزي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/78a6eedcab2ac9f1084f9ff3caf0b737da397cd5.png"
+  },
+  {
+    "id": "9o78LOSj5NfhxNobgp6q",
+    "name": "كأس ملك إسبانيا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/4a421ae77b075055a95d47c72d9b83dcecb0c2fa.png"
+  },
+  {
+    "id": "q4veY6RfBt89ubkWcQE8",
+    "name": "كأس السوبر الإسباني",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/9cceb3b00485a6b74b066c7281deea579d516c4c.png"
+  },
+  {
+    "id": "Twi6m9OH4X34a7DHbldz",
+    "name": "كأس السوبر الإيطالي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a213bcdcb1699cb7d9d3f82a6123a177ee55a140.png"
+  },
+  {
+    "id": "FMxB2NXd72QV6YCE90yK",
+    "name": "كأس السوبر الألماني",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/1a1d59791b6f65937671cf855411b610ad9bc651.png"
+  },
+  {
+    "id": "fBxtc62cCGpflolBNEll",
+    "name": "الدوري الإسباني الدرجة الثانية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/4e05f55471fa5266e183f0115433d0f59f55a3b6.png"
+  },
+  {
+    "id": "k1h806Jdyrn3HB5ENCiA",
+    "name": "كأس السوبر الفرنسي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/d12c5b8d0ce5ff8a6d2d7ce3a6f6338c886bf133.png"
+  },
+  {
+    "id": "6GtA0SHQoFjF2SzjrokG",
+    "name": "كأس أمم أفريقيا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/81a648177cf38162e239410a3748342fa6223106.png"
+  },
+  {
+    "id": "VWmjuYnd49epUq8gGQN7",
+    "name": "كأس السوبر الأفريقي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/99fc05bff9c7ce2ec48e8d23e6672bdf42c7154c.png"
+  },
+  {
+    "id": "g0CM8LaTvug1NcaBfbiQ",
+    "name": "كأس السوبر الأوروبي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/c9d0059a1737e30e895b5c6ee38a6bac2e284da2.png"
+  },
+  {
+    "id": "5TNw8jM2NH8n3WWcz7Gt",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/0c9d65cf77de38d455d43b134b517519861ee062.png",
+    "name": "الدوري الألماني الدرجة الثانية"
+  },
+  {
+    "id": "8yMF0A65AsBHFEcWNs4Y",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/85183297e61d4b254c6253e19bb5232d080901ef.png",
+    "name": "الدوري البولندي الممتاز"
+  },
+  {
+    "id": "9c6QfQvLZpNUCVCytknH",
+    "name": "الدوري الإيطالي الدرجة الثانية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/742810f705999d3127b8911abaa97346089bb2a9.png"
+  },
+  {
+    "id": "BK2f8J3oZfc2HxNnhpbI",
+    "name": "الدوري الفرنسي الدرجة الثانية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a62ab746a05bac8c42c56536a1b9904aced8cd21.png"
+  },
+  {
+    "id": "2L5McWdsNkYC1Tqgm8QQ",
+    "name": "الدوري النمساوي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/e34326c5360f79504de67d553c6f91b81bce3bb5.png"
+  },
+  {
+    "id": "cpH3SwzNk9A5fuVh6Yrd",
+    "name": "كأس البرتغال",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a52b0f2cd4d53d02d64698c68bfb46b17f486215.png"
+  },
+  {
+    "id": "VbEgcnecH0ScPqcxo1I8",
+    "name": "الدوري اليوناني",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/d79fea2fb8981e81e8786e726ee0dad199d74ee5.png"
+  },
+  {
+    "id": "3rf9QTtt3NyZtZKGQEC8",
+    "name": "الدوري النرويجي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/9961a4b79cca81457b40c5f2bf2c2b1ec07daabd.png"
+  },
+  {
+    "id": "MjG7YrM9ZZlZAkTQnHOS",
+    "name": "الدوري الدنماركي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/8aec134864f6acdc7d7a4ff7dd8b583920b49c9f.png"
+  },
+  {
+    "id": "qlWoJlOS90s2DtrKHu4A",
+    "name": "الدوري الصربي الممتاز",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/eca288cbab876a7a407ec0041293b18f248a94e4.png"
+  },
+  {
+    "id": "HG2LAEorBvSQHu8P73AZ",
+    "name": "الدوري السويدي الممتاز",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/14e5360a4161cdd1922da9c0a4d2f9866c189f90.png"
+  },
+  {
+    "id": "SjHLH2jN6TRVZe7rYzno",
+    "name": "الدوري الروسي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a55eeb6bf0fe970c499785cf4ab5ef35a0198f07.png"
+  },
+  {
+    "id": "UhiVxFJhOJcRHv7UbZjs",
+    "name": "الدوري الروماني",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/821d29e69b771bb42e5fc28f2272d941e7816cf2.png"
+  },
+  {
+    "id": "pnTjzPCLshTaEMNqzEgG",
+    "name": "دوري البوسنة والهرسك الممتاز",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/f15514ff84ab6e15afb50e93e0d9bc3822dcb95c.png"
+  },
+  {
+    "id": "kXsAc1iLQgbnrwDq7aj2",
+    "name": "الدوري الكرواتي الممتاز",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/0d6004437943ad55f40cabe01367afcb6907db4f.png"
+  },
+  {
+    "id": "mfaZ6sZO7D9asRE8UXXd",
+    "name": "الدوري السلوفيني",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/65f7cc5f456f9ce8dec48f8427d172e9c9d77176.png"
+  },
+  {
+    "id": "86d6SEoYuBUgl5fOkr7B",
+    "name": "الدوري المجري الممتاز",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/4cab7e09690095906b877a4081235016c00dee91.png"
+  },
+  {
+    "id": "wWYpbmlK6FbuOZyRB3c3",
+    "name": "دوري أذربيجان الممتاز",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/327afbf53d4b50069c2bce0f7e94e5ec2f57d691.png"
+  },
+  {
+    "id": "aPOUNTpEnWyatuV0aOKX",
+    "name": "كأس هولندا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/2676ea094c31d51a2abc1679211f846b84d397dd.png"
+  },
+  {
+    "id": "29kxR7UVEcwtYD1IS0N9",
+    "name": "كأس تركيا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/75ffb8e17b8581fa7b90136c63cd752d130973a3.png"
+  },
+  {
+    "id": "mPeZStzbgi9EnPXmv7qO",
+    "name": "كأس الأردن",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b3008e586457bdd2a06f888770d4911bfbf6becb.png"
+  },
+  {
+    "id": "EsZYe5jd56BUYCmcTvIP",
+    "name": "دوري أبطال الخليج",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/46931f9ee6dab6caacc3c9be22ee53b18e460656.png"
+  },
+  {
+    "id": "jKyTTlzG2p2EhmmBYJ3M",
+    "name": "الدوري الإسباني لكرة السلة",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/e8c0d736125150e5e7bf59221dd55405e40e4671.png"
+  },
+  {
+    "id": "XEbsbcYOGl5kQRtzIbNx",
+    "name": "الدوري الإسباني لكرة اليد",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/139d57e7d9cba3aecd04b35e645a864b5d9f1267.png"
+  },
+  {
+    "id": "tDMtlmVhKYTCukAfn9Si",
+    "name": "دوري أبطال أوروبا للكرة الطائرة",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/60584afa16ff8a46b7ef7917d7c666a8363bab0d.png"
+  },
+  {
+    "id": "OmHrT4syFixKG1rho6qt",
+    "name": "دوري أبطال اوروبا لكرة اليد",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b5c26a9f8ba27c581ee73c2d34ef54d7030673d5.png"
+  },
+  {
+    "id": "t7ufAJiJeuy939TKdmQd",
+    "name": "كأس الجزائر",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/d10032a00402c5d449039c31a4e2873290b385e0.png"
+  },
+  {
+    "id": "YxdjKTS8HeUQcgSiOzlq",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a3781a60d64e0167feac499806fe5d895bfbd9e2.png",
+    "name": "كأس ولي العهد الكويتي"
+  },
+  {
+    "id": "13jkqXrvjcNFHrBcZqHt",
+    "name": "كأس ليبيا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b4e006d830db857da01c7a05e1cb3aba14672555.png"
+  },
+  {
+    "id": "cJqDfKrBTbIyMZsO8bLw",
+    "name": "الدوري الفرنسي تفادي الهبوط",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/1ab162876a9f3ec02d16e2defaf8a22faf13aee8.png"
+  },
+  {
+    "id": "AxDYJVXDke1UuSVCqgpR",
+    "name": "كأس أمم أفريقيا للناشئين تحت 17 سنة",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/81cac311732d1d0e2a28f0bb0ae6e039f9079cde.png"
+  },
+  {
+    "id": "XT84zwgDJp92896QPbQi",
+    "name": "دورة تولون الدولية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/6ff5ee6479a6be29e6744ed1e5acfe3d5dcdaf51.png"
+  },
+  {
+    "id": "hig90mQnOIQVy2r8k3sd",
+    "name": "الدوري اليمني",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/f305c8a8a4327200aed15adaa703466ce49b7828.png"
+  },
+  {
+    "id": "zlK2d04nySsXGa6Xjh2T",
+    "name": "مباراة ودية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/4962fd5e1d8ef4106bc18162f0cc0300664a6ca9.png"
+  },
+  {
+    "id": "KoHyE0iarojzvUumf1BC",
+    "name": "كأس السوبر البلجيكي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/c026101504f2b4a06a9acea2e475f4acb66067ae.png"
+  },
+  {
+    "id": "ik4U2uiYAGUwPioL4Ir5",
+    "name": "كأس السوبر الهولندي درع يوهان كرويف",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/ad9f677f75a8b61d8794d23e19b1cc93cbd692e5.png"
+  },
+  {
+    "id": "qAM3IEvKFoCgFCBoQ8KL",
+    "name": "كأس السوبر البرتغالي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/aa23b510e88874dc8af9196dbd21407ecb9f52d5.png"
+  },
+  {
+    "id": "9fxoRRmsoxE7r6om1oAu",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/0238f7076e46328ae2479155f3c8d4ba2faa1134.png",
+    "name": "كأس الدوريات"
+  },
+  {
+    "id": "nukcuXXYiN6HHMyf2poc",
+    "name": "الدوري المكسيكي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/014d78a8e784ca862fe2ff6bf176085cc0dc3411.png"
+  },
+  {
+    "id": "FGnASPEfaqA1IfVtjaGo",
+    "name": "كأس أمم أفريقيا للسيدات",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/40f0afe23c318211cc91bcf1d477d213ca3cfd35.png"
+  },
+  {
+    "id": "tjQQxIqhbcXQBk4IGVfu",
+    "name": "دوري أبطال أوقيانوسيا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/f1ade313dc198012dd3c35c445f92f7d253f17fb.png"
+  },
+  {
+    "id": "UsxoivQn9EVpHbN2yR53",
+    "name": "كأس السوبر الأردني",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/06c3b5c962e8395a9c0bdc1c959b10986812a810.png"
+  },
+  {
+    "id": "zwcKc6hRiuJ1LsgpEqn3",
+    "name": "كأس الرابطة الإنجليزية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b4810d9f86d2cc577716c36189b0320ca5adb79d.png"
+  },
+  {
+    "id": "3n3ugQKGNvNOXlsVRJwe",
+    "name": "كأس القارات للأندية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/d927fa4d141cba07566e6f94454ee343312f6afe.png"
+  },
+  {
+    "id": "oGXdSzSZyvMCCmZf5F7R",
+    "name": "كأس الدوري الإسكتلندي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/427d6b3c61b94e30af8029f1a61f9d9d6f128b99.png"
+  },
+  {
+    "id": "8pMl2Nd2o0Net3ivElRI",
+    "name": "كوبا سودا أمريكانا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a6483b41b59c82159bfa6f0855ea1699fc8eae9e.png"
+  },
+  {
+    "id": "BMndu70NP1gXyq1xUEcS",
+    "name": "الدوري المصري - القسم الثاني",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b9e89a0e5e9cefb4ca52946f8971caaf429b7257.png"
+  },
+  {
+    "id": "j4Z6jzNhNQxHVCDjwjN9",
+    "name": "دوري أبطال أفريقيا | الأدوار الإقصائية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/cea4fba5c21608a3e9e3f5a258df25a96d838782.png"
+  },
+  {
+    "id": "qkRsNzcaCTo5egCHmFpd",
+    "name": "كأس الكونفيدرالية | الأدوار الإقصائية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/e8e9d510a772fe9827891d3924b79bce6d9d8f23.png"
+  },
+  {
+    "id": "fL8ZhriT8ZfsTdbEmOKx",
+    "name": "آسيا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/ce3108764d909401b95f4c27bdb6494149b16236.png"
+  },
+  {
+    "id": "GnHtAtB8J5hM0blf1sNu",
+    "name": "إفريقيا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/4c39012c43120c7357aa113e8169c42468b17fa5.png"
+  },
+  {
+    "id": "EA5lGpvLJpTf1vCXorQ2",
+    "name": "أوروبا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/0104e38853d6da44c0a5d28406dc49cc74351c2f.png"
+  },
+  {
+    "id": "maNVZ2vBS2hfaQdQGgVJ",
+    "name": "أمريكا الشمالية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b429d32f9489cde487b0550138efe423250eb400.png"
+  },
+  {
+    "id": "2Bv54r9spY1SdFipXSN2",
+    "name": "أمريكا الجنوبية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/405b4f162821c735d598870f01922a4adf58d6e8.png"
+  },
+  {
+    "id": "OMAs2tyEJX3uk0tSvLIc",
+    "name": "أستراليا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/a24e2485d73f404f4fdabde86e5b8bcbc5304473.png"
+  },
+  {
+    "id": "48yOufdHu5Z8QDPCqx8E",
+    "name": "كأس الأبطال",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/08413e049ff7aa308edb46530946aa1be0a7675f.png"
+  },
+  {
+    "id": "5X8gSSZ8rplzXsTepsWG",
+    "name": "تصفيات كأس أمم أفريقيا",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/01eae9695284654e0c4abb4b213d56b45e7717c1.png"
+  },
+  {
+    "id": "GHCleNzCMArbVlOk7G35",
+    "name": "كأس مصرف أبوظبي الإسلامي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/9444fd1ce7c768ed204da6410005a59c81d1deaf.png"
+  },
+  {
+    "id": "aIg2CTt1mjqTqmpJn4ws",
+    "name": "كأس الجمهورية اليمنية",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/3ea69120a2bea40e51237381a01d1bf69651b79b.png"
+  },
+  {
+    "id": "7K21GPkarMBy4QAoWROV",
+    "name": "كأس نجوم قطر",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/60b4535be6c0727e7c45367e610780c4b54c7d6d.png"
+  },
+  {
+    "id": "4VVVti8gRMrkKc7yApse",
+    "name": "كأس الخليج العربي",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/b549ea327ac5fbaf513d69b4c18ed2e1339c9855.png"
+  },
+  {
+    "id": "QwGvx0nP6R5BWpwH3bgA",
+    "name": "كأس رئيس الدولة",
+    "logo": "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/8c3ddc785eaf62eb20f33ce9ca2773105bdf1774.png"
+  }
+]
