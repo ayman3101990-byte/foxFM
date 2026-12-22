@@ -43,6 +43,8 @@ jobs:
           ls "$SDK/build-tools" || true
 
       - name: Run Robolectric unit tests (SDK 23/28/33/36)
+        id: tests
+        continue-on-error: true
         run: |
           set -o pipefail
           gradle testDebugUnitTest --no-daemon --stacktrace 2>&1 | tee /tmp/gradle-test.log
@@ -65,6 +67,7 @@ jobs:
           retention-days: 14
 
       - name: Run Android Lint (debug)
+        id: lint
         continue-on-error: true
         run: |
           set -o pipefail
@@ -88,18 +91,24 @@ jobs:
           if-no-files-found: warn
           retention-days: 14
 
-      - name: Save failure logs to ci-logs branch
-        if: failure()
+      - name: Publish run logs to ci-logs branch
+        if: always()
         run: |
           set +e
           mkdir -p ci-logs
-          tail -c 60000 /tmp/gradle-test.log > ci-logs/last-test-failure.txt 2>/dev/null
-          tail -c 20000 /tmp/gradle-lint.log > ci-logs/last-lint-failure.txt 2>/dev/null
+          tail -c 120000 /tmp/gradle-test.log > ci-logs/last-test-failure.txt 2>/dev/null
+          tail -c 40000 /tmp/gradle-lint.log > ci-logs/last-lint-failure.txt 2>/dev/null
           cp /tmp/test-summary.txt ci-logs/last-test-summary.txt 2>/dev/null
           cp /tmp/lint-summary.txt ci-logs/last-lint-summary.txt 2>/dev/null
           git config user.name ci-bot
           git config user.email ci-bot@users.noreply.github.com
           git checkout -B ci-logs
           git add -f ci-logs/*
-          git commit -m "ci: last failure logs" || true
+          git commit -m "ci: last test/lint run logs" || true
           git push -f origin ci-logs || true
+
+      - name: Fail if tests or lint failed
+        if: steps.tests.outcome != 'success' || steps.lint.outcome != 'success'
+        run: |
+          echo "tests=${{ steps.tests.outcome }} lint=${{ steps.lint.outcome }}"
+          exit 1
