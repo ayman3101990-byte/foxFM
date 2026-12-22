@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract Sat Air paths
+      - name: Analyze URLs
         run: |
           python3 - <<'PY'
           import os, re, collections
@@ -24,36 +24,47 @@ jobs:
               for f in fs:
                   if f.lower().endswith(exts):
                       files.append(os.path.join(root, f))
-          print('files', len(files))
           url_re = re.compile(r'https?://[^"\'\s<>)]+')
-          hosts = collections.Counter()
-          r2 = set()
-          r2files = []
+          urls = collections.Counter()
+          r2ctx = []
+          pubctx = []
           for p in files:
               try:
                   t = open(p, encoding='utf-8', errors='ignore').read()
               except Exception:
                   continue
               for u in url_re.findall(t):
-                  parts = u.split('/')
-                  if len(parts) > 2:
-                      hosts[parts[2]] += 1
-                  if 'r2.dev' in u:
-                      r2.add(u)
-              if 'r2.dev' in t:
-                  r2files.append(p)
-          print('r2 files:', r2files[:20])
-          for h, c in hosts.most_common(20):
-              print(c, h)
-          paths = sorted({u.split('r2.dev/', 1)[1] for u in r2 if 'r2.dev/' in u})
+                  urls[u] += 1
+              for m in re.finditer('r2\\.dev', t):
+                  if len(r2ctx) < 5:
+                      r2ctx.append(p + ' :: ' + t[max(0, m.start()-160):m.end()+120])
+              for m in re.finditer('pub-', t):
+                  if len(pubctx) < 5:
+                      pubctx.append(p + ' :: ' + t[max(0, m.start()-120):m.end()+120])
+          print('unique urls', len(urls))
+          pref = collections.Counter()
+          for u in urls:
+              parts = u.split('/')
+              pref['/'.join(parts[:6])] += 1
+          print('== prefixes ==')
+          for k, c in pref.most_common(15):
+              print(c, k)
+          print('== sample urls ==')
+          for u in list(urls)[:10]:
+              print(u)
+          print('== last urls ==')
+          for u in list(urls)[-5:]:
+              print(u)
+          print('== r2 contexts ==')
+          for c in r2ctx:
+              print(c)
+          print('== pub contexts ==')
+          for c in pubctx:
+              print(c)
+          paths = sorted({u.split('foxFM-updates@main/', 1)[1] for u in urls if 'foxFM-updates@main/' in u})
+          print('jsdelivr paths under foxFM-updates@main:', len(paths))
+          print('\n'.join(paths[:10]))
           open('sat-air-paths.txt', 'w').write('\n'.join(paths) + ('\n' if paths else ''))
-          print('paths', len(paths))
-          print('\n'.join(paths[:20]))
-          try:
-              ch = open('src/main/assets/satair_web/data/channels.json', encoding='utf-8', errors='ignore').read()
-              print('channels.json head:', ch[:600])
-          except Exception as e:
-              print('channels.json read error', e)
           PY
 
       - name: Upload artifact
