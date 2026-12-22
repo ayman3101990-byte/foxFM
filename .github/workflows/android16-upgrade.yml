@@ -1,0 +1,21 @@
+name: Android 16 upgrade (API 36)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Apply Android 16 / API 36 upgrade
+        run: |
+          python3 tools/android16_upgrade.py
+          git log --oneline -8
