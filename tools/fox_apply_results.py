@@ -51,7 +51,10 @@ def git(*args):
 
 git('config', 'user.email', 'bot@example.com')
 git('config', 'user.name', 'fox-bot')
-git('add', MAIN, PERF, WF, 'worker/foxfm-worker.js')
+adds = [MAIN, PERF, WF]
+if os.path.exists('worker/foxfm-worker.js'):
+    adds.append('worker/foxfm-worker.js')
+git('add', *adds)
 for f in ['.github/workflows/fox-probe.yml', 'tools/fox_probe.py', 'tools/probe_out.txt', 'tools/fox_apply_results.py', 'tools/fox-perf-block.txt', '.github/workflows/fox-apply-results.yml']:
     if os.path.exists(f):
         git('rm', '-q', f)
