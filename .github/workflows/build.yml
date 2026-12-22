@@ -20,10 +20,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Gradle 8.7
+      - name: Set up Gradle 8.11.1
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.7'
+          gradle-version: '8.11.1'
 
       - name: Show toolchain versions
         run: |
@@ -31,7 +31,7 @@ jobs:
           gradle --version
           echo "ANDROID_HOME=$ANDROID_HOME"
 
-      - name: Ensure Android SDK platform 34
+      - name: Ensure Android SDK platform 36
         run: |
           set -u
           SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
@@ -42,7 +42,7 @@ jobs:
           echo "sdkmanager: $SDKM"
           if [ -n "$SDKM" ]; then
             yes | "$SDKM" --licenses >/dev/null 2>&1 || true
-            "$SDKM" "platforms;android-34" "build-tools;34.0.0" > /tmp/sdkm.log 2>&1 || true
+            "$SDKM" "platforms;android-36" "build-tools;36.0.0" > /tmp/sdkm.log 2>&1 || true
             tail -n 5 /tmp/sdkm.log || true
           fi
           ls "$SDK/platforms" || true
@@ -109,15 +109,22 @@ jobs:
           ls -l build/outputs/apk/release || true
           if [ "${SIGNED:-no}" = "yes" ]; then NAME="FoxFM-1.6.16-test.apk"; else NAME="FoxFM-1.6.16-unsigned-test.apk"; fi
           cp "$APK" "dist/$NAME"
-          echo "APK_NAME=$NAME" >> "$GITHUB_ENV"
+          cp "$APK" "dist/FoxFM-1.6.16-android6.apk"
+          echo "APK_NAME=FoxFM-1.6.16-android6.apk" >> "$GITHUB_ENV"
           ls -l dist
           BT="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n1)"
           echo "--- aapt badging ---"
           "${BT}aapt" dump badging "dist/$NAME" | head -n 3 || true
+          echo "--- SDK levels (aapt) ---"
+          "${BT}aapt" dump badging "dist/FoxFM-1.6.16-android6.apk" | grep -E "^(package:|sdkVersion:|targetSdkVersion:)" || true
           echo "--- apksigner ---"
           if "${BT}apksigner" verify --print-certs "dist/$NAME"; then echo "SIGNATURE=valid"; else echo "SIGNATURE=missing-or-invalid"; fi
+          echo "--- 16KB page alignment (zipalign -P 16) ---"
+          "${BT}zipalign" -c -P 16 -v 4 "dist/FoxFM-1.6.16-android6.apk" | tail -n 5 || true
           sha256sum "dist/$NAME"
+          sha256sum "dist/FoxFM-1.6.16-android6.apk"
           du -h "dist/$NAME"
+          du -h "dist/FoxFM-1.6.16-android6.apk"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
