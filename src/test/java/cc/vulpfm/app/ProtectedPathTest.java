@@ -27,13 +27,13 @@ public final class ProtectedPathTest {
     }
 
     @Test public void shipsAllCatalogEntriesAndEachCanPrepareAnHttpsRequest() throws Exception {
-        for (int i = 0; i < 33; i++) {
+        for (int i = 0; i < 29; i++) {
             String path = FoxRouteCatalog.path(i);
             assertNotNull(path);
             assertEquals(path, FoxTokenPath.prepare(path, FIXTURE).getPath());
         }
         assertNull(FoxRouteCatalog.path(-1));
-        assertNull(FoxRouteCatalog.path(33));
+        assertNull(FoxRouteCatalog.path(29));
         assertEquals("https://rdo.vulpfm.cc/hls/5/playlist.m3u8?token=" + ENCODED,
                 FoxTokenPath.hlsUrl(PATH, "playlist.m3u8", FIXTURE).toExternalForm());
         assertEquals("https://rdo.vulpfm.cc/hls/5/segment_123.ts?token=" + ENCODED,

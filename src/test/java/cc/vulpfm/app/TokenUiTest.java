@@ -57,15 +57,19 @@ public final class TokenUiTest {
             View root = a.findViewById(android.R.id.content);
             assertNotNull(find(root, "تفعيل التوكن"));
             capture(root, "foxfm-15-home", 320, 640);
-            click(root, "روابط");
-            assertNull(find(root, "نسخ"));
-            assertNull(find(root, "حفظ"));
+            click(root, "ملفات");
+            assertNotNull(find(root, "صوتيات FoX FM فقط"));
+            click(root, "صوتيات FoX FM فقط");
+            click(root, "M3U");
+            AlertDialog lockedDialog = ShadowAlertDialog.getLatestAlertDialog();
+            assertNotNull("locked files must ask for the token", lockedDialog);
+            assertNotNull(find(lockedDialog.getWindow().getDecorView(), "ادخل توكنك"));
+            lockedDialog.dismiss();
+            ShadowLooper.idleMainLooper();
             click(root, "إذاعات");
             assertNotNull(find(root, "القرآن"));
-            click(root, "إذاعات أخرى");
-            assertNotNull(find(root, "العربية FM"));
             click(root, "الرئيسية");
-            click(root, "Fox FM Live 1");
+            click(root, "FoX FM Live 1");
             AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
             assertNotEquals(0, dialog.getWindow().getAttributes().flags & android.view.WindowManager.LayoutParams.FLAG_SECURE);
             View dialogView = dialog.getWindow().getDecorView();
@@ -81,24 +85,21 @@ public final class TokenUiTest {
             assertFalse(dialog.isShowing());
             assertNotNull(find(root, "اختر صوتية للاستماع"));
             // 1.5.02: a stored token plays at once without showing the token window
-            click(root, "Fox FM Live 1");
+            click(root, "FoX FM Live 1");
             assertFalse(ShadowAlertDialog.getLatestAlertDialog().isShowing());
-            click(root, "روابط");
-            assertNotNull(find(root, "FoxFM.m3u"));
-            assertNotNull(find(root, "FoxFM.CFG"));
-            assertNotNull(find(root, "FoxFM.txt"));
-            // the token-less public downloads section is gone in 1.5
-            assertNull(find(root, "FoXFM.m3u"));
-            assertNull(find(root, "FoXFM.CFG"));
-            assertNull(find(root, "تحميل"));
+            click(root, "ملفات");
+            assertNotNull(find(root, "صوتيات FoX FM فقط"));
+            assertNotNull(find(root, "M3U8"));
+            assertNotNull(find(root, "M3U"));
+            assertNotNull(find(root, "TXT"));
+            assertNotNull(find(root, "CFG"));
+            assertNotNull(find(root, "XML"));
+            assertNotNull(find(root, "JSON"));
             capture(root, "foxfm-17-links", 320, 640);
-            click(root, "نسخ");
-            ClipboardManager cm = a.getSystemService(ClipboardManager.class);
-            assertEquals("http://vulpfm.cc/live1?token=token%20%2B%261", cm.getPrimaryClip().getItemAt(0).getText().toString());
-            click(root, "حفظ");
+            click(root, "M3U");
             Intent pick = Shadows.shadowOf(a).getNextStartedActivityForResult().intent;
             assertEquals(Intent.ACTION_CREATE_DOCUMENT, pick.getAction());
-            assertEquals("FoxFM.m3u", pick.getStringExtra(Intent.EXTRA_TITLE));
+            assertEquals("FoXFM.m3u", pick.getStringExtra(Intent.EXTRA_TITLE));
             File out = File.createTempFile("foxfm-playlist", ".m3u");
             try {
                 a.onActivityResult(91, MainActivity.RESULT_OK, new Intent().setData(Uri.fromFile(out)));
@@ -112,19 +113,24 @@ public final class TokenUiTest {
             edit = edit(dialog.getWindow().getDecorView());
             save(dialog, edit, "token-2");
             assertFalse(dialog.isShowing());
-            click(root, "روابط");
-            click(root, "نسخ");
-            assertEquals("http://vulpfm.cc/live1?token=token-2", cm.getPrimaryClip().getItemAt(0).getText().toString());
+            click(root, "ملفات");
+            click(root, "M3U");
+            Intent pick2 = Shadows.shadowOf(a).getNextStartedActivityForResult().intent;
+            assertEquals("FoXFM.m3u", pick2.getStringExtra(Intent.EXTRA_TITLE));
+            a.onActivityResult(91, MainActivity.RESULT_CANCELED, new Intent());
             click(root, "الإعدادات");
-            click(root, "إزالة توكن Fox FM");
+            click(root, "إزالة توكن FoX FM");
             AlertDialog removal = ShadowAlertDialog.getLatestAlertDialog();
             assertNotNull(find(removal.getWindow().getDecorView(), Lang.t(a, "tokenRemoveNote")));
             removal.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
             ShadowLooper.idleMainLooper();
             assertNull(a.getSharedPreferences("fox", Context.MODE_PRIVATE).getString("token", null));
-            click(root, "روابط");
-            assertNull(find(root, "نسخ"));
-            assertNull(find(root, "حفظ"));
+            click(root, "ملفات");
+            click(root, "M3U");
+            AlertDialog lockedAgain = ShadowAlertDialog.getLatestAlertDialog();
+            assertNotNull(lockedAgain);
+            assertNotNull(find(lockedAgain.getWindow().getDecorView(), "ادخل توكنك"));
+            lockedAgain.dismiss();
         }
     }
 
@@ -142,7 +148,7 @@ public final class TokenUiTest {
         try (ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class)) {
             MainActivity a = controller.setup().get();
             View root = a.findViewById(android.R.id.content);
-            click(root, "Fox FM Live 2");
+            click(root, "FoX FM Live 2");
             AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
             View dv = dialog.getWindow().getDecorView();
             assertNotNull(find(dv, "ادخل توكنك"));
@@ -195,11 +201,11 @@ public final class TokenUiTest {
             View root = a.findViewById(android.R.id.content);
             assertNotNull(find(root, "اختر صوتية للاستماع"));
             // 1.5.02: stored token → pressing an audio never opens the token window
-            click(root, "Fox FM Live 1");
+            click(root, "FoX FM Live 1");
             assertNull(ShadowAlertDialog.getLatestAlertDialog());
             click(root, "الإعدادات");
             assertNotNull(find(root, "تغيير التوكن"));
-            assertNotNull(find(root, "٣٣ صوتية Fox FM"));
+            assertNotNull(find(root, "إزالة توكن FoX FM"));
             capture(root, "foxfm-17-settings-dark", 390, 740);
         }
     }
@@ -247,7 +253,7 @@ public final class TokenUiTest {
             View root = a.findViewById(android.R.id.content);
             assertNotNull(find(root, "الصوتيات المفضلة"));
             assertNull(find(root, "المحطات المتاحة"));
-            assertNotNull(find(root, "Fox FM 1"));
+            assertNotNull(find(root, "FoX FM 1"));
         }
     }
 
@@ -266,7 +272,7 @@ public final class TokenUiTest {
         try (ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class)) {
             MainActivity a = controller.setup().get();
             View root = a.findViewById(android.R.id.content);
-            click(root, "AnisFM");
+            click(root, "أنيس");
             assertNotNull(find(root, "الصوتيات المفضلة"));
             assertNotNull(find(root, "Anis Max 1"));
             click(root, "Anis Max 1");
@@ -293,9 +299,8 @@ public final class TokenUiTest {
             click(root, "Anis Max 1");
             assertFalse(ShadowAlertDialog.getLatestAlertDialog().isShowing());
             click(root, "الإعدادات");
-            assertNotNull(find(root, "توكن Fox FM"));
-            assertNotNull(find(root, "توكن Anis FM"));
-            assertNotNull(find(root, "54 صوتية Anis FM"));
+            assertNotNull(find(root, "FoX FM"));
+            assertNotNull(find(root, "Anis FM"));
             assertNotNull(find(root, "إزالة توكن Anis FM"));
         }
     }

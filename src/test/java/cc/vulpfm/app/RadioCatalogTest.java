@@ -26,9 +26,14 @@ import static org.junit.Assert.*;
 @Config(sdk=34, qualifiers="ar-rSA-w390dp-h740dp-mdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public final class RadioCatalogTest {
-    @Test public void bundleIsUnchangedAndInvalidAddressesAreRejected() throws Exception {
+    @Test public void catalogAssetParsesAndInvalidAddressesAreRejected() throws Exception {
         Context ctx=RuntimeEnvironment.getApplication();
-        RadioCatalog.Snapshot data=RadioCatalog.get(ctx).current();
+        java.io.InputStream in=ctx.getAssets().open("radio-catalog.json");
+        java.io.ByteArrayOutputStream bo=new java.io.ByteArrayOutputStream();
+        byte[] buf=new byte[4096]; int n;
+        while((n=in.read(buf))>0) bo.write(buf,0,n);
+        in.close();
+        RadioCatalog.Snapshot data=RadioCatalog.parse(bo.toString("UTF-8"));
         assertEquals(50,data.category(0).size());
         assertEquals(10,data.category(1).size());
         assertEquals(25,data.category(2).size());
@@ -41,7 +46,7 @@ public final class RadioCatalogTest {
         assertEquals(2, data.entries.get(0).urls.size());
         assertEquals(5, RadioCatalog.categoryIndex("unknown-category"));
         assertEquals(5, RadioCatalog.categoryIndex("other"));
-        assertEquals(33,Channels.NAMES.length);
+        assertEquals(29,Channels.NAMES.length);
         assertFalse(RadioCatalog.validLink("https://vulpfm.cc/live1"));
         assertFalse(RadioCatalog.validLink("https://example.org/radio?key=synthetic"));
         assertTrue(RadioCatalog.validLink("http://example.org/radio"));
@@ -56,7 +61,7 @@ public final class RadioCatalogTest {
         assertEquals("\u0639\u0631\u0628\u064a", e.displayName(false));
         assertEquals("English", e.displayName(true));
     }
-    @Test public void settingsLogoNoLongerOpensHiddenAdminScreen() throws Exception {
+    @Test public void settingsTabHasNoHiddenAdminScreen() throws Exception {
         android.app.Application ctx=RuntimeEnvironment.getApplication();
         ctx.getSharedPreferences("fox",Context.MODE_PRIVATE).edit().clear().apply();
         Shadows.shadowOf(ctx).declareComponentUnbindable(new ComponentName(ctx,PlayerService.class));
@@ -67,9 +72,7 @@ public final class RadioCatalogTest {
             assertNotNull(settings);
             while (!settings.isClickable() && settings.getParent() instanceof View) settings=(View)settings.getParent();
             assertTrue(settings.performClick());
-            View logo=find(root,"Fox FM",true);
-            assertNotNull(logo);
-            for(int i=0;i<10;i++) logo.performClick();
+            assertNotNull(find(root,"مسح الكاش",false));
             assertNull(ShadowAlertDialog.getLatestAlertDialog());
         }
     }

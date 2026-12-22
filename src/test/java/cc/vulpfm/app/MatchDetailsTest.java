@@ -3,6 +3,9 @@ package cc.vulpfm.app;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
 
 import java.util.List;
 
@@ -13,6 +16,8 @@ import static org.junit.Assert.*;
  * «تفاصيل المباراة» (MatchDetails.rows) = match facts; «القنوات الناقلة» = the channels list.
  * Tested on a match with three broadcasters.
  */
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 34)
 public final class MatchDetailsTest {
 
     private static MatchDetails.Labels labels(final boolean en) {

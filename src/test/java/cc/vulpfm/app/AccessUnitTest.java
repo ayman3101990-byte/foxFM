@@ -35,9 +35,9 @@ public final class AccessUnitTest {
     @Test public void everyShareableLinkCarriesTheEncodedToken() {
         String[] suffix = ("live1 live2 live3 live4 1 2 3 4 5 6 7 8 9 starzplay1 starzplay2 "
                 + "shasha1 shasha2 thmanyah1 thmanyah2 thmanyah3 shahid1 shahid2 "
-                + "alkass5 alkass6 alkass7 alkass8 xtra1 xtra2 xtra3 en1 en2 fr1 fr2").split(" ");
-        assertEquals(33, Channels.NAMES.length);
-        assertEquals(33, suffix.length);
+                + "alkass5 alkass6 alkass7 alkass8 xtra1 xtra2 xtra3").split(" ");
+        assertEquals(29, Channels.NAMES.length);
+        assertEquals(29, suffix.length);
         FoxAccess.Session s = new FoxAccess.Session("sample token+&");
         assertEquals("foxfm-protected:///channel-0", s.grant().playback(0));
         assertNull(s.grant().playback(-1));

@@ -51,8 +51,8 @@ public final class MultiSdkSmokeTest {
             View root = a.findViewById(android.R.id.content);
             assertNotNull(root);
             assertNotNull("home favorites header missing", find(root, "الصوتيات المفضلة"));
-            assertNotNull("first audio missing", find(root, "Fox FM Live 1"));
-            click(root, "Fox FM Live 1");
+            assertNotNull("first audio missing", find(root, "FoX FM Live 1"));
+            click(root, "FoX FM Live 1");
             AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
             assertNotNull("token dialog did not open", dialog);
             assertTrue(dialog.isShowing());

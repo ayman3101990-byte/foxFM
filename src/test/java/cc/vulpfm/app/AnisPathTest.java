@@ -7,9 +7,14 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
 import static org.junit.Assert.*;
 import static cc.vulpfm.app.AnisTokenPath.State.*;
 
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 34)
 public final class AnisPathTest {
     private static final String TOKEN = "H7K6+&";
 

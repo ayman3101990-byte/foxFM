@@ -2,10 +2,15 @@ package cc.vulpfm.app;
 
 import org.json.JSONObject;
 import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.robolectric.RobolectricTestRunner;
+import org.robolectric.annotation.Config;
 
 import static org.junit.Assert.*;
 
 /** 1.50: finished/live status and score from schedule.json result fields. */
+@RunWith(RobolectricTestRunner.class)
+@Config(sdk = 34)
 public final class MatchScoreTest {
 
     private static JSONObject m(String date, String time, String status, Integer home, Integer away) throws Exception {

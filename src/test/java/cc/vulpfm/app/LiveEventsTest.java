@@ -84,7 +84,7 @@ public final class LiveEventsTest {
     @Test public void scheduleMatchesAreIncludedDeduplicatedAndFiltered() throws Exception {
         TimeZone tz = TimeZone.getDefault();
         long now = 1_800_000_000_000L;
-        long start = now + 30L * 60_000L;
+        long start = now - 30L * 60_000L;
         String day = LiveEvents.localDate(start, tz);
         java.text.SimpleDateFormat hf = new java.text.SimpleDateFormat("HH:mm", java.util.Locale.US);
         hf.setTimeZone(tz);
@@ -93,12 +93,13 @@ public final class LiveEventsTest {
         JSONArray items = new JSONArray()
                 .put(epg("beIN SPORTS 2", "نيس ضد تولوز - كأس فرنسا - 2026", "كأس فرنسا", start, start + 7200000L, true))
                 .put(epg("beIN 1 French", "نيس ضد تولوز - كأس فرنسا - كرة القدم 2026 - 2027", "الرياضة العامة", start, start + 7200000L, true))
-                .put(epg("beIN XTRA 1", "لانيون ضد لومان - كأس فرنسا - 2026", "كأس فرنسا", start + 1000000L, start + 8200000L, true));
+                .put(epg("beIN XTRA 1", "لانيون ضد لومان - دوري ألمانيا - 2026", "الدوري الألماني", start + 1000000L, start + 8200000L, true))
+                .put(epg("beIN 2 French", "لانيون ضد لومان - دوري ألمانيا - 2026", "الدوري الألماني", start + 1000000L, start + 8200000L, true));
         JSONObject days = new JSONObject().put(day, new JSONObject().put("items", items));
         List<LiveEvents.Event> all = LiveEvents.forDay(days, sched, day, false, now, tz);
         assertEquals(2, all.size()); // schedule match (EPG duplicates dropped) + one EPG-only match
         assertTrue(all.get(0).fromSchedule);
-        // both French channels of the EPG-only match merged into one event
+        // both channels of the EPG-only match merged into one event
         boolean merged = false;
         for (LiveEvents.Event e : all) {
             if (e.title.contains("لانيون")) {
@@ -106,12 +107,12 @@ public final class LiveEventsTest {
             }
         }
         assertTrue("EPG channels of one event should merge", merged);
-        // «مباشر» filter: just the event airing now
+        // «مباشر» filter: both are airing now
         List<LiveEvents.Event> liveNow = LiveEvents.filter(all, "", true);
-        assertEquals(1, liveNow.size());
+        assertEquals(2, liveNow.size());
         assertTrue(liveNow.get(0).fromSchedule);
         // league filter
-        assertTrue(LiveEvents.filter(all, "francecup", false).size() == 2);
+        assertEquals(1, LiveEvents.filter(all, "francecup", false).size());
         assertTrue(LiveEvents.filter(all, "epl", false).isEmpty());
     }
 }

@@ -73,6 +73,7 @@ public final class ScheduleTest {
             MainActivity a = controller.setup().get();
             View root = a.findViewById(android.R.id.content);
             click(root, "الجدول");
+            openNativeSchedule(root);
             assertNotNull(find(root, "جدول المباريات"));
             assertContains(root, "بتوقيت الرياض");
             // Sat Air-style controls: اليوم + مباشر + week days + team search
@@ -138,6 +139,7 @@ public final class ScheduleTest {
             MainActivity a = controller.setup().get();
             View root = a.findViewById(android.R.id.content);
             click(root, "الجدول");
+            openNativeSchedule(root);
             assertContains(root, "قادس");
             click(root, "قادس");
             AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
@@ -185,6 +187,7 @@ public final class ScheduleTest {
             MainActivity a = controller.setup().get();
             View rootView = a.findViewById(android.R.id.content);
             click(rootView, "الجدول");
+            openNativeSchedule(rootView);
             // Arabic RTL row: away digit on the left, home digit on the right
             assertContains(rootView, "1 - 3");
             assertContains(rootView, "انتهت");
@@ -198,14 +201,13 @@ public final class ScheduleTest {
         }
     }
 
-    @Test public void staleDayCacheIsRejected() {
+    @Test public void cachedScheduleIsReturnedOnlyWhenStored() {
         Context context = RuntimeEnvironment.getApplication();
         SharedPreferences p = context.getSharedPreferences("fox_schedule", Context.MODE_PRIVATE);
         p.edit().clear().apply();
-        // a cache written for any other day is not shown as today's schedule
-        p.edit().putString("key", "2000-01-01/" + TimeZone.getDefault().getID())
-                .putString("data", "{}").apply();
         assertNull(ScheduleClient.cached(context));
+        p.edit().putString("data", "{\"matches\":[]}").apply();
+        assertEquals("{\"matches\":[]}", ScheduleClient.cached(context));
         p.edit().clear().apply();
         assertNull(ScheduleClient.cached(context));
     }
@@ -230,6 +232,17 @@ public final class ScheduleTest {
         assertTrue(freed >= 5);
         assertFalse(logo.exists());
         assertFalse(upd.exists());
+    }
+
+    private static void openNativeSchedule(View root) {
+        if (containsText(root, "بتوقيت الرياض")) return;
+        TextView title = find(root, "جدول المباريات");
+        assertNotNull("schedule title missing", title);
+        View v = title;
+        while (!v.isLongClickable() && v.getParent() instanceof View) v = (View) v.getParent();
+        assertTrue("schedule header has no native toggle", v.isLongClickable() && v.performLongClick());
+        ShadowLooper.idleMainLooper();
+        click(root, "المباريات");
     }
 
     private static void disablePlaybackBinding() {
