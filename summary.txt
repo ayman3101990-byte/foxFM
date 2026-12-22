@@ -1,0 +1,58 @@
+PER FILE COUNTS
+2418 src/main/assets/satair_web/data/channels.json
+2418 src/main/assets/satair_web/satair_web/data/channels.json
+1428 src/main/assets/satair_web/data/teams.json
+1428 src/main/assets/satair_web/satair_web/data/teams.json
+133 src/main/assets/satair_web/data/competitions.json
+133 src/main/assets/satair_web/satair_web/data/competitions.json
+74 src/main/assets/satair_web/data/rights.json
+74 src/main/assets/satair_web/satair_web/data/rights.json
+9 src/main/java/cc/vulpfm/app/ScheduleClient.java
+5 src/main/java/cc/vulpfm/app/LogoLoader.java
+4 src/main/java/cc/vulpfm/app/EpgClient.java
+2 src/main/assets/satair_web/satair_web/static/js/238.2a0965db.chunk.js
+2 src/main/assets/satair_web/static/js/238.2a0965db.chunk.js
+1 src/main/java/cc/vulpfm/app/RadioCatalog.java
+1 src/main/java/cc/vulpfm/app/UpdateChecker.java
+
+URL SHAPES IN CODE (non-data)
+2 https://pub-<HEX>.r2.dev
+2 https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/schedule.json
+1 https://pub-<HEX>.r2.dev/
+1 https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/<HEX>.bin
+1 https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg.json
+1 http://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg.json
+1 https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg-platforms.json
+1 http://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg-platforms.json
+1 https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/
+1 https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/
+1 https://fastly.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/
+1 https://gcore.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/
+1 https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/catalog.json
+1 https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/schedule.json
+1 http://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/schedule.json
+1 https://fastly.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/schedule.json
+1 https://gcore.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/schedule.json
+1 https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/latest.json
+
+CONTEXTS (first 70)
+src/main/assets/satair_web/satair_web/static/js/238.2a0965db.chunk.js :: w new Error("R2 upload failed: "+f.status);return"".concat("https://pub-01ffc6064b9b435aa726a53a561a6f53.r2.dev","/").concat(t)},It=function(e,t){let a
+src/main/assets/satair_web/satair_web/static/js/238.2a0965db.chunk.js :: n e;const t=e.match(/\/upload\/(?:v\d+\/)?(.+)$/);return t?"https://pub-01ffc6064b9b435aa726a53a561a6f53.r2.dev/".concat(t[1]):e})(t)),a=(e,a)=>{const s
+src/main/assets/satair_web/static/js/238.2a0965db.chunk.js :: w new Error("R2 upload failed: "+f.status);return"".concat("https://pub-01ffc6064b9b435aa726a53a561a6f53.r2.dev","/").concat(t)},It=function(e,t){let a
+src/main/assets/satair_web/static/js/238.2a0965db.chunk.js :: n e;const t=e.match(/\/upload\/(?:v\d+\/)?(.+)$/);return t?"https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/assets/afaa37c0f5ae1353c44e319ad7c68aa65f6272de.bin".concat(t[1]):e})(t)),a=(e,a)=>{const s
+src/main/java/cc/vulpfm/app/EpgClient.java :: ";\n\n    static final String GITHUB_GUIDE_URL =\n            "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg.json";\n    private static final String GITHU
+src/main/java/cc/vulpfm/app/EpgClient.java :: te static final String GITHUB_GUIDE_URL_HTTP =\n            "http://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg.json";\n    /** 1.5.60: guide for Shasha 1-2,
+src/main/java/cc/vulpfm/app/EpgClient.java ::     static final String GITHUB_PLATFORMS_URL =\n            "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg-platforms.json";\n    private static final String GITHU
+src/main/java/cc/vulpfm/app/EpgClient.java :: tatic final String GITHUB_PLATFORMS_URL_HTTP =\n            "http://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg-platforms.json";\n\n    // StarzPlay 1-2 via epgshare01 
+src/main/java/cc/vulpfm/app/LogoLoader.java ::  "https://" + gh.substring(7);\n            String prefix = "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/";\n            if (gh.startsWith(prefix)
+src/main/java/cc/vulpfm/app/LogoLoader.java ::  gh.substring(prefix.length());\n                out.add(0, "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/" + tail);\n                out.add(1, "h
+src/main/java/cc/vulpfm/app/LogoLoader.java :: v/foxFM-updates@main/" + tail);\n                out.add(1, "https://fastly.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/" + tail);\n                out.add(2, "h
+src/main/java/cc/vulpfm/app/LogoLoader.java :: v/foxFM-updates@main/" + tail);\n                out.add(2, "https://gcore.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/" + tail);\n            }\n        } catch
+src/main/java/cc/vulpfm/app/RadioCatalog.java :: \n     */\n    static final String CATALOG_URL =\n            "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/catalog.json";\n    private static final int LIMIT = 
+src/main/java/cc/vulpfm/app/ScheduleClient.java :: \n    static final String GITHUB_SCHEDULE_URL =\n            "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/schedule.json";\n    /** 1.47: fast CDN copy of the sa
+src/main/java/cc/vulpfm/app/ScheduleClient.java ::  */\n    static final String CDN_SCHEDULE_URL =\n            "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/schedule.json";\n    private static final String GITHU
+src/main/java/cc/vulpfm/app/ScheduleClient.java :: static final String GITHUB_SCHEDULE_URL_HTTP =\n            "http://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/schedule.json";\n\n    private static final String UA =
+src/main/java/cc/vulpfm/app/ScheduleClient.java ::         for (String mirror : new String[]{\n                "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/schedule.json",\n                "https://fastly.jsdel
+src/main/java/cc/vulpfm/app/ScheduleClient.java :: 993-dev/foxFM-updates@main/schedule.json",\n                "https://fastly.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/schedule.json",\n                "https://gcore.jsdeli
+src/main/java/cc/vulpfm/app/ScheduleClient.java :: 993-dev/foxFM-updates@main/schedule.json",\n                "https://gcore.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/schedule.json"}) {\n            String body = fetchSch
+src/main/java/cc/vulpfm/app/UpdateChecker.java :: lass UpdateChecker {\n\n    static final String RAW_LATEST = "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/latest.json";\n    static final String API_LATEST = 
