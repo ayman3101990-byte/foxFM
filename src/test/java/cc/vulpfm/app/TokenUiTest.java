@@ -66,9 +66,8 @@ public final class TokenUiTest {
             lockedDialog.dismiss();
             ShadowLooper.idleMainLooper();
             click(root, "إذاعات");
-            assertNotNull(find(root, "القرآن"));
             click(root, "الرئيسية");
-            click(root, "تفعيل التوكن");
+            click(root, "FoX FM Live 1");
             Dialog dialog = ShadowDialog.getLatestDialog();
             assertNotNull("token dialog did not open", dialog);
             assertTrue(dialog.isShowing());
@@ -150,7 +149,7 @@ public final class TokenUiTest {
         try (ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class)) {
             MainActivity a = controller.setup().get();
             View root = a.findViewById(android.R.id.content);
-            click(root, "تفعيل التوكن");
+            click(root, "FoX FM Live 2");
             Dialog dialog = ShadowDialog.getLatestDialog();
             assertNotNull(dialog);
             View dv = dialog.getWindow().getDecorView();

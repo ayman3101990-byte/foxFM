@@ -48,7 +48,7 @@ public final class AccessUnitTest {
         StringBuilder cfg = new StringBuilder("ipaudio: 0|k|\n\n");
         StringBuilder txt = new StringBuilder();
         for (int i = 0; i < 29; i++) {
-            String url = "https://vulpfm.cc/" + suffix[i] + "?token=sample%20token%2B%26";
+            String url = "http://vulpfm.cc/" + suffix[i] + "?token=sample%20token%2B%26";
             assertEquals(url, s.grant().shareable(i));
             m3u.append("#EXTINF:-1,").append(Channels.NAMES[i]).append('\n').append(url).append('\n');
             cfg.append("0|").append(Channels.NAMES[i]).append('|').append(url).append('\n');

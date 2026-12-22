@@ -54,7 +54,7 @@ public final class MultiSdkSmokeTest {
             assertNotNull(root);
             assertNotNull("home favorites header missing", find(root, "الصوتيات المفضلة"));
             assertNotNull("first audio missing", find(root, "FoX FM Live 1"));
-            click(root, "تفعيل التوكن");
+            click(root, "FoX FM Live 1");
             Dialog dialog = ShadowDialog.getLatestDialog();
             assertNotNull("token dialog did not open", dialog);
             assertTrue(dialog.isShowing());
