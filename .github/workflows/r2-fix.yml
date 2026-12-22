@@ -73,7 +73,7 @@ jobs:
           {
             "versionCode": 132,
             "versionName": "1.5.73",
-            "apk": "https://github.com/aymana1993-dev/foxFM-updates/releases/download/v1.5.73/FoxFM-1.5.73.apk",
+            "apk": "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/latest.apk",
             "size": 2818931,
             "sha256": "a07e9ac0d8f68b81f8aa732d24919dd662d1e1ca45bb6ad8b9a1eae4776d33f9",
             "notes": "Fox FM 1.5.73: إزالة سطر مصدر EPG من الواجهة، وشعارات القنوات الحقيقية في بطاقات دليل EPG."
