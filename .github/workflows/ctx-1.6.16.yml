@@ -1,0 +1,56 @@
+name: Context 1.6.16
+
+on:
+  push:
+    branches:
+      - w-1.6.16
+
+permissions:
+  contents: write
+
+jobs:
+  ctx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Dump contexts
+        run: |
+          python3 - <<'PY'
+          files = [
+              'src/main/java/cc/vulpfm/app/UpdateChecker.java',
+              'src/main/java/cc/vulpfm/app/ScheduleClient.java',
+              'src/main/java/cc/vulpfm/app/EpgClient.java',
+              'src/main/java/cc/vulpfm/app/LogoLoader.java',
+              'src/main/java/cc/vulpfm/app/RadioCatalog.java',
+          ]
+          keys = ['http', 'raw.githubusercontent', 'jsdelivr', 'r2.dev', 'GITHUB', 'CDN_', 'CATALOG_URL', 'RAW_LATEST', 'API_LATEST', 'mirror', 'fallback', 'r2']
+          out = []
+          for p in files:
+              try:
+                  lines = open(p, encoding='utf-8', errors='ignore').read().split('\n')
+              except Exception as e:
+                  out.append('MISSING ' + p)
+                  continue
+              out.append('### ' + p)
+              for i, ln in enumerate(lines):
+                  low = ln.lower()
+                  if any(k.lower() in low for k in keys):
+                      s = ln.strip()
+                      if s.startswith('import ') or s.startswith('*') or s.startswith('//'):
+                          continue
+                      out.append(str(i+1) + ': ' + s[:220])
+          msg = '\n'.join(out)
+          open('ctx.txt', 'w').write(msg + '\n')
+          print('CTX CHARS', len(msg), 'LINES', len(out))
+          PY
+
+      - name: Commit as message
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "github-actions"
+          git rm -q .github/workflows/ctx-1.6.16.yml summary.txt scan-1.6.16.txt ctx.txt 2>/dev/null || true
+          MSG="$(cat ctx.txt)"
+          git add -A
+          git commit -m "Context dump" -m "$MSG" -m "[skip ci]"
+          git push
