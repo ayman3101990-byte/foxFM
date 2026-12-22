@@ -12,125 +12,64 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Scan2
+      - name: Scan3
         run: |
           python3 - <<'PYEOF'
-          import os, re, json
-          skip_dirs={'.git','logo_cache','build','.gradle'}
-          exts_skip={'.png','.jpg','.jpeg','.webp','.gif','.apk','.keystore','.jar','.gz','.zip','.ttf','.woff','.woff2'}
-          def walk(base='.'):
-              for dp,dn,fn in os.walk(base):
-                  dn[:]=[d for d in dn if d not in skip_dirs]
-                  for f in fn:
-                      p=os.path.join(dp,f).replace('\\','/')
-                      if p.startswith('./'): p=p[2:]
-                      if p=='src.tar.gz' or p.startswith('.github/'): continue
-                      if os.path.splitext(f)[1].lower() in exts_skip: continue
-                      if os.path.getsize(p)>2500000: continue
-                      yield p
-          def rd(p):
-              try: return open(p,'r',encoding='utf-8',errors='replace').read()
-              except: return ''
-          files=list(walk())
-          print('=== 1. mega plain ===')
-          for p in files:
-              t=rd(p)
-              for m in list(re.finditer(r'mega', t, re.I))[:8]:
-                  print('HIT',p,m.start(), repr(t[max(0,m.start()-80):m.end()+120])[:300])
-          print('=== 2. share in satair_web html/js (context) ===')
-          for p in files:
-              if 'satair_web' not in p: continue
-              if not (p.endswith('.html') or p.endswith('.js') or p.endswith('.json')): continue
-              t=rd(p)
-              ms=list(re.finditer(r'share', t, re.I))
-              if ms:
-                  print('FILE',p,'n',len(ms))
-                  for m in ms[:6]:
-                      print('  SHARE',m.start(), repr(t[max(0,m.start()-90):m.end()+110])[:300])
-          print('=== 3. Arabic type words raw/escaped ===')
-          pats=['النوع','نوع القناة','مشفر','مشفّر', r'\\u0627\\u0644\\u0646\\u0648\\u0639', r'\\u0645\\u0634\\u0641\\u0631', r'Mega\\u0020Share', r'Mega%20Share']
-          for p in files:
-              t=rd(p)
-              for pat in pats:
-                  for m in list(re.finditer(pat, t))[:4]:
-                      print('ARHIT',p,repr(pat),m.start(), repr(t[max(0,m.start()-100):m.end()+140])[:320])
-          print('=== 4. MainActivity 3330-3460 ===')
+          import re
+          def rd(p): return open(p,'r',encoding='utf-8',errors='replace').read()
           jp='src/main/java/cc/vulpfm/app/MainActivity.java'
           lines=rd(jp).splitlines()
-          for i in range(3329,min(3460,len(lines))):
-              print(str(i+1)+': '+lines[i])
-          print('=== 4b. MainActivity lines with satair/theme ===')
+          print('=== token dialog funcs ===')
           for i,l in enumerate(lines,1):
-              if re.search(r'satair|Satair|theme', l) and not re.search(r'anis|Anis', l):
-                  print(str(i)+': '+l.strip()[:240])
-          print('=== 4c. showTokenDialogUnsafe ===')
+              if 'showTokenDialog' in l or 'TokenUi' in l and False:
+                  print('CALL',str(i)+': '+l.strip()[:220])
           start=None
           for i,l in enumerate(lines):
-              if 'showTokenDialogUnsafe' in l: start=i; break
+              if 'void showTokenDialogUnsafe' in l: start=i; break
           if start is not None:
-              for i in range(max(0,start-5), min(len(lines), start+170)):
-                  print(str(i+1)+': '+lines[i])
-          print('=== 5. index.html ===')
+              depth=0; started=False
+              for i in range(start, min(len(lines), start+260)):
+                  line=lines[i]
+                  print(str(i+1)+': '+line)
+                  depth+=line.count('{')-line.count('}')
+                  if '{' in line: started=True
+                  if started and depth<=0: break
+          else: print('NOT FOUND showTokenDialogUnsafe')
+          print('=== MainActivity 3407-3470 ===')
+          for i in range(3406,min(3470,len(lines))): print(str(i+1)+': '+lines[i])
+          print('=== index.html ===')
           print(rd('src/main/assets/satair_web/index.html'))
-          print('=== 5b. asset-manifest ===')
-          print(rd('src/main/assets/satair_web/asset-manifest.json')[:1200])
-          print('=== 5c. LVS.html head ===')
-          lvs=rd('src/main/assets/satair_web/LVS.html')
-          print(lvs[:2500])
-          print('--- LVS script srcs:')
-          for m in re.finditer(r'<script[^>]*src="([^"]+)"', lvs): print('  SRC',m.group(1))
-          print('--- LVS inline script excerpts ---')
-          cnt=0
-          for i,l in enumerate(lvs.splitlines(),1):
-              if re.search(r'theme|dark|localStorage|mega|مشفر|channelType|channel-type|modal|النوع', l, re.I):
-                  print(str(i)+': '+l.strip()[:260]); cnt+=1
-                  if cnt>80: print('...more'); break
-          print('=== 6. CSS dark/theme contexts ===')
+          print('=== manifest ===')
+          print(rd('src/main/assets/satair_web/asset-manifest.json'))
+          print('=== CSS ===')
           css=rd('src/main/assets/satair_web/static/css/main.846da518.css')
-          print('CSS head:', css[:1200])
-          print('dark count', len(re.findall(r'dark', css, re.I)))
-          for m in list(re.finditer(r'\.dark\b', css))[:30]:
-              print('  DARK@',m.start(), css[max(0,m.start()-60):m.start()+120].replace('\n',' ')[:240])
-          print('theme count', css.lower().count('theme'))
-          print('body/html rules:')
-          for m in re.finditer(r'(^|\})\s*(html|body)[^{]*\{[^}]*\}', css):
-              print('  RULE',m.group(0)[:300])
-          print('SELECTORS with key colors:')
-          for hx in ['#0f172a','#030712','#111827','#1e293b','#1d4ed8','#3b82f6']:
-              for m in list(re.finditer(re.escape(hx), css))[:4]:
+          print('HEAD>', css[:1600])
+          print('dark_n', len(re.findall(r'dark',css,re.I)))
+          for m in list(re.finditer(r'\.dark\b', css))[:20]:
+              print('DARK>', css[max(0,m.start()-80):m.start()+160].replace('\n',' ')[:240])
+          for m in re.finditer(r'(html|body)[^{}]{0,60}\{[^{}]{0,400}\}', css):
+              print('BASERULE>', m.group(0)[:320])
+          for hx in ['#0f172a','#030712','#111827','#1e293b','#1d4ed8','#3b82f6','#ef4444','#22c55e']:
+              for m in list(re.finditer(re.escape(hx), css))[:3]:
                   s=css.rfind('}',0,m.start())+1
                   e=css.find('}',m.end())
-                  print('  HX',hx,'>>',css[s:e+1][:260].replace('\n',' '))
-          print('=== 7. main.js theme contexts ===')
+                  print('COLOR',hx,'>>',css[s:e+1][:220].replace('\n',' '))
+          print('=== JS theme ===')
           js=rd('src/main/assets/satair_web/static/js/main.8230c3b6.js')
-          for m in list(re.finditer(r'theme', js))[:25]:
-              print('  JSTHEME',m.start(), repr(js[max(0,m.start()-120):m.end()+160])[:340])
-          print('=== 7b. 238 chunk contexts ===')
+          for m in list(re.finditer(r'theme', js))[:15]:
+              print('JSTHEME>', js[max(0,m.start()-140):m.end()+180][:360])
+          print('=== LVS theme ===')
+          lvs=rd('src/main/assets/satair_web/LVS.html')
+          for i,l in enumerate(lvs.splitlines(),1):
+              if re.search(r'theme|localStorage|dark', l, re.I):
+                  print('LVS',str(i)+': '+l.strip()[:240])
+          print('=== main.js encryption/String contexts count ===')
+          for pat in [r'encryption', r'Mega', r'\\u0645\\u0634\\u0641\\u0631 \(', r'text-gray-400 text-xs']:
+              print('PAT',pat,'count',len(re.findall(pat,js)))
+              for m in list(re.finditer(pat,js))[:6]:
+                  print('   >>', js[max(0,m.start()-160):m.end()+200][:420])
+          print('=== 238 chunk type detail ===')
           js2=rd('src/main/assets/satair_web/static/js/238.2a0965db.chunk.js')
-          for m in list(re.finditer(r'#[0-9a-fA-F]{6}|theme|localStorage', js2))[:20]:
-              print('  C238',m.start(), repr(js2[max(0,m.start()-100):m.end()+120])[:280])
-          print('=== 8. settings.json ===')
-          try:
-              s=json.loads(rd('src/main/assets/satair_web/data/settings.json'))
-              print('type',type(s))
-              if isinstance(s,dict):
-                  print('keys', list(s.keys())[:60])
-                  for k in list(s.keys())[:30]:
-                      v=s[k]
-                      print(' ',k,':',json.dumps(v,ensure_ascii=False)[:200])
-              elif isinstance(s,list):
-                  print('len',len(s),'first',json.dumps(s[:3],ensure_ascii=False)[:400])
-          except Exception as e: print('ERR',e)
-          print('=== 9. version.json ===')
-          print(rd('src/main/assets/satair_web/data/version.json'))
-          print('=== 10. channels.json sample ===')
-          try:
-              ch=json.loads(rd('src/main/assets/satair_web/data/channels.json'))
-              print('type',type(ch),'len',len(ch) if isinstance(ch,(list,dict)) else '?')
-              if isinstance(ch,list):
-                  print('first',json.dumps(ch[0],ensure_ascii=False)[:500])
-              else:
-                  ks=list(ch.keys())[:10]; print('keys',ks)
-                  for k in ks[:2]: print(' ',k, json.dumps(ch[k],ensure_ascii=False)[:500])
-          except Exception as e: print('ERR',e)
+          for m in list(re.finditer('encryption', js2))[:6]:
+              print('  238>', js2[max(0,m.start()-160):m.end()+200][:420])
           PYEOF
