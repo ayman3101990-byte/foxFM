@@ -1,0 +1,102 @@
+name: Test asset sha hypothesis
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test sha1/sha256 of Sat Air files vs assets names
+        run: |
+          BASE="https://pub-01ffc6064b9b435aa726a53a561a6f53.r2.dev"
+          echo "list lines: $(wc -l < sat-air-paths.txt)"
+          FINDINGS=/tmp/findings.txt
+          : > $FINDINGS
+          PATHS=(
+            satair/channels/channels_Htbfbfuf7RRec0NNlHBG_logo.png
+            satair/channels/1775339618072_m4otwy.png
+            satair/channels/1775493567932_87zihb.png
+            satair/channels/ljxtf9tcumi8jyskvkah.png
+            satair/channels/channels_rsRoA6SiOk7wpVdMAxSL_logo.png
+            satair/competitions/y7rwfl0jmpfe7kjmidjf.png
+            satair/competitions/1789218806109_l41nma.png
+            satair/competitions/1775222641295_qjzs3h.png
+            satair/rights/1775403827793_4xd0o1.png
+            satair/rights/1788958764033_ds0rbg.png
+          )
+          i=0
+          for p in "${PATHS[@]}"; do
+            i=$((i+1))
+            url="$BASE/$p"
+            code=$(curl -s -o /tmp/f.bin -w '%{http_code}' "$url" || true)
+            size=$(wc -c < /tmp/f.bin)
+            sha1=$(sha1sum /tmp/f.bin | cut -d' ' -f1)
+            sha256=$(sha256sum /tmp/f.bin | cut -d' ' -f1)
+            md5=$(md5sum /tmp/f.bin | cut -d' ' -f1)
+            in1=$(grep -c "^assets/$sha1\.png$" sat-air-paths.txt || true)
+            in1any=$(grep -c "$sha1" sat-air-paths.txt || true)
+            in256=$(grep -c "$sha256" sat-air-paths.txt || true)
+            asset_code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE/assets/$sha1.png" || true)
+            echo "--- [$i] $p"
+            echo "http=$code size=$size sha1=$sha1 sha256=$sha256 md5=$md5"
+            echo "MATCH assets/$sha1.png in list=$in1 ; sha1 anywhere=$in1any ; sha256 anywhere=$in256 ; GET assets/<sha1>.png http=$asset_code"
+            echo "headers:"
+            curl -sSI "$url" | tr -d '\r' | grep -iE '^(HTTP|x-amz-meta|content-type|content-length|etag|last-modified|cache-control|cf-)' || true
+            echo "$p|$sha1|$(basename $p)" >> $FINDINGS
+          done
+          echo "== reverse test: sample assets from list =="
+          for a in $(grep '^assets/' sat-air-paths.txt | head -3); do
+            name=$(basename "$a" .png)
+            code=$(curl -s -o /tmp/a.bin -w '%{http_code}' "$BASE/$a" || true)
+            s1=$(sha1sum /tmp/a.bin | cut -d' ' -f1)
+            s256=$(sha256sum /tmp/a.bin | cut -d' ' -f1)
+            echo "--- $a http=$code size=$(wc -c < /tmp/a.bin) sha1=$s1 sha256=$s256 name_equals_sha1=$([ "$name" = "$s1" ] && echo yes || echo no) name_equals_sha256=$([ "$name" = "$s256" ] && echo yes || echo no)"
+            curl -sSI "$BASE/$a" | tr -d '\r' | grep -iE '^(HTTP|x-amz-meta|content-type|etag|last-modified|cf-)' || true
+          done
+          echo "== references in repo src =="
+          python3 - <<'PY'
+          import os, re
+          rows = []
+          for line in open('/tmp/findings.txt'):
+              p, sha1, base = line.strip().split('|')
+              rows.append((p, sha1, base))
+          files = []
+          for root, dirs, fs in os.walk('src'):
+              if '.git' in root.split(os.sep):
+                  continue
+              for f in fs:
+                  if f.lower().endswith(('.json', '.js', '.html', '.css', '.txt')):
+                      files.append(os.path.join(root, f))
+          for p, sha1, base in rows:
+              hits = []
+              for f in files:
+                  try:
+                      t = open(f, encoding='utf-8', errors='ignore').read()
+                  except Exception:
+                      continue
+                  for key in (base, sha1):
+                      idx = t.find(key)
+                      if idx != -1:
+                          snip = t[max(0, idx-120):idx+160].replace('\n', ' ')
+                          hits.append(f"  {f} [{key}]: ...{snip}...")
+              print(f"== {base} sha1={sha1}")
+              for h in hits[:4]:
+                  print(h)
+              if not hits:
+                  print('  no reference in src')
+          PY
+          echo "== done =="
+
+      - name: Remove temporary workflow file
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "github-actions"
+          git rm .github/workflows/test-sha.yml
+          git commit -m "Remove temporary test-sha workflow" || true
+          git push
