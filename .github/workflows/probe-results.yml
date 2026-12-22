@@ -23,4 +23,4 @@ jobs:
       - name: Download schedule.json
         run: aws --endpoint-url "$ENDPOINT" s3 cp "$B/schedule.json" schedule.json --only-show-errors
       - name: Probe
-        run: python3 scripts/probe_results.py
+        run: python3 scripts/probe_results2.py
