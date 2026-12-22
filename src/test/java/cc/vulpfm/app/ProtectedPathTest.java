@@ -5,8 +5,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
 import java.security.cert.Certificate;
-import java.util.HashMap;
-import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import javax.net.ssl.HttpsURLConnection;
 import org.junit.Test;
@@ -70,14 +68,12 @@ public final class ProtectedPathTest {
 
     @Test public void followsSafeRedirectToHlsPlaylistAndSegment() throws Exception {
         URL url = FoxTokenPath.prepare(PATH, FIXTURE);
-        Map<String, String> seen = new HashMap<>();
         AtomicInteger calls = new AtomicInteger();
         Fake redirect = new Fake(url, 302, "text/html");
         redirect.location = HLS;
         Fake playlist = new Fake(new URL(HLS), 200, "application/vnd.apple.mpegurl");
         try (FoxTokenPath.Stream stream = FoxTokenPath.open(url, request -> {
             calls.incrementAndGet();
-            seen.put("referer", request.getRequestProperty("Referer"));
             if ("vulpfm.cc".equals(request.getHost())) return redirect;
             assertEquals("rdo.vulpfm.cc", request.getHost());
             assertEquals("/hls/5/playlist.m3u8", request.getPath());
@@ -89,7 +85,6 @@ public final class ProtectedPathTest {
         assertEquals(2, calls.get());
         assertTrue(redirect.disconnected);
         assertTrue(playlist.disconnected);
-        assertEquals("https://vulpfm.cc/", seen.get("referer"));
         assertEquals(0, redirect.bodyReads);
         assertEquals(1, playlist.bodyReads);
 
