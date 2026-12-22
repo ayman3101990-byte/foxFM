@@ -1,5 +1,7 @@
 package cc.vulpfm.app;
 
+import android.annotation.SuppressLint;
+
 import android.net.Uri;
 import androidx.media3.common.C;
 import androidx.media3.datasource.BaseDataSource;
@@ -10,6 +12,7 @@ import java.nio.CharBuffer;
 import java.util.Arrays;
 
 /** Opaque Media3 source for Anis FM audio: token URLs stay at the transport boundary. */
+@SuppressLint("UnsafeOptInUsageError")
 final class ProtectedAnisDataSource extends BaseDataSource {
     static Uri uriFor(int channel) {
         return Uri.parse("anisfm-protected://stream/" + channel);

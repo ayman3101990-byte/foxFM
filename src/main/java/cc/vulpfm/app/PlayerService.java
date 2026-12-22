@@ -1,5 +1,7 @@
 package cc.vulpfm.app;
 
+import android.annotation.SuppressLint;
+
 
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -34,6 +36,7 @@ import androidx.media3.extractor.ts.TsExtractor;
 import androidx.media3.session.MediaSession;
 import androidx.media3.ui.PlayerNotificationManager;
 
+@SuppressLint("UnsafeOptInUsageError")
 public class PlayerService extends Service {
 
     public interface Listener { void onState(); }

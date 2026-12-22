@@ -1,5 +1,7 @@
 package cc.vulpfm.app;
 
+import android.annotation.SuppressLint;
+
 import androidx.media3.common.C;
 import androidx.media3.common.audio.AudioProcessor;
 import androidx.media3.common.audio.BaseAudioProcessor;
@@ -10,6 +12,7 @@ import java.nio.ByteBuffer;
  * while building a new delay. Dropping the older frames returns to current decoded audio.
  * 1.5.05: delay is kept in tenths of a second (10 = 1.0 s, 15 = 1.5 s) so the app can offer
  * the 1 / 1.5 / 2.0 / 2.5 second steps. */
+@SuppressLint("UnsafeOptInUsageError")
 public final class DelayAudioProcessor extends BaseAudioProcessor {
     public static final int MAX_DELAY_SEC = 60;
     private volatile float level; // 1.5.63: real PCM amplitude 0..1 for the equalizer (no mic)

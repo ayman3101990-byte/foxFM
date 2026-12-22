@@ -1,5 +1,7 @@
 package cc.vulpfm.app;
 
+import android.annotation.SuppressLint;
+
 import android.net.Uri;
 import androidx.media3.common.C;
 import androidx.media3.datasource.BaseDataSource;
@@ -19,6 +21,7 @@ import java.util.Arrays;
  *  the transport boundary (playlist first via the catalog route redirect, then .ts segments).
  *  1.5.03: the playlist is fetched here and any absolute/token-bearing segment link is rewritten
  *  to its token-free protected URI before Media3 sees it, so a token URL never reaches Media3. */
+@SuppressLint("UnsafeOptInUsageError")
 final class ProtectedFoxDataSource extends BaseDataSource {
 
     /** Opaque Media3-visible URI for a channel's HLS playlist root. */

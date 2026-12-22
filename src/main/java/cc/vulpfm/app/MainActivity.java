@@ -6107,7 +6107,7 @@ public class MainActivity extends Activity {
         code.setFilters(new InputFilter[]{new InputFilter.LengthFilter(2048)});
         code.setSaveEnabled(false);
         if (Build.VERSION.SDK_INT >= 26) code.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
-        if (Build.VERSION.SDK_INT >= 29) code.setImportantForContentCapture(View.IMPORTANT_FOR_CONTENT_CAPTURE_NO);
+        if (Build.VERSION.SDK_INT >= 30) code.setImportantForContentCapture(View.IMPORTANT_FOR_CONTENT_CAPTURE_NO);
         row.addView(code, new LinearLayout.LayoutParams(0, -2, 1f));
         root.addView(row, new LinearLayout.LayoutParams(-1, -2));
 
