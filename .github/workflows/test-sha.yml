@@ -1,0 +1,55 @@
+name: Test asset sha hypothesis
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test sha1/sha256 of Sat Air files vs assets names
+        run: |
+          set -e
+          BASE="https://pub-01ffc6064b9b435aa726a53a561a6f53.r2.dev"
+          echo "total paths: $(wc -l < sat-air-paths.txt)"
+          echo "assets paths: $(grep -c '^assets/' sat-air-paths.txt || true)"
+          echo "== counts by top folder =="
+          cut -d/ -f1 sat-air-paths.txt | sort | uniq -c | sort -rn | head -10
+          echo "== sample assets paths =="
+          grep '^assets/' sat-air-paths.txt | head -10 || true
+          echo "== random satair image paths =="
+          mapfile -t KNOWN < <(grep -E '^satair/(channels|competitions)/.*\.png$' sat-air-paths.txt | head -5 || true)
+          mapfile -t RAND < <(grep -E '^satair/.*\.(png|jpg)$' sat-air-paths.txt | shuf -n 5 || true)
+          i=0
+          for p in "${KNOWN[@]}" "${RAND[@]}"; do
+            i=$((i+1))
+            url="$BASE/$p"
+            code=$(curl -s -o /tmp/f.bin -w '%{http_code}' "$url" || true)
+            size=$(wc -c < /tmp/f.bin)
+            sha1=$(sha1sum /tmp/f.bin | cut -d' ' -f1)
+            sha256=$(sha256sum /tmp/f.bin | cut -d' ' -f1)
+            in1=$(grep -c "^assets/$sha1\.png$" sat-air-paths.txt || true)
+            in1any=$(grep -c "^assets/$sha1\." sat-air-paths.txt || true)
+            in1glob=$(grep -c "$sha1" sat-air-paths.txt || true)
+            in256=$(grep -c "^assets/$sha256\.png$" sat-air-paths.txt || true)
+            echo "--- [$i] $p"
+            echo "http=$code size=$size"
+            echo "sha1=$sha1 match_assets_png=$in1 match_assets_anyext=$in1any sha1_anywhere_in_list=$in1glob"
+            echo "sha256=$sha256 match_assets_png=$in256"
+            echo "headers:"
+            curl -sSI "$url" | tr -d '\r' | grep -iE '^(HTTP|x-amz-meta|content-type|etag|last-modified|cache-control|cf-)' | head -15 || true
+          done
+          echo "== done =="
+
+      - name: Remove temporary workflow file
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "github-actions"
+          git rm .github/workflows/test-sha.yml
+          git commit -m "Remove temporary test-sha workflow" || true
+          git push
