@@ -402,6 +402,28 @@ public class MainActivity extends Activity {
         root.addView(buildTabBar(), new LinearLayout.LayoutParams(-1, -2));
         setContentView(frame);
 
+        // Android 15/16 (API 35+): edge-to-edge is enforced by the system. Pad the content
+        // root by the system bars / cutout / IME insets so the header and bottom tab bar stay
+        // clear of the status and navigation bars while the background still fills the screen.
+        if (Build.VERSION.SDK_INT >= 35) {
+            try {
+                getWindow().setDecorFitsSystemWindows(false);
+                final int bL = root.getPaddingLeft(), bT = root.getPaddingTop(),
+                        bR = root.getPaddingRight(), bB = root.getPaddingBottom();
+                frame.setOnApplyWindowInsetsListener((v, insets) -> {
+                    try {
+                        android.graphics.Insets sys = insets.getInsets(
+                                android.view.WindowInsets.Type.systemBars()
+                                        | android.view.WindowInsets.Type.displayCutout()
+                                        | android.view.WindowInsets.Type.ime());
+                        root.setPadding(bL + sys.left, bT + sys.top, bR + sys.right, bB + sys.bottom);
+                    } catch (Throwable ignored) { }
+                    return insets;
+                });
+                frame.requestApplyInsets();
+            } catch (Throwable ignored) { }
+        }
+
         if (Build.VERSION.SDK_INT >= 33
                 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);

@@ -1,14 +1,15 @@
 plugins {
-    id 'com.android.application' version '8.5.2'
+    id 'com.android.application' version '8.10.1'
 }
 
 android {
     namespace 'cc.vulpfm.app'
-    compileSdk 34
+    buildToolsVersion '36.0.0'
+    compileSdk 36
     defaultConfig {
         applicationId 'cc.vulpfm.app'
         minSdk 23
-        targetSdk 34
+        targetSdk 36
         versionCode 175
         versionName "1.6.16"
         resourceConfigurations += ['ar', 'en']
@@ -22,6 +23,9 @@ android {
                 keyPassword System.getenv('KEY_PASSWORD')
             }
         }
+    }
+    packaging {
+        jniLibs { useLegacyPackaging = false }
     }
     buildTypes {
         release {

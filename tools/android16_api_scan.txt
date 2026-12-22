@@ -1,0 +1,13 @@
+src/main/java/cc/vulpfm/app/MainActivity.java:428 [POST_NOTIFICATIONS] && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
+src/main/java/cc/vulpfm/app/MainActivity.java:429 [POST_NOTIFICATIONS] requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+src/main/java/cc/vulpfm/app/PlayerService.java:161 [stopForeground(true)] stopForeground(true);
+src/main/java/cc/vulpfm/app/PlayerService.java:188 [stopForeground(true)] stopForeground(true);
+src/main/java/cc/vulpfm/app/PlayerService.java:271 [startForeground] // API 26+: a startForegroundService() start must call startForeground() within 5 seconds.
+src/main/java/cc/vulpfm/app/PlayerService.java:274 [startForeground] startForeground(NOTIF_ID, buildStub(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+src/main/java/cc/vulpfm/app/PlayerService.java:276 [startForeground] startForeground(NOTIF_ID, buildStub());
+src/main/java/cc/vulpfm/app/PlayerService.java:282 [startForeground] startForeground(NOTIF_ID, buildStub(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+src/main/java/cc/vulpfm/app/PlayerService.java:284 [startForeground] startForeground(NOTIF_ID, buildStub());
+src/main/java/cc/vulpfm/app/PlayerService.java:310 [startForeground] startForeground(NOTIF_ID, buildStub(),
+src/main/java/cc/vulpfm/app/PlayerService.java:313 [startForeground] startForeground(NOTIF_ID, buildStub());
+src/main/java/cc/vulpfm/app/PlayerService.java:578 [stopForeground(true)] try { stopForeground(true); } catch (Throwable ignored) {}
+src/main/java/cc/vulpfm/app/PlayerService.java:613 [stopForeground(true)] stopForeground(true);
