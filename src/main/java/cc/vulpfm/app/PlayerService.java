@@ -208,6 +208,16 @@ public class PlayerService extends Service {
 
     public void setListener(Listener l) { listener = l; }
 
+    /** 1.6.16: cut the current source at once so switching between audio and radio starts instantly. */
+    private void stopCurrentNow() {
+        try {
+            if (player != null) {
+                player.stop();
+                player.clearMediaItems();
+            }
+        } catch (Throwable ignored) { }
+    }
+
     private MediaItem item(String title, String url) {
         androidx.media3.common.MediaMetadata md = new androidx.media3.common.MediaMetadata.Builder()
                 .setTitle(title)
@@ -385,7 +395,8 @@ public class PlayerService extends Service {
                     notifyUi();
                     return;
                 }
-                player.setMediaSource(protectedSource(channel, grant));
+                stopCurrentNow();
+                player.setMediaSource(protectedSource(channel, grant), true);
                 player.prepare();
                 player.play();
             } else if (anisChannel >= 0) {
@@ -395,7 +406,8 @@ public class PlayerService extends Service {
                     notifyUi();
                     return;
                 }
-                player.setMediaSource(protectedAnisSource(anisChannel, grant));
+                stopCurrentNow();
+                player.setMediaSource(protectedAnisSource(anisChannel, grant), true);
                 player.prepare();
                 player.play();
             } else if (external != null) {
@@ -440,7 +452,8 @@ public class PlayerService extends Service {
         pausedPosMs = -1L;
         getSharedPreferences("fox", MODE_PRIVATE).edit().putInt("lastCh", idx).apply();
         try {
-            player.setMediaSource(protectedSource(idx, grant));
+            stopCurrentNow();
+            player.setMediaSource(protectedSource(idx, grant), true);
             player.setPlayWhenReady(true);
             player.prepare();
         } catch (Throwable t) {
@@ -480,7 +493,8 @@ public class PlayerService extends Service {
         pausedPosMs = -1L;
         getSharedPreferences("fox", MODE_PRIVATE).edit().putInt("lastAnis", idx).apply();
         try {
-            player.setMediaSource(protectedAnisSource(idx, grant));
+            stopCurrentNow();
+            player.setMediaSource(protectedAnisSource(idx, grant), true);
             player.prepare();
             player.play();
         } catch (Throwable t) {
@@ -527,6 +541,7 @@ public class PlayerService extends Service {
         for (int i = Math.max(0, start); i < urls.length; i++) {
             try {
                 urlTry = i;
+                stopCurrentNow();
                 player.setMediaItem(item(external.displayName(Lang.isEn(this)), urls[i]));
                 player.prepare();
                 player.play();
@@ -632,7 +647,8 @@ public class PlayerService extends Service {
             FoxAccess.Grant grant = FoxSession.get(this).access.grant();
             if (grant == null) { stopAll(); return; }
             try {
-                player.setMediaSource(protectedSource(channel, grant));
+                stopCurrentNow();
+                player.setMediaSource(protectedSource(channel, grant), true);
                 player.prepare();
                 player.play();
             } catch (Throwable t) {
@@ -647,7 +663,8 @@ public class PlayerService extends Service {
             AnisAccess.Grant grant = AnisSession.get(this).access.grant();
             if (grant == null) { stopAll(); return; }
             try {
-                player.setMediaSource(protectedAnisSource(anisChannel, grant));
+                stopCurrentNow();
+                player.setMediaSource(protectedAnisSource(anisChannel, grant), true);
                 player.prepare();
                 player.play();
             } catch (Throwable t) {
@@ -661,6 +678,7 @@ public class PlayerService extends Service {
         String[] urls = currentUrls();
         if (urls != null && urlTry < urls.length) {
             try {
+                stopCurrentNow();
                 player.setMediaItem(item(nowName(), urls[urlTry]));
                 player.prepare();
                 player.play();
