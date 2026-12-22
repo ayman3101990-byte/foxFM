@@ -35,7 +35,7 @@ android {
             if (System.getenv('KEYSTORE_FILE') != null) signingConfig signingConfigs.release
         }
     }
-    lint { abortOnError false; checkReleaseBuilds false }
+    lint { abortOnError false; checkReleaseBuilds false; warningsAsErrors false }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     testOptions { unitTests.includeAndroidResources = true }
 }
@@ -50,11 +50,12 @@ dependencies {
     implementation 'androidx.webkit:webkit:1.11.0'
     implementation 'androidx.media:media:1.7.0'
     testImplementation 'junit:junit:4.13.2'
-    testImplementation 'org.robolectric:robolectric:4.14.1'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
+    testImplementation 'androidx.test:core:1.6.1'
 }
 
 tasks.withType(Test).configureEach {
-    maxHeapSize = '550m'
+    maxHeapSize = '1024m'
     systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
     if (project.findProperty('previewDir')) systemProperty 'previewDir', project.property('previewDir')
 }
