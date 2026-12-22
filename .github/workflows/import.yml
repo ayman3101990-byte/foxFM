@@ -1,24 +1,33 @@
-name: import-source
+name: Import source
+
 on:
   workflow_dispatch:
     inputs:
       url:
-        description: source tarball url
+        description: Source tarball link
         required: true
-permissions: contents: write
+
+permissions:
+  contents: write
+
 jobs:
   import:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: download
-        run: curl -fL -o src.tar.gz "${{ inputs.url }}"
-      - name: extract
+
+      - name: Download source
+        env:
+          SRC_URL: ${{ inputs.url }}
+        run: curl -fL -o src.tar.gz "$SRC_URL"
+
+      - name: Extract
         run: tar -xzf src.tar.gz --strip-components=1 -C .
-      - name: commit
+
+      - name: Commit
         run: |
           git config user.email "actions@github.com"
-          git config user.name "actions"
+          git config user.name "github-actions"
           git add -A
-          git commit -m "Initial 1.6.15 source tree" || echo nothing
+          git commit -m "Initial 1.6.15 source tree" || echo "nothing to commit"
           git push
