@@ -15,23 +15,11 @@ jobs:
       - name: Scan
         run: |
           python3 - <<'PYEOF'
-          import re
           lines = open('src/main/java/cc/vulpfm/app/MainActivity.java', encoding='utf-8').read().splitlines()
-          def dump(a, b):
-              for i in range(a-1, min(b, len(lines))):
-                  print(str(i+1)+': '+lines[i])
-          print('=== 5700-5860 ===')
-          dump(5700, 5860)
-          print('=== 2020-2090 ===')
-          dump(2020, 2090)
-          print('=== 3110-3180 ===')
-          dump(3110, 3180)
-          print('=== matches ===')
-          for i,l in enumerate(lines,1):
-              if re.search(r'wellFormed|tokenInvalid|HasToken|showTokenDialog|tokenActivate', l):
-                  print(str(i)+': '+l.strip()[:240])
-          print('=== settings build token area ===')
-          for i,l in enumerate(lines,1):
-              if 'tokenBlock' in l or 'tokenRow' in l:
-                  print(str(i)+': '+l.strip()[:240])
+          print('=== 5870-6140 ===')
+          for i in range(5869, min(6140, len(lines))):
+              print(str(i+1)+': '+lines[i])
+          print('=== 220-275 helpers ===')
+          for i in range(219, 275):
+              print(str(i+1)+': '+lines[i])
           PYEOF
