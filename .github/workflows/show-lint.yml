@@ -1,0 +1,40 @@
+name: Show Lint Errors
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'test-lint run id'
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: lint-reports
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+          path: lint
+      - name: Print lint errors
+        run: |
+          python3 - <<'PY'
+          import glob, xml.etree.ElementTree as ET
+          xs = glob.glob('lint/**/*.xml', recursive=True)
+          print('xml files:', xs)
+          for x in xs:
+              root = ET.parse(x).getroot()
+              for issue in root.iter('issue'):
+                  sev = issue.get('severity') or ''
+                  if sev in ('Fatal', 'Error'):
+                      loc = issue.find('location')
+                      where = ''
+                      if loc is not None:
+                          where = (loc.get('file') or '') + ':' + (loc.get('line') or '')
+                      print('ERROR', issue.get('id'), '|', (issue.get('message') or '')[:240], '|', where)
+          PY
