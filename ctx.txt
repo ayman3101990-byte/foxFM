@@ -1,0 +1,115 @@
+### src/main/java/cc/vulpfm/app/UpdateChecker.java
+43: static final String RAW_LATEST = "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/latest.json";
+44: static final String API_LATEST = "https://api.github.com/repos/aymana1993-dev/foxFM-updates/releases/latest";
+101: Info raw = parseLatestJson(get(RAW_LATEST, 32000));
+107: Info api = parseReleaseJson(get(API_LATEST, 200000));
+116: HttpURLConnection c = null;
+118: c = (HttpURLConnection) new URL(url).openConnection();
+126: if (code != 200) throw new Exception("HTTP " + code);
+223: HttpURLConnection conn = null;
+227: conn = (HttpURLConnection) url.openConnection();
+243: if (code != 200) throw new Exception("HTTP " + code);
+### src/main/java/cc/vulpfm/app/ScheduleClient.java
+50: static final String GUIDE_API = "https://live-feed.net/api/gallery/guide";
+51: static final String SESSION_API = "https://live-feed.net/api/key/session";
+52: static final String CHANNELS_API = "https://live-feed.net/api/gallery/guide/channels";
+53: static final String SOURCE = "https://live-feed.net/tv-guide";
+58: static final String GITHUB_SCHEDULE_URL =
+59: "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/schedule.json";
+60: /** 1.47: fast CDN copy of the same schedule.json (tried first, in parallel with raw.githubusercontent). */
+61: static final String CDN_SCHEDULE_URL =
+62: "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/schedule.json";
+63: private static final String GITHUB_SCHEDULE_URL_HTTP =
+64: "http://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/schedule.json";
+207: /** Minimal cookie-aware HttpURLConnection wrapper (the session cookie is only needed during one load). */
+208: private static final class Http {
+213: Http() { this(CONNECT_TIMEOUT_MS, READ_TIMEOUT_MS); }
+215: Http(int connectTimeoutMs, int readTimeoutMs) {
+221: HttpURLConnection c = null;
+224: c = (HttpURLConnection) url.openConnection();
+233: c.setRequestProperty("Origin", "https://live-feed.net");
+388: Resp r = new Http(6000, 9000).request(url, "GET", null, null);
+400: /** 1.5.89: raw.githubusercontent first (user IP, no CDN cache); mirrors only as fallback. */
+404: String direct = fetchScheduleJson(GITHUB_SCHEDULE_URL + bust);
+406: for (String mirror : new String[]{
+407: "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/schedule.json",
+408: "https://fastly.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/schedule.json",
+409: "https://gcore.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/schedule.json"}) {
+410: String body = fetchScheduleJson(mirror + bust);
+414: Resp r = new Http(6000, 9000).request(GITHUB_SCHEDULE_URL_HTTP + bust, "GET", null, null);
+426: Http http = new Http();
+428: Resp guide = http.request(GUIDE_API, "GET", null, null);
+438: Resp page = http.request(SOURCE, "GET", null, null);
+456: Resp sess = http.request(SESSION_API, "POST", challenge, "text/plain;charset=UTF-8");
+458: Map<String, Map<String, ChannelEntry>> names = fetchChannelNames(http, matches, revision, challenge);
+479: private static Map<String, Map<String, ChannelEntry>> fetchChannelNames(Http http, List<Match> matches, String revision, String challenge) throws Exception {
+496: Resp r = http.request(CHANNELS_API, "POST", payload, "application/json");
+498: Resp sess = http.request(SESSION_API, "POST", challenge, "text/plain;charset=UTF-8");
+499: if (sess.code >= 200 && sess.code < 300) r = http.request(CHANNELS_API, "POST", payload, "application/json");
+504: r = http.request(CHANNELS_API, "POST", payload, "application/json");
+726: if (v.startsWith("//")) v = "https:" + v;
+728: URL base = new URL("https://live-feed.net");
+737: return "https://live-feed.net" + path + (query == null || query.isEmpty() ? "" : "?" + query);
+### src/main/java/cc/vulpfm/app/EpgClient.java
+62: static final String API_HTTP_EN =
+63: "http://www.bein.com/en/epg-ajax-template/?action=epg_fetch&category=sports&serviceidentity=bein.net"
+65: private static final String API_HTTPS_EN =
+66: "https://www.bein.com/en/epg-ajax-template/?action=epg_fetch&category=sports&serviceidentity=bein.net"
+68: static final String API_HTTP_AR =
+69: "http://www.bein.com/ar/epg-ajax-template/?action=epg_fetch&category=sports&serviceidentity=bein.net"
+71: private static final String API_HTTPS_AR =
+72: "https://www.bein.com/ar/epg-ajax-template/?action=epg_fetch&category=sports&serviceidentity=bein.net"
+81: static final String GITHUB_GUIDE_URL =
+82: "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg.json";
+83: private static final String GITHUB_GUIDE_URL_HTTP =
+84: "http://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg.json";
+86: static final String GITHUB_PLATFORMS_URL =
+87: "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg-platforms.json";
+88: private static final String GITHUB_PLATFORMS_URL_HTTP =
+89: "http://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg-platforms.json";
+92: private static final String AE1_XML_GZ = "https://epgshare01.online/epgshare01/epg_ripper_AE1.xml.gz";
+349: try { remote = download(GITHUB_GUIDE_URL); } catch (Exception ignored) { }
+351: try { remote = download(GITHUB_GUIDE_URL_HTTP); } catch (Exception ignored) { }
+433: try { remote = download(GITHUB_PLATFORMS_URL); } catch (Exception ignored) { }
+435: try { remote = download(GITHUB_PLATFORMS_URL_HTTP); } catch (Exception ignored) { }
+536: String httpUrl = String.format(Locale.US, ar ? API_HTTP_AR : API_HTTP_EN, date);
+537: try { html = download(httpUrl); } catch (Exception ignored) { }
+540: html = download(String.format(Locale.US, ar ? API_HTTPS_AR : API_HTTPS_EN, date));
+560: HttpURLConnection c = null;
+563: c = (HttpURLConnection) url.openConnection();
+642: HttpURLConnection c = (HttpURLConnection) new URL(AE1_XML_GZ).openConnection();
+### src/main/java/cc/vulpfm/app/LogoLoader.java
+110: /** Loads url into iv, showing fallback (a TextView with the first letter) until the bitmap arrives. */
+111: static void load(final ImageView iv, final String url, final View fallback, final int sizeDp) {
+112: load(iv, url, fallback, sizeDp, null);
+115: static void load(final ImageView iv, final String url, final View fallback, final int sizeDp,
+122: if (fallback != null) fallback.setVisibility(View.VISIBLE);
+129: if (fallback != null) fallback.setVisibility(View.GONE);
+140: if (fallback != null) fallback.setVisibility(View.GONE);
+146: if (fallback != null) fallback.setVisibility(View.VISIBLE);
+153: if (fallback != null) fallback.setVisibility(View.GONE);
+180: /** Loads the bundled copy for u; also tries the http/https twin key of the same logo. */
+184: if (u.startsWith("https://")) keys.add(keyFor("http://" + u.substring(8)));
+185: else if (u.startsWith("http://")) keys.add(keyFor("https://" + u.substring(7)));
+383: if (u.startsWith("//")) u = "https:" + u;
+387: /** Primary URL plus the alternates live-feed.net uses: http/https twin, the icons17 webp copy
+399: if (gh.startsWith("http://")) gh = "https://" + gh.substring(7);
+400: String prefix = "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/";
+403: out.add(0, "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/" + tail);
+404: out.add(1, "https://fastly.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/" + tail);
+405: out.add(2, "https://gcore.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/" + tail);
+408: if (v.startsWith("https://")) out.add("http://" + v.substring(8));
+409: else if (v.startsWith("http://")) out.add("https://" + v.substring(7));
+448: HttpURLConnection c = null;
+451: if (!"https".equalsIgnoreCase(url.getProtocol()) && !"http".equalsIgnoreCase(url.getProtocol())) return null;
+452: c = (HttpURLConnection) url.openConnection();
+461: c.setRequestProperty("Referer", "https://live-feed.net/tv-guide");
+462: c.setRequestProperty("Origin", "https://live-feed.net");
+### src/main/java/cc/vulpfm/app/RadioCatalog.java
+30: static final String CATALOG_URL =
+31: "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/catalog.json";
+55: for (String u : urls) clean.add(Urls.http(u));
+148: HttpsURLConnection c = null;
+151: c = (HttpsURLConnection)new URL(CATALOG_URL).openConnection();
+176: if (s.length()>768 || !Urls.isHttp(s) || s.contains("?") || s.contains("#")) return false;
+220: String u = Urls.http(urls.getString(j));
