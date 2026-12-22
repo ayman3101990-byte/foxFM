@@ -5933,13 +5933,14 @@ public class MainActivity extends Activity {
             btn.setMaxLines(1);
             btn.setGravity(Gravity.CENTER);
             btn.setIncludeFontPadding(false);
-            btn.setPadding(dp(4), dp(4), dp(4), dp(4));
+            btn.setPadding(dp(3), dp(2), dp(3), dp(2));
             btn.setMinHeight(dp(44));
-            btn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12f);
+            btn.setMinimumHeight(dp(44));
+            btn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 11f);
             if (Build.VERSION.SDK_INT >= 26) {
-                btn.setAutoSizeTextTypeUniformWithConfiguration(8, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+                btn.setAutoSizeTextTypeUniformWithConfiguration(7, 11, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
             }
-            btn.setBackground(gradientBox(c1, c2, 12));
+            btn.setBackground(gradientBox(c1, c2, 14));
         } catch (Throwable t) { logCrash(t); }
     }
 
@@ -5967,7 +5968,7 @@ public class MainActivity extends Activity {
         try { dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE); } catch (Throwable ignored) { }
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(20), dp(16), dp(20), dp(12));
+        root.setPadding(dp(14), dp(16), dp(14), dp(12));
         try { root.setBackground(box(CARD, 24)); } catch (Throwable ignored) { }
         root.addView(tv(Lang.t(this, "tokenEnterTitle"), TEXT, 18, true), new LinearLayout.LayoutParams(-1, -2));
         final EditText code = new EditText(this);
@@ -6041,8 +6042,8 @@ public class MainActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        root.setPadding(dp(20), dp(16), dp(20), dp(12));
-        root.setBackground(borderBox(brandA, CARD, 2, 16));
+        root.setPadding(dp(14), dp(16), dp(14), dp(12));
+        root.setBackground(borderBox(brandA, CARD, 1, 22));
 
         TextView title = tv(Lang.t(this, replacing ? "tokenChange" : "tokenEnterTitle"), TEXT, 18, true);
         title.setTextColor(brandA);
@@ -6088,14 +6089,14 @@ public class MainActivity extends Activity {
         negative.setBackground(borderBox(LINE, CARD, 1, 12));
         final TextView positive = tv(Lang.t(this, "tokenActivate"), WHITE, 12f, true); styleTokenBtn(positive, brandA, brandB);
 
-        LinearLayout.LayoutParams bp1 = new LinearLayout.LayoutParams(0, dp(44), 1.35f);
-        bp1.setMargins(dp(3), dp(10), dp(3), 0);
+        LinearLayout.LayoutParams bp1 = new LinearLayout.LayoutParams(0, dp(46), 1.25f);
+        bp1.setMargins(dp(4), dp(10), dp(4), 0);
         buttons.addView(fetch, bp1);
-        LinearLayout.LayoutParams bp2 = new LinearLayout.LayoutParams(0, dp(44), 0.9f);
-        bp2.setMargins(dp(3), dp(10), dp(3), 0);
+        LinearLayout.LayoutParams bp2 = new LinearLayout.LayoutParams(0, dp(46), 0.85f);
+        bp2.setMargins(dp(4), dp(10), dp(4), 0);
         buttons.addView(negative, bp2);
-        LinearLayout.LayoutParams bp3 = new LinearLayout.LayoutParams(0, dp(44), 1.35f);
-        bp3.setMargins(dp(3), dp(10), dp(3), 0);
+        LinearLayout.LayoutParams bp3 = new LinearLayout.LayoutParams(0, dp(46), 1.3f);
+        bp3.setMargins(dp(4), dp(10), dp(4), 0);
         buttons.addView(positive, bp3);
         root.addView(buttons, new LinearLayout.LayoutParams(-1, -2));
 
@@ -6190,6 +6191,16 @@ public class MainActivity extends Activity {
         try {
             dialog.setContentView(root);
             dialog.show();
+            try {
+                android.view.Window dw = dialog.getWindow();
+                if (dw != null) {
+                    dw.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
+                    dw.setLayout(android.view.WindowManager.LayoutParams.MATCH_PARENT, android.view.WindowManager.LayoutParams.WRAP_CONTENT);
+                    android.view.WindowManager.LayoutParams wlp = dw.getAttributes();
+                    wlp.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.94f);
+                    dw.setAttributes(wlp);
+                }
+            } catch (Throwable ignored) { }
         } catch (Throwable t) {
             logCrash(t);
             try { showTokenDialogFallback(brand); } catch (Throwable t2) {

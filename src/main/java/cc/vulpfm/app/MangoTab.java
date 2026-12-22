@@ -1163,7 +1163,7 @@ final class MangoTab {
             } catch (Exception e) {
                 main.post(() -> {
                     if (handleSessionExpired(e)) return;
-                    toast(s("Could not save the order", "Could not save the order"));
+                    toast(s("تعذّر حفظ الترتيب", "Could not save the order"));
                 });
             }
         });
