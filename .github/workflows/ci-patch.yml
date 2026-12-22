@@ -17,11 +17,11 @@ jobs:
         with:
           python-version: '3.x'
       - name: Apply patch
-        run: python3 scripts/ci_patch4.py
+        run: python3 scripts/ci_patch5.py
       - name: Commit and push
         run: |
           git config user.name ci-bot
           git config user.email ci-bot@users.noreply.github.com
           git add -A
-          git commit -m "tests: fix remaining unit test failures (round 4)" || true
+          git commit -m "tests: isolate schedule tests from network (round 5)" || true
           git push origin HEAD:main
