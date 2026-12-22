@@ -1,0 +1,30 @@
+name: Fox apply fix temp
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Apply patch
+        run: python3 tools/fox_patch_tmp.py
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "Fox FM Bot"
+          git config user.email "foxfm-bot@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo NOTHING_TO_COMMIT; exit 0; fi
+          git commit -m "Fix token dialog buttons clipped at bottom; show match score on finished/live cards when data has it"
+          git push origin HEAD:main
+          echo "PUSH_OK $(git rev-parse HEAD)"
