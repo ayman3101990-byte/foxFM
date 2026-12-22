@@ -1,0 +1,7 @@
+Starting: Intent { cmp=cc.vulpfm.app/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.google.android.permissioncontroller/com.android.permissioncontroller.permission.ui.GrantPermissionsActivity
+TotalTime: 3624
+WaitTime: 3762
+Complete
