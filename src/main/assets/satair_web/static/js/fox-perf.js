@@ -240,12 +240,13 @@
   window.__foxResultsInit = true;
 
   var SCHEDULE_URL = 'https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/schedule.json';
-  var CACHE_KEY = 'fox_results_cache_v1';
+  var CACHE_KEY = 'fox_results_cache_v2';
   var TTL = 60000;
   var rows = [];
   var memo = {};
 
   var STOP = { 'نادي': 1, 'فريق': 1, 'fc': 1, 'cf': 1, 'club': 1, 'sc': 1, 'the': 1, 'of': 1, 'de': 1 };
+  var SUFFIX = ['سبور', 'سبورتيف', 'سبورت', 'كلوب', 'sport', 'sports', 'spor', 'fk', 'sk'];
   var ALIAS = {
     'مانشستر': ['manchester'], 'يونايتد': ['united'], 'يوفي': ['juventus'], 'يوفنتوس': ['juventus'],
     'بايرن': ['bayern'], 'دورتموند': ['dortmund'], 'ليفربول': ['liverpool'], 'ريال': ['real'],
@@ -254,12 +255,17 @@
 
   function norm(s) {
     return String(s || '')
-      .replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
       .replace(/[أإآٱ]/g, 'ا')
       .replace(/ؤ/g, 'و')
       .replace(/ئ/g, 'ي')
       .replace(/ة/g, 'ه')
       .replace(/ى/g, 'ي')
+      .replace(/گ/g, 'ك')
+      .replace(/پ/g, 'ب')
+      .replace(/چ/g, 'ج')
+      .replace(/ژ/g, 'ز')
+      .replace(/ڤ/g, 'ف')
       .toLowerCase()
       .replace(/[^a-z0-9\u0600-\u06FF]+/g, ' ')
       .trim();
@@ -272,8 +278,13 @@
       var t = raw[i];
       if (!t) continue;
       if (STOP[t]) continue;
-      if (t.length > 3 && t.indexOf('ال') === 0) t = t.slice(2);
+      if (t.length > 2 && t.indexOf('ال') === 0) t = t.slice(2);
       if (t && !STOP[t]) out.push(t);
+    }
+    if (out.length > 1) {
+      var kept = [];
+      for (var j = 0; j < out.length; j++) if (SUFFIX.indexOf(out[j]) < 0) kept.push(out[j]);
+      if (kept.length) out = kept;
     }
     return out.length ? out : raw.filter(Boolean);
   }
@@ -282,6 +293,8 @@
     if (a === b) return true;
     if (a.length >= 4 && b.indexOf(a) === 0) return true;
     if (b.length >= 4 && a.indexOf(b) === 0) return true;
+    if (a.length >= 5 && b.indexOf(a) >= 0) return true;
+    if (b.length >= 5 && a.indexOf(b) >= 0) return true;
     var la = ALIAS[a] || [], lb = ALIAS[b] || [];
     for (var i = 0; i < la.length; i++) if (la[i] === b) return true;
     for (var j = 0; j < lb.length; j++) if (lb[j] === a) return true;
@@ -302,18 +315,25 @@
     return n / sh.length;
   }
 
-  /* matchDays time is 12h Arabic (ص/م) or 24h. */
+  /* English first (homeEn/awayEn), Arabic fallback. */
+  function pairScore(tAr, tEn, rAr, rEn) {
+    var ar = (tAr && rAr) ? sim(tAr, rAr) : 0;
+    var en = (tEn && rEn) ? sim(tEn, rEn) : 0;
+    return en >= ar ? en : ar;
+  }
+
+  /* matchDays time is 12h Arabic (ص/م) or 24h; an early hour with no marker is ambiguous. */
   function toMinCard(s) {
     var t = String(s || '').replace(/\s+/g, ' ').trim();
     var m = t.match(/(\d{1,2}):(\d{2})/);
-    if (!m) return null;
+    if (!m) return [];
     var h = parseInt(m[1], 10), mi = parseInt(m[2], 10);
     var pm = t.indexOf('م') >= 0 || /PM/i.test(t);
     var am = t.indexOf('ص') >= 0 || /AM/i.test(t);
-    if (pm && h < 12) h += 12;
-    if (am && h === 12) h = 0;
-    if (!pm && !am && h >= 1 && h <= 11) h += 12;
-    return h * 60 + mi;
+    if (pm) { if (h < 12) h += 12; return [h * 60 + mi]; }
+    if (am) { if (h === 12) h = 0; return [h * 60 + mi]; }
+    if (h >= 1 && h <= 11) return [h * 60 + mi, (h + 12) * 60 + mi];
+    return [h * 60 + mi];
   }
 
   /* schedule.json time is 24h HH:MM. */
@@ -324,35 +344,51 @@
 
   function matchFor(m) {
     if (!m || !m.date || !rows.length) return null;
-    var md = String(m.date), mt = toMinCard(m.time);
+    var md = String(m.date), mts = toMinCard(m.time);
     var t1 = m.team1 || '', t2 = m.team2 || '';
+    var e1 = m.team1En || m.homeEn || '', e2 = m.team2En || m.awayEn || '';
+    var lg = m.league || '';
+    var TH = 0.45;
     var best = null, bestScore = 0;
     for (var i = 0; i < rows.length; i++) {
       var r = rows[i];
       if (String(r.d) !== md) continue;
       var rt = toMin24(r.t);
       var diff = 0;
-      if (mt !== null && rt !== null) {
-        diff = Math.abs(mt - rt);
+      if (mts.length && rt !== null) {
+        diff = 99999;
+        for (var q = 0; q < mts.length; q++) {
+          var dd = Math.abs(mts[q] - rt);
+          if (dd < diff) diff = dd;
+        }
         if (diff > 90) continue;
       }
-      var a1 = sim(t1, r.h), a2 = sim(t2, r.a);
-      var b1 = sim(t1, r.a), b2 = sim(t2, r.h);
+      var a1 = pairScore(t1, e1, r.h, r.he), a2 = pairScore(t2, e2, r.a, r.ae);
+      var b1 = pairScore(t1, e1, r.a, r.ae), b2 = pairScore(t2, e2, r.h, r.he);
       var orient = -1;
-      if (a1 >= 0.5 && a2 >= 0.5 && (a1 + a2) >= (b1 + b2)) orient = Math.min(a1, a2);
-      else if (b1 >= 0.5 && b2 >= 0.5) orient = Math.min(b1, b2);
-      else if (a1 >= 0.5 && a2 >= 0.5) orient = Math.min(a1, a2);
+      if (a1 >= TH && a2 >= TH && (a1 + a2) >= (b1 + b2)) orient = Math.min(a1, a2);
+      else if (b1 >= TH && b2 >= TH) orient = Math.min(b1, b2);
+      else if (a1 >= TH && a2 >= TH) orient = Math.min(a1, a2);
       if (orient < 0) continue;
       var score = orient - diff * 0.001;
+      if (lg && r.l) {
+        var ls = sim(lg, r.l);
+        if (ls > 0.5) score += ls * 0.05;
+      }
       if (score > bestScore) { best = r; bestScore = score; }
     }
     if (!best) return null;
     var hs = best.hs, as = best.as;
-    var x1 = sim(t1, best.h), x2 = sim(t2, best.a);
-    var y1 = sim(t1, best.a), y2 = sim(t2, best.h);
-    if ((y1 + y2) > (x1 + x2)) { var tmp = hs; hs = as; as = tmp; }
+    var x1 = pairScore(t1, e1, best.h, best.he), x2 = pairScore(t2, e2, best.a, best.ae);
+    var y1 = pairScore(t1, e1, best.a, best.ae), y2 = pairScore(t2, e2, best.h, best.he);
+    var swapped = (y1 + y2) > (x1 + x2);
+    if (swapped) { var tmp = hs; hs = as; as = tmp; }
     var st = best.st === 'live' ? 'live' : (best.st === 'finished' ? 'ft' : null);
-    return { status: st, homeScore: hs, awayScore: as };
+    return {
+      status: st, homeScore: hs, awayScore: as,
+      homeEn: swapped ? best.ae : best.he, awayEn: swapped ? best.he : best.ae,
+      leagueEn: best.le || ''
+    };
   }
 
   window.__foxWithResult = function (m) {
@@ -369,19 +405,28 @@
       out.homeScore = r.homeScore;
       out.awayScore = r.awayScore;
     }
+    if (r.homeEn) out.foxHomeEn = r.homeEn;
+    if (r.awayEn) out.foxAwayEn = r.awayEn;
+    if (r.leagueEn) out.foxLeagueEn = r.leagueEn;
     return out;
   };
+
+  function mapRow(m) {
+    return { d: m.date, t: m.time || '', h: m.home || '', a: m.away || '', he: m.homeEn || '', ae: m.awayEn || '', l: m.league || '', le: m.leagueEn || '', hs: m.homeScore, as: m.awayScore, st: m.status };
+  }
+  function valid(m) {
+    return m && m.date &&
+      (m.status === 'finished' || m.status === 'live') &&
+      m.homeScore !== null && m.homeScore !== undefined && m.homeScore !== '' &&
+      m.awayScore !== null && m.awayScore !== undefined && m.awayScore !== '';
+  }
 
   function setRows(list) {
     rows = [];
     for (var i = 0; i < (list || []).length; i++) {
       var m = list[i];
-      if (!m || !m.date) continue;
-      if ((m.status === 'finished' || m.status === 'live') &&
-          m.homeScore !== null && m.homeScore !== undefined && m.homeScore !== '' &&
-          m.awayScore !== null && m.awayScore !== undefined && m.awayScore !== '') {
-        rows.push({ d: m.date, t: m.time || '', h: m.home || '', a: m.away || '', hs: m.homeScore, as: m.awayScore, st: m.status });
-      }
+      if (!valid(m)) continue;
+      rows.push(mapRow(m));
     }
     memo = {};
     try { window.dispatchEvent(new Event('fox-results')); } catch (e) { }
@@ -403,12 +448,8 @@
           var list = [];
           for (var i = 0; i < d.matches.length; i++) {
             var m = d.matches[i];
-            if (!m || !m.date) continue;
-            if ((m.status === 'finished' || m.status === 'live') &&
-                m.homeScore !== null && m.homeScore !== undefined && m.homeScore !== '' &&
-                m.awayScore !== null && m.awayScore !== undefined && m.awayScore !== '') {
-              list.push({ date: m.date, time: m.time || '', home: m.home || '', away: m.away || '', homeScore: m.homeScore, awayScore: m.awayScore, status: m.status });
-            }
+            if (!valid(m)) continue;
+            list.push({ date: m.date, time: m.time || '', home: m.home || '', away: m.away || '', homeEn: m.homeEn || '', awayEn: m.awayEn || '', league: m.league || '', leagueEn: m.leagueEn || '', homeScore: m.homeScore, awayScore: m.awayScore, status: m.status });
           }
           try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), m: list })); } catch (e) { }
           setRows(list);
