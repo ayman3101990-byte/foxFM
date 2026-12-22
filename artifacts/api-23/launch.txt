@@ -1,0 +1,7 @@
+Starting: Intent { cmp=cc.vulpfm.app/.MainActivity }
+Status: ok
+Activity: cc.vulpfm.app/.MainActivity
+ThisTime: 2259
+TotalTime: 2259
+WaitTime: 2301
+Complete

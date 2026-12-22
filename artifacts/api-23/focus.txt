@@ -1,0 +1,2 @@
+  mCurrentFocus=Window{2aa667c u0 KeyguardScrim}
+  mFocusedApp=AppWindowToken{9b72389 token=Token{9e97553 ActivityRecord{7412142 u0 com.android.settings/.CryptKeeper t1}}}
