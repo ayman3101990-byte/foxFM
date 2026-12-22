@@ -35,8 +35,6 @@ def norm_name(name):
     t = (name or '').strip().lower()
     t = unicodedata.normalize('NFKD', t)
     t = ''.join(ch for ch in t if not unicodedata.combining(ch))
-    repl = {'i': 'i', 's': 's', 'g': 'g', 'u': 'u', 'o': 'o', 'c': 'c', 'o': 'o', 'a': 'a', 'ss': 'ss', 'ae': 'ae', 'oe': 'oe'}
-    t = ''.join(repl.get(ch, ch) for ch in t)
     return re.sub(r'[^a-z0-9]+', ' ', t).strip()
 
 
@@ -143,10 +141,9 @@ def best_event(match, events):
         diff = abs(time_minutes(ev.get('time') or '') - m_time)
         if diff > 90:
             continue
-        # Orientation A: Arabic home team == livescore home (the schedule keeps Arabic home/away in source order)
+        # Orientation A: Arabic home/away already match livescore home/away; homeEn/awayEn may be swapped.
         a1 = team_similarity(home_en, ev.get('home') or '')
         a2 = team_similarity(away_en, ev.get('away') or '')
-        # Orientation B: homeEn/awayEn are swapped relative to the source (happens in sat-air data)
         b1 = team_similarity(home_en, ev.get('away') or '')
         b2 = team_similarity(away_en, ev.get('home') or '')
         orient = None
@@ -165,7 +162,10 @@ def best_event(match, events):
 
 
 def result_key(match):
-    return str(match.get('satairId') or '%s|%s|%s' % (match.get('date'), norm_name(match.get('home') or ''), norm_name(match.get('away') or '')))
+    """Stable across daily rebuilds: date + the two English names as an unordered pair."""
+    names = sorted([norm_name(match.get('homeEn') or match.get('home') or ''),
+                    norm_name(match.get('awayEn') or match.get('away') or '')])
+    return '%s|%s|%s' % (match.get('date') or '', names[0], names[1])
 
 
 def main():
@@ -175,9 +175,8 @@ def main():
     before = json.dumps(matches, ensure_ascii=False, sort_keys=True)
     today = datetime.now(RIYADH).strftime('%Y-%m-%d')
     need_dates = sorted({str(m.get('date') or '') for m in matches
-                         if m.get('date') and str(m.get('date')) <= today and m.get('status') != 'finished' and m.get('date')})
+                         if m.get('date') and str(m.get('date')) <= today and m.get('status') != 'finished'})
     if len(need_dates) > MAX_DATES:
-        # keep the most recent dates (closest to today) plus earlier ones already cached
         need_dates = need_dates[-MAX_DATES:]
     print('today(riyadh):', today, 'matches:', len(matches), 'dates to fetch:', need_dates)
 
@@ -205,6 +204,8 @@ def main():
     for m in matches:
         date = str(m.get('date') or '')
         key = result_key(m)
+        cur_home = norm_name(m.get('home') or '')
+        cur_away = norm_name(m.get('away') or '')
         res = None
         if date in events_by_date:
             ev = best_event(m, events_by_date[date])
@@ -217,11 +218,16 @@ def main():
                     prev = cache.get(key) or {}
                     if not (prev.get('status') == 'finished' and st != 'finished'):
                         cache[key] = {'date': date, 'status': st, 'homeScore': h, 'awayScore': a,
+                                      'homeAr': cur_home, 'awayAr': cur_away,
                                       'source': 'livescore.com', 'updatedAt': now_ms}
         if res is None:
             cached = cache.get(key)
             if cached and cached.get('status') in ('finished', 'live') and cached.get('homeScore') is not None and cached.get('awayScore') is not None:
-                res = {'status': cached['status'], 'homeScore': int(cached['homeScore']), 'awayScore': int(cached['awayScore'])}
+                h, a = int(cached['homeScore']), int(cached['awayScore'])
+                ch = norm_name(cached.get('homeAr') or '')
+                if ch and cur_home and ch != cur_home and ch == cur_away:
+                    h, a = a, h
+                res = {'status': cached['status'], 'homeScore': h, 'awayScore': a}
                 stats['from_cache'] += 1
         if res is not None:
             if m.get('status') != res['status'] or str(m.get('homeScore')) != str(res['homeScore']) or str(m.get('awayScore')) != str(res['awayScore']):
@@ -250,7 +256,6 @@ def main():
         json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
     print('wrote %s bytes=%d' % (OUT_FILE, os.path.getsize(OUT_FILE)))
 
-    # trim cache by date (keep 14 days)
     dates = [str(v.get('date') or '') for v in cache.values() if isinstance(v, dict) and v.get('date')]
     if dates:
         base = datetime.strptime(max(dates), '%Y-%m-%d')
