@@ -134,6 +134,8 @@ report = '''# Android 16 (API 36) upgrade — FoX FM 1.6.16
 '''
 write('ANDROID16_AUDIT.md', report)
 
+git('config', 'user.email', 'bot@example.com')
+git('config', 'user.name', 'fox-bot')
 git('add', 'build.gradle', '.github/workflows/build.yml', 'src/main/AndroidManifest.xml',
     'src/main/java/cc/vulpfm/app/MainActivity.java', 'tools/android16_api_scan.txt', 'ANDROID16_AUDIT.md')
 git('commit', '-m', 'Android 16 (API 36): compileSdk/targetSdk 36, AGP 8.10.1, Gradle 8.11.1, edge-to-edge insets, predictive back opt-out, 16KB packaging')
