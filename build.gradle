@@ -58,4 +58,11 @@ tasks.withType(Test).configureEach {
     maxHeapSize = '1024m'
     systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
     if (project.findProperty('previewDir')) systemProperty 'previewDir', project.property('previewDir')
+    testLogging {
+        events 'failed'
+        exceptionFormat 'full'
+        showExceptions true
+        showCauses true
+        showStackTraces true
+    }
 }
