@@ -28,7 +28,7 @@ final class RadioCatalog {
      * snapshot (offline cache), never a source of truth.
      */
     static final String CATALOG_URL =
-            "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/catalog.json";
+            "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/catalog.json";
     private static final int LIMIT = 96 * 1024;
     private static final int MAX_ENTRIES = 400;
     static final String[] CATEGORY_IDS = {"quran", "nasheed", "news", "sport", "music", "general", "culture", "english"};

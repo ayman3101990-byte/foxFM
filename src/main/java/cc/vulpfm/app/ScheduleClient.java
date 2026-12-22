@@ -56,12 +56,12 @@ final class ScheduleClient {
      * The app downloads it from GitHub first and falls back to live-feed directly.
      */
     static final String GITHUB_SCHEDULE_URL =
-            "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/schedule.json";
+            "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/schedule.json";
     /** 1.47: fast CDN copy of the same schedule.json (tried first, in parallel with raw.githubusercontent). */
     static final String CDN_SCHEDULE_URL =
-            "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/schedule.json";
+            "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/schedule.json";
     private static final String GITHUB_SCHEDULE_URL_HTTP =
-            "http://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/schedule.json";
+            "http://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/schedule.json";
 
     private static final String UA = "Mozilla/5.0 (Linux; Android 13; Mobile) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36";
     private static final String SRC_ZONE = "Asia/Riyadh";
@@ -404,9 +404,9 @@ final class ScheduleClient {
         String direct = fetchScheduleJson(GITHUB_SCHEDULE_URL + bust);
         if (direct != null) return direct;
         for (String mirror : new String[]{
-                "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/schedule.json",
-                "https://fastly.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/schedule.json",
-                "https://gcore.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/schedule.json"}) {
+                "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/schedule.json",
+                "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/schedule.json",
+                "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/schedule.json"}) {
             String body = fetchScheduleJson(mirror + bust);
             if (body != null) return body;
         }

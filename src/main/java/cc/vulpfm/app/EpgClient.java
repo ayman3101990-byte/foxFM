@@ -79,14 +79,14 @@ final class EpgClient {
     static final String CACHE_SCHEMA = "v6";
 
     static final String GITHUB_GUIDE_URL =
-            "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg.json";
+            "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/epg.json";
     private static final String GITHUB_GUIDE_URL_HTTP =
-            "http://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg.json";
+            "http://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/epg.json";
     /** 1.5.60: guide for Shasha 1-2, Thmanyah 1-3 and Shahid 1-2, built from schedule.json. */
     static final String GITHUB_PLATFORMS_URL =
-            "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg-platforms.json";
+            "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/epg-platforms.json";
     private static final String GITHUB_PLATFORMS_URL_HTTP =
-            "http://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/epg-platforms.json";
+            "http://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/epg-platforms.json";
 
     // StarzPlay 1-2 via epgshare01 AE1 XMLTV (https only; it redirects http to https).
     private static final String AE1_XML_GZ = "https://epgshare01.online/epgshare01/epg_ripper_AE1.xml.gz";

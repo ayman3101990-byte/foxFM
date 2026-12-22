@@ -397,12 +397,10 @@ final class LogoLoader {
         try {
             String gh = v;
             if (gh.startsWith("http://")) gh = "https://" + gh.substring(7);
-            String prefix = "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/";
+            String prefix = "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/";
             if (gh.startsWith(prefix)) {
                 String tail = gh.substring(prefix.length());
-                out.add(0, "https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/" + tail);
-                out.add(1, "https://fastly.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/" + tail);
-                out.add(2, "https://gcore.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/" + tail);
+                out.add(0, "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/" + tail);
             }
         } catch (Throwable ignored) { }
         if (v.startsWith("https://")) out.add("http://" + v.substring(8));

@@ -40,7 +40,7 @@ import java.util.regex.Pattern;
  */
 final class UpdateChecker {
 
-    static final String RAW_LATEST = "https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/latest.json";
+    static final String RAW_LATEST = "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/latest.json";
     static final String API_LATEST = "https://api.github.com/repos/aymana1993-dev/foxFM-updates/releases/latest";
     static final long CHECK_TTL_MS = 12L * 60 * 60 * 1000; // one silent check every 12 hours
     static final String UA = "FoXFM-Android-Updater";
