@@ -48,14 +48,19 @@ jobs:
           ls "$SDK/platforms" || true
           ls "$SDK/build-tools" || true
 
-      - name: Download signing keystore and read alias
+      - name: Prepare signing (keystore + alias)
         env:
           KEYSTORE_URL: 'https://drive.google.com/uc?export=download&id=15QzaH1LUvWCqrKvQugBN2EteVu6Eeits'
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          set -euo pipefail
-          if [ -z "${KEYSTORE_PASSWORD:-}" ]; then echo "ERROR: secret KEYSTORE_PASSWORD is empty or not set"; exit 1; fi
+          set -uo pipefail
+          if [ -z "${KEYSTORE_PASSWORD:-}" ]; then
+            echo "SIGNED=no" >> "$GITHUB_ENV"
+            echo "::warning::KEYSTORE_PASSWORD secret is not set in ayman3101990-byte/foxFM - building UNSIGNED release APK"
+            exit 0
+          fi
           curl -fsSL --retry 3 -A "Mozilla/5.0" -o keystore.jks "$KEYSTORE_URL"
+          if [ $? -ne 0 ]; then echo "ERROR: download of keystore from Drive failed"; exit 1; fi
           echo "--- keystore.jks ---"
           ls -l keystore.jks
           file keystore.jks || true
@@ -66,23 +71,26 @@ jobs:
           fi
           echo "--- keytool -list ---"
           keytool -list -keystore keystore.jks -storepass "$KEYSTORE_PASSWORD" | tee keytool-list.txt
+          if [ "${PIPESTATUS[0]}" -ne 0 ]; then echo "ERROR: keytool could not open the keystore with KEYSTORE_PASSWORD"; exit 1; fi
           ALIAS="$( (grep 'PrivateKeyEntry' keytool-list.txt || true) | head -n1 | cut -d, -f1 | xargs || true)"
           if [ -z "$ALIAS" ]; then
             echo "ERROR: could not detect a PrivateKeyEntry alias in the keystore"
             exit 1
           fi
           echo "Detected alias: [$ALIAS]"
-          echo "KEY_ALIAS=$ALIAS" >> "$GITHUB_ENV"
+          {
+            echo "SIGNED=yes"
+            echo "KEY_ALIAS=$ALIAS"
+            echo "KEYSTORE_FILE=$GITHUB_WORKSPACE/keystore.jks"
+          } >> "$GITHUB_ENV"
 
       - name: Build release APK
         env:
-          KEYSTORE_FILE: ${{ github.workspace }}/keystore.jks
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           set -euo pipefail
-          echo "KEYSTORE_FILE=$KEYSTORE_FILE"
-          echo "KEY_ALIAS=$KEY_ALIAS"
+          echo "SIGNED=${SIGNED:-no} KEY_ALIAS=${KEY_ALIAS:-} KEYSTORE_FILE=${KEYSTORE_FILE:-}"
           gradle assembleRelease --no-daemon --stacktrace
 
       - name: Collect and verify APK
@@ -90,21 +98,25 @@ jobs:
           set -euo pipefail
           mkdir -p dist
           APK="$(find build/outputs/apk/release -maxdepth 1 -name '*.apk' | head -n1)"
+          if [ -z "$APK" ]; then echo "ERROR: no APK produced"; ls -R build/outputs 2>/dev/null || true; exit 1; fi
           echo "Built APK: $APK"
           ls -l build/outputs/apk/release || true
-          cp "$APK" dist/FoxFM-1.6.16-test.apk
+          if [ "${SIGNED:-no}" = "yes" ]; then NAME="FoxFM-1.6.16-test.apk"; else NAME="FoxFM-1.6.16-unsigned-test.apk"; fi
+          cp "$APK" "dist/$NAME"
+          echo "APK_NAME=$NAME" >> "$GITHUB_ENV"
           ls -l dist
           BT="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n1)"
           echo "--- aapt badging ---"
-          "${BT}aapt" dump badging dist/FoxFM-1.6.16-test.apk | head -n 3 || true
+          "${BT}aapt" dump badging "dist/$NAME" | head -n 3 || true
           echo "--- apksigner ---"
-          "${BT}apksigner" verify --print-certs dist/FoxFM-1.6.16-test.apk || true
-          sha256sum dist/FoxFM-1.6.16-test.apk
+          if "${BT}apksigner" verify --print-certs "dist/$NAME"; then echo "SIGNATURE=valid"; else echo "SIGNATURE=missing-or-invalid"; fi
+          sha256sum "dist/$NAME"
+          du -h "dist/$NAME"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: FoxFM-1.6.16-test.apk
-          path: dist/FoxFM-1.6.16-test.apk
+          name: ${{ env.APK_NAME }}
+          path: dist/${{ env.APK_NAME }}
           if-no-files-found: error
           retention-days: 14
