@@ -1,5 +1,10 @@
 name: import-source
-on: [workflow_dispatch]
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: source tarball url
+        required: true
 permissions: contents: write
 jobs:
   import:
@@ -7,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: download
-        run: curl -fL -o src.tar.gz '[[file-download-link-DAT5]]'
+        run: curl -fL -o src.tar.gz "${{ inputs.url }}"
       - name: extract
         run: tar -xzf src.tar.gz --strip-components=1 -C .
       - name: commit
