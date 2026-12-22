@@ -6042,7 +6042,7 @@ public class MainActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        root.setPadding(dp(14), dp(16), dp(14), dp(12));
+        root.setPadding(dp(14), dp(16), dp(14), dp(20));
         root.setBackground(borderBox(brandA, CARD, 1, 22));
 
         TextView title = tv(Lang.t(this, replacing ? "tokenChange" : "tokenEnterTitle"), TEXT, 18, true);
@@ -6098,7 +6098,9 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams bp3 = new LinearLayout.LayoutParams(0, dp(46), 1.3f);
         bp3.setMargins(dp(4), dp(10), dp(4), 0);
         buttons.addView(positive, bp3);
-        root.addView(buttons, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout.LayoutParams buttonsLp = new LinearLayout.LayoutParams(-1, -2);
+        buttonsLp.bottomMargin = dp(6);
+        root.addView(buttons, buttonsLp);
 
         fetch.setOnClickListener(v -> {
             try { showGetTokenDialog(brand); }
@@ -6189,7 +6191,11 @@ public class MainActivity extends Activity {
             } catch (Throwable t) { logCrash(t); }
         });
         try {
-            dialog.setContentView(root);
+            ScrollView dialogScroll = new ScrollView(this);
+            dialogScroll.setFillViewport(false);
+            dialogScroll.setVerticalScrollBarEnabled(false);
+            dialogScroll.addView(root, new ScrollView.LayoutParams(-1, -2));
+            dialog.setContentView(dialogScroll);
             dialog.show();
             try {
                 android.view.Window dw = dialog.getWindow();
