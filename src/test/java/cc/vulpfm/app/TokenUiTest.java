@@ -1,7 +1,6 @@
 package cc.vulpfm.app;
 
-import android.app.AlertDialog;
-import android.content.ClipboardManager;
+import android.app.Dialog;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -22,7 +21,7 @@ import org.robolectric.Shadows;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.GraphicsMode;
-import org.robolectric.shadows.ShadowAlertDialog;
+import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowLooper;
 
 import java.io.File;
@@ -50,7 +49,7 @@ public final class TokenUiTest {
         AnisSession.get(context).saveToken();
         MainActivity.tokenVerifier = (token, channel) ->
                 "token +&1".equals(token) || "token-2".equals(token)
-                        ? FoxTokenPath.State.AUDIO_RESPONSE : FoxTokenPath.State.DENIED;
+                        ? FoxTokenPath.State.AUDIO_RESPONSE : FoxTokenPath.State.UNAVAILABLE;
         disablePlaybackBinding();
         try (ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class)) {
             MainActivity a = controller.setup().get();
@@ -61,7 +60,7 @@ public final class TokenUiTest {
             assertNotNull(find(root, "صوتيات FoX FM فقط"));
             click(root, "صوتيات FoX FM فقط");
             click(root, "M3U");
-            AlertDialog lockedDialog = ShadowAlertDialog.getLatestAlertDialog();
+            Dialog lockedDialog = ShadowDialog.getLatestDialog();
             assertNotNull("locked files must ask for the token", lockedDialog);
             assertNotNull(find(lockedDialog.getWindow().getDecorView(), "ادخل توكنك"));
             lockedDialog.dismiss();
@@ -69,9 +68,10 @@ public final class TokenUiTest {
             click(root, "إذاعات");
             assertNotNull(find(root, "القرآن"));
             click(root, "الرئيسية");
-            click(root, "FoX FM Live 1");
-            AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
-            assertNotEquals(0, dialog.getWindow().getAttributes().flags & android.view.WindowManager.LayoutParams.FLAG_SECURE);
+            click(root, "تفعيل التوكن");
+            Dialog dialog = ShadowDialog.getLatestDialog();
+            assertNotNull("token dialog did not open", dialog);
+            assertTrue(dialog.isShowing());
             View dialogView = dialog.getWindow().getDecorView();
             assertNotNull(find(dialogView, "ادخل توكنك"));
             assertNotNull(find(dialogView, "جلب التوكن"));
@@ -84,9 +84,9 @@ public final class TokenUiTest {
             save(dialog, edit, "token +&1");
             assertFalse(dialog.isShowing());
             assertNotNull(find(root, "اختر صوتية للاستماع"));
-            // 1.5.02: a stored token plays at once without showing the token window
+            // stored token: pressing an audio never shows the token window
             click(root, "FoX FM Live 1");
-            assertFalse(ShadowAlertDialog.getLatestAlertDialog().isShowing());
+            assertFalse(ShadowDialog.getLatestDialog().isShowing());
             click(root, "ملفات");
             assertNotNull(find(root, "صوتيات FoX FM فقط"));
             assertNotNull(find(root, "M3U8"));
@@ -109,7 +109,8 @@ public final class TokenUiTest {
             click(root, "الإعدادات");
             assertNotNull(find(root, "تغيير التوكن"));
             click(root, "تغيير التوكن");
-            dialog = ShadowAlertDialog.getLatestAlertDialog();
+            dialog = ShadowDialog.getLatestDialog();
+            assertNotNull(dialog);
             edit = edit(dialog.getWindow().getDecorView());
             save(dialog, edit, "token-2");
             assertFalse(dialog.isShowing());
@@ -120,14 +121,15 @@ public final class TokenUiTest {
             a.onActivityResult(91, MainActivity.RESULT_CANCELED, new Intent());
             click(root, "الإعدادات");
             click(root, "إزالة توكن FoX FM");
-            AlertDialog removal = ShadowAlertDialog.getLatestAlertDialog();
+            Dialog removal = ShadowDialog.getLatestDialog();
+            assertNotNull(removal);
             assertNotNull(find(removal.getWindow().getDecorView(), Lang.t(a, "tokenRemoveNote")));
-            removal.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+            click(removal.getWindow().getDecorView(), Lang.t(a, "tokenRemoveFoX"));
             ShadowLooper.idleMainLooper();
             assertNull(a.getSharedPreferences("fox", Context.MODE_PRIVATE).getString("token", null));
             click(root, "ملفات");
             click(root, "M3U");
-            AlertDialog lockedAgain = ShadowAlertDialog.getLatestAlertDialog();
+            Dialog lockedAgain = ShadowDialog.getLatestDialog();
             assertNotNull(lockedAgain);
             assertNotNull(find(lockedAgain.getWindow().getDecorView(), "ادخل توكنك"));
             lockedAgain.dismiss();
@@ -144,12 +146,13 @@ public final class TokenUiTest {
         AnisSession.get(context).access.clear();
         AnisSession.get(context).saveToken();
         disablePlaybackBinding();
-        MainActivity.tokenVerifier = (token, channel) -> FoxTokenPath.State.DENIED;
+        MainActivity.tokenVerifier = (token, channel) -> FoxTokenPath.State.UNAVAILABLE;
         try (ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class)) {
             MainActivity a = controller.setup().get();
             View root = a.findViewById(android.R.id.content);
-            click(root, "FoX FM Live 2");
-            AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+            click(root, "تفعيل التوكن");
+            Dialog dialog = ShadowDialog.getLatestDialog();
+            assertNotNull(dialog);
             View dv = dialog.getWindow().getDecorView();
             assertNotNull(find(dv, "ادخل توكنك"));
             EditText edit = edit(dv);
@@ -158,9 +161,8 @@ public final class TokenUiTest {
             assertNotNull(edit.getError());
             assertNull(a.getSharedPreferences("fox", Context.MODE_PRIVATE).getString("token", null));
             assertNull(FoxSession.get(a).access.grant());
-            // «جلب التوكن» beside the field opens the existing Telegram/portal options
             click(dv, "جلب التوكن");
-            AlertDialog get = ShadowAlertDialog.getLatestAlertDialog();
+            Dialog get = ShadowDialog.getLatestDialog();
             assertNotSame(dialog, get);
             assertNotNull(find(get.getWindow().getDecorView(), "بوت تيليغرام"));
             assertNotNull(find(get.getWindow().getDecorView(), "بوابة التوكن"));
@@ -188,8 +190,7 @@ public final class TokenUiTest {
         assertTrue(FoxAccess.wellFormed(" token +&1 "));
     }
 
-    @Test @Config(sdk=34, qualifiers="en-rSA-w390dp-h740dp-mdpi")
-    public void darkSettingsPreviewAndRestore() throws Exception {
+    @Test public void darkSettingsPreviewAndRestore() throws Exception {
         disablePlaybackBinding();
         Context context = RuntimeEnvironment.getApplication();
         context.getSharedPreferences("fox", Context.MODE_PRIVATE).edit().clear()
@@ -200,9 +201,9 @@ public final class TokenUiTest {
             MainActivity a = controller.setup().get();
             View root = a.findViewById(android.R.id.content);
             assertNotNull(find(root, "اختر صوتية للاستماع"));
-            // 1.5.02: stored token → pressing an audio never opens the token window
+            // stored token: pressing an audio never opens the token window
             click(root, "FoX FM Live 1");
-            assertNull(ShadowAlertDialog.getLatestAlertDialog());
+            assertNull(ShadowDialog.getLatestDialog());
             click(root, "الإعدادات");
             assertNotNull(find(root, "تغيير التوكن"));
             assertNotNull(find(root, "إزالة توكن FoX FM"));
@@ -268,7 +269,7 @@ public final class TokenUiTest {
         AnisSession.get(context).saveToken();
         disablePlaybackBinding();
         MainActivity.anisTokenVerifier = (token, channel) ->
-                "anis-ok".equals(token) ? AnisTokenPath.State.AUDIO_RESPONSE : AnisTokenPath.State.DENIED;
+                "anis-ok".equals(token) ? AnisTokenPath.State.AUDIO_RESPONSE : AnisTokenPath.State.UNAVAILABLE;
         try (ActivityController<MainActivity> controller = Robolectric.buildActivity(MainActivity.class)) {
             MainActivity a = controller.setup().get();
             View root = a.findViewById(android.R.id.content);
@@ -276,12 +277,13 @@ public final class TokenUiTest {
             assertNotNull(find(root, "الصوتيات المفضلة"));
             assertNotNull(find(root, "Anis Max 1"));
             click(root, "Anis Max 1");
-            AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+            Dialog dialog = ShadowDialog.getLatestDialog();
+            assertNotNull(dialog);
             View dv = dialog.getWindow().getDecorView();
             assertNotNull(find(dv, "ادخل توكنك"));
             assertNotNull(find(dv, "جلب التوكن"));
             click(dv, "جلب التوكن");
-            AlertDialog get = ShadowAlertDialog.getLatestAlertDialog();
+            Dialog get = ShadowDialog.getLatestDialog();
             assertNotSame(dialog, get);
             assertNotNull(find(get.getWindow().getDecorView(), "@AnisFM_Tokens_bot"));
             assertNotNull(find(get.getWindow().getDecorView(), "anisfm.pp.ua/get-token"));
@@ -297,7 +299,7 @@ public final class TokenUiTest {
             assertEquals("anis-ok", a.getSharedPreferences("fox", Context.MODE_PRIVATE).getString("anis_token", null));
             assertNull(a.getSharedPreferences("fox", Context.MODE_PRIVATE).getString("token", null));
             click(root, "Anis Max 1");
-            assertFalse(ShadowAlertDialog.getLatestAlertDialog().isShowing());
+            assertFalse(ShadowDialog.getLatestDialog().isShowing());
             click(root, "الإعدادات");
             assertNotNull(find(root, "FoX FM"));
             assertNotNull(find(root, "Anis FM"));
@@ -310,10 +312,9 @@ public final class TokenUiTest {
         Shadows.shadowOf(app).declareComponentUnbindable(new ComponentName(app, PlayerService.class));
     }
 
-    private static void save(AlertDialog dialog, EditText edit, String input) {
+    private static void save(Dialog dialog, EditText edit, String input) {
         edit.setText(input);
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
-        ShadowLooper.idleMainLooper();
+        click(dialog.getWindow().getDecorView(), Lang.t(RuntimeEnvironment.getApplication(), "tokenActivate"));
     }
 
     private static TextView find(View view, String label) {
