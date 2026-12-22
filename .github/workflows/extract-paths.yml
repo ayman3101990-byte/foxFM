@@ -14,9 +14,47 @@ jobs:
 
       - name: Extract Sat Air paths
         run: |
-          grep -rhoE 'https://pub-01ffc6064b9b435aa726a53a561a6f53\.r2\.dev/[^"[:space:]<>)]+' --include='*.json' --include='*.js' --include='*.html' . | sed 's#.*r2\.dev/##' | sort -u > sat-air-paths.txt || true
-          wc -l sat-air-paths.txt
-          head -20 sat-air-paths.txt
+          python3 - <<'PY'
+          import os, re, collections
+          exts = ('.json', '.js', '.html')
+          files = []
+          for root, dirs, fs in os.walk('.'):
+              if '.git' in root.split(os.sep):
+                  continue
+              for f in fs:
+                  if f.lower().endswith(exts):
+                      files.append(os.path.join(root, f))
+          print('files', len(files))
+          url_re = re.compile(r'https?://[^"\'\s<>)]+')
+          hosts = collections.Counter()
+          r2 = set()
+          r2files = []
+          for p in files:
+              try:
+                  t = open(p, encoding='utf-8', errors='ignore').read()
+              except Exception:
+                  continue
+              for u in url_re.findall(t):
+                  parts = u.split('/')
+                  if len(parts) > 2:
+                      hosts[parts[2]] += 1
+                  if 'r2.dev' in u:
+                      r2.add(u)
+              if 'r2.dev' in t:
+                  r2files.append(p)
+          print('r2 files:', r2files[:20])
+          for h, c in hosts.most_common(20):
+              print(c, h)
+          paths = sorted({u.split('r2.dev/', 1)[1] for u in r2 if 'r2.dev/' in u})
+          open('sat-air-paths.txt', 'w').write('\n'.join(paths) + ('\n' if paths else ''))
+          print('paths', len(paths))
+          print('\n'.join(paths[:20]))
+          try:
+              ch = open('src/main/assets/satair_web/data/channels.json', encoding='utf-8', errors='ignore').read()
+              print('channels.json head:', ch[:600])
+          except Exception as e:
+              print('channels.json read error', e)
+          PY
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
