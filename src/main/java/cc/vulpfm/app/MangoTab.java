@@ -1083,7 +1083,9 @@ final class MangoTab {
             content.addView(p, blockLp(12));
             return;
         }
-        for (final MangoClient.AudioItem item : audios) {
+        for (int idx = 0; idx < audios.size(); idx++) {
+            final int pos = idx;
+            final MangoClient.AudioItem item = audios.get(idx);
             LinearLayout row = new LinearLayout(a);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
@@ -1108,6 +1110,16 @@ final class MangoTab {
                     render();
                 });
             } else {
+                TextView up = pill("▲", cText());
+                up.setEnabled(pos > 0);
+                up.setAlpha(pos > 0 ? 1f : 0.35f);
+                up.setOnClickListener(v -> moveAudio(pos, -1));
+                row.addView(up);
+                TextView down = pill("▼", cText());
+                down.setEnabled(pos < audios.size() - 1);
+                down.setAlpha(pos < audios.size() - 1 ? 1f : 0.35f);
+                down.setOnClickListener(v -> moveAudio(pos, 1));
+                row.addView(down);
                 TextView del = pill(s("حذف", "Delete"), RED);
                 del.setOnClickListener(v -> confirmDeleteAudio(item));
                 row.addView(del);
@@ -1128,6 +1140,34 @@ final class MangoTab {
         return p;
     }
 
+    private void moveAudio(final int pos, final int dir) {
+        if (currentDevice == null || token == null || token.isEmpty()) return;
+        final int target = pos + dir;
+        if (pos < 0 || target < 0 || target >= audios.size()) return;
+        final MangoClient.AudioItem a = audios.get(pos);
+        final MangoClient.AudioItem b = audios.get(target);
+        if (a.id == null || a.id.isEmpty() || b.id == null || b.id.isEmpty()) return;
+        final String sn = currentDevice.stbId;
+        final String sa = a.showNo == null || a.showNo.isEmpty() ? String.valueOf(pos + 1) : a.showNo;
+        final String sb = b.showNo == null || b.showNo.isEmpty() ? String.valueOf(target + 1) : b.showNo;
+        io.execute(() -> {
+            try {
+                MangoClient.sortAudio(token, a.id, sb, b.id, sa);
+                main.post(() -> {
+                    try {
+                        if (target < audios.size() && pos < audios.size()) java.util.Collections.swap(audios, pos, target);
+                        render();
+                        loadAudios();
+                    } catch (Throwable t) { }
+                });
+            } catch (Exception e) {
+                main.post(() -> {
+                    if (handleSessionExpired(e)) return;
+                    toast(s("Could not save the order", "Could not save the order"));
+                });
+            }
+        });
+    }
     private void loadAudios() {
         if (currentDevice == null || loadingAudios) return;
         loadingAudios = true;

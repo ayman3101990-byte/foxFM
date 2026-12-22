@@ -9,25 +9,25 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
   <style>
     *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-    body{background:linear-gradient(135deg,#0f172a,#1e293b);min-height:100vh;color:#fff;padding:20px}
+    body{background:linear-gradient(135deg,#0f0f13,#1d1d24);min-height:100vh;color:#fff;padding:20px}
     .wrap{max-width:900px;margin:0 auto}
     .hdr{text-align:center;margin-bottom:28px}
-    .hdr h1{font-size:26px;font-weight:800;background:linear-gradient(135deg,#a78bfa,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hdr h1{font-size:26px;font-weight:800;background:linear-gradient(135deg,#ff9a3d,#ff7a00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
     .hdr p{color:#94a3b8;font-size:13px;margin-top:6px;line-height:1.6}
     .card{background:rgba(30,41,59,0.75);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08);border-radius:18px;padding:24px;margin-bottom:20px}
     .card h2{font-size:17px;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:8px}
     .fg{margin-bottom:16px}
     .fg>label{display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
     input[type=date],input[type=text]{width:100%;background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:#fff;font-size:14px;outline:0}
-    input:focus{border-color:#8b5cf6;box-shadow:0 0 0 3px rgba(139,92,246,0.12)}
+    input:focus{border-color:#ff7a00;box-shadow:0 0 0 3px rgba(139,92,246,0.12)}
     .btn{border:none;color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:7px}
     .btn:hover{transform:translateY(-1px)}
     .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-    .btn-purple{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 4px 14px rgba(139,92,246,0.35)}
+    .btn-purple{background:linear-gradient(135deg,#ff7a00,#b84d00);box-shadow:0 4px 14px rgba(139,92,246,0.35)}
     .btn-green{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 4px 14px rgba(16,185,129,0.35)}
     .btn-ghost{background:rgba(100,116,139,0.15);box-shadow:none}
     .st{padding:14px 20px;border-radius:10px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px}
-    .st.info{background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);color:#a78bfa}
+    .st.info{background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);color:#ff9a3d}
     .st.ok{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);color:#22c55e}
     .st.err{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);color:#ef4444}
     .st.warn{background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.25);color:#facc15}
@@ -40,13 +40,13 @@
     .mcard{padding:14px 16px;background:rgba(15,23,42,0.5);border:1px solid rgba(255,255,255,0.06);border-radius:12px}
     .mcard .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
     .mcard .teams{font-weight:700;font-size:14px;flex:1;min-width:200px}
-    .mcard .time{color:#a78bfa;font-size:13px;font-weight:700}
+    .mcard .time{color:#ff9a3d;font-size:13px;font-weight:700}
     .mcard .chs{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
     .chtag{display:inline-block;padding:3px 8px;border-radius:5px;font-size:10px;font-weight:600}
     .chtag.new{background:rgba(16,185,129,0.12);color:#6ee7b7;border:1px solid rgba(16,185,129,0.2)}
     .chtag.old{background:rgba(100,116,139,0.1);color:#94a3b8;border:1px solid rgba(100,116,139,0.15)}
     .pbar{height:6px;background:rgba(15,23,42,0.8);border-radius:3px;overflow:hidden;margin:10px 0}
-    .pbar .fill{height:100%;background:linear-gradient(90deg,#8b5cf6,#10b981);border-radius:3px;transition:width .3s}
+    .pbar .fill{height:100%;background:linear-gradient(90deg,#ff7a00,#10b981);border-radius:3px;transition:width .3s}
     .badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:700}
     .badge.found{background:rgba(16,185,129,0.15);color:#22c55e}
     .badge.miss{background:rgba(239,68,68,0.1);color:#f87171}
@@ -54,9 +54,9 @@
     .grp{margin-bottom:16px}
     .grp-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:8px 12px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.15);border-radius:10px}
     .grp-hdr .name{font-weight:700;font-size:14px;flex:1}
-    .grp-hdr .cnt{font-size:12px;color:#a78bfa;font-weight:600}
+    .grp-hdr .cnt{font-size:12px;color:#ff9a3d;font-weight:600}
     .dbg{margin-top:14px;padding:14px;background:rgba(0,0,0,0.4);border:1px solid rgba(139,92,246,0.15);border-radius:10px;font-size:11px;max-height:500px;overflow-y:auto;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-all;color:#94a3b8;font-family:'Courier New',monospace;line-height:1.5}
-    .dbg .ok{color:#22c55e} .dbg .er{color:#ef4444} .dbg .hl{color:#facc15} .dbg .inf{color:#60a5fa}
+    .dbg .ok{color:#22c55e} .dbg .er{color:#ef4444} .dbg .hl{color:#facc15} .dbg .inf{color:#ff8a33}
   </style>
 </head>
 <body>
@@ -167,7 +167,7 @@
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.07)">
       <button class="btn btn-ghost" onclick="exportDictCSV()" style="font-size:12px;padding:7px 14px;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);color:#6ee7b7">📥 تصدير CSV</button>
       <label style="cursor:pointer">
-        <span class="btn btn-ghost" style="font-size:12px;padding:7px 14px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);color:#c4b5fd;display:inline-flex;align-items:center;gap:6px">📤 استيراد CSV</span>
+        <span class="btn btn-ghost" style="font-size:12px;padding:7px 14px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);color:#ffc08a;display:inline-flex;align-items:center;gap:6px">📤 استيراد CSV</span>
         <input type="file" id="csvImportInput" accept=".csv" onchange="importDictCSV(event)" style="display:none">
       </label>
       <button class="btn btn-ghost" onclick="loadAllDictEntries()" style="font-size:12px;padding:7px 14px">📋 عرض الكل</button>
@@ -178,8 +178,8 @@
 
     <!-- Edit Modal -->
     <div id="editModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:9999;align-items:center;justify-content:center">
-      <div style="background:#1e293b;border:1px solid rgba(139,92,246,0.3);border-radius:16px;padding:24px;width:420px;max-width:95vw">
-        <h3 style="font-size:15px;font-weight:700;margin-bottom:16px;color:#a78bfa">✏️ تعديل الفريق</h3>
+      <div style="background:#1d1d24;border:1px solid rgba(139,92,246,0.3);border-radius:16px;padding:24px;width:420px;max-width:95vw">
+        <h3 style="font-size:15px;font-weight:700;margin-bottom:16px;color:#ff9a3d">✏️ تعديل الفريق</h3>
         <input type="hidden" id="editDocId">
         <div class="fg"><label>الاسم بالعربي</label><input type="text" id="editAr" style="direction:rtl"></div>
         <div class="fg"><label>الاسم بالإنجليزي / Slug</label><input type="text" id="editEn" style="direction:ltr"></div>
@@ -198,7 +198,7 @@
 
   <!-- Matches -->
   <div class="card" id="matchesCard" style="display:none">
-    <h2>⚽ المباريات <span id="matchCount" style="font-weight:400;font-size:13px;color:#a78bfa"></span></h2>
+    <h2>⚽ المباريات <span id="matchCount" style="font-weight:400;font-size:13px;color:#ff9a3d"></span></h2>
     <div id="matchesList" class="mlist"></div>
   </div>
 
@@ -283,12 +283,12 @@ function showAuthGate() {
   overlay.id = 'authGate';
   overlay.innerHTML = `
     <div style="position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:9999">
-      <div style="background:#1e293b;border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:32px;width:360px;text-align:center">
+      <div style="background:#1d1d24;border:1px solid rgba(255,255,255,0.1);border-radius:18px;padding:32px;width:360px;text-align:center">
         <h2 style="font-size:20px;font-weight:800;margin-bottom:6px;color:#fff">🔒 تسجيل دخول الأدمن</h2>
         <p style="color:#94a3b8;font-size:12px;margin-bottom:20px">سجل دخول عشان تقدر تستورد البيانات</p>
         <input id="authEmail" type="email" placeholder="الإيميل" style="width:100%;background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:#fff;font-size:14px;margin-bottom:10px;outline:0">
         <input id="authPass" type="password" placeholder="الباسوورد" style="width:100%;background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:#fff;font-size:14px;margin-bottom:16px;outline:0">
-        <button onclick="doLogin()" style="width:100%;border:none;color:#fff;padding:12px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#8b5cf6,#6d28d9)">دخول</button>
+        <button onclick="doLogin()" style="width:100%;border:none;color:#fff;padding:12px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#ff7a00,#b84d00)">دخول</button>
         <p id="authErr" style="color:#ef4444;font-size:12px;margin-top:10px;display:none"></p>
       </div>
     </div>`;
@@ -794,7 +794,7 @@ function renderMatches() {
   for (const date of sortedDates) {
     const dayMatches = Object.values(byDate[date]).reduce((s, c) => s + c.matches.length, 0);
     html += `<div style="margin-top:16px;padding:10px 14px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.25);border-radius:12px;display:flex;align-items:center;justify-content:space-between">
-      <span style="font-weight:700;color:#a78bfa;font-size:14px">📅 ${date}</span>
+      <span style="font-weight:700;color:#ff9a3d;font-size:14px">📅 ${date}</span>
       <span style="color:#64748b;font-size:12px">${dayMatches} مباراة</span>
     </div>`;
     
@@ -818,7 +818,7 @@ function renderMatches() {
             <span class="teams">${m.team1} vs ${m.team2}</span>
             <span class="time">${m.time || ''}</span>
           </div>
-          ${en1 || en2 ? `<div style="font-size:10px;color:#475569;margin-top:2px">${en1||'❓'} vs ${en2||'❓'}</div>` : `<div style="font-size:10px;color:#f59e0b;margin-top:2px">⚠️ مش في القاموس</div>`}
+          ${en1 || en2 ? `<div style="font-size:10px;color:#4a4a55;margin-top:2px">${en1||'❓'} vs ${en2||'❓'}</div>` : `<div style="font-size:10px;color:#f59e0b;margin-top:2px">⚠️ مش في القاموس</div>`}
           ${chNames.length ? `<div class="chs">${chNames.map(c => `<span class="chtag old">${c}</span>`).join('')}</div>` : '<div style="font-size:11px;color:#64748b;margin-top:4px">📡 بدون قنوات</div>'}
         </div>`;
       }
@@ -1375,7 +1375,7 @@ async function fetchAllChannels() {
     const m = fbMatches[i];
     const pct = Math.round((i + 1) / fbMatches.length * 100);
     progDiv.innerHTML = `
-      <div style="font-size:13px;font-weight:600;color:#c4b5fd;margin-bottom:6px">${i+1}/${fbMatches.length}: ${m.team1} vs ${m.team2}</div>
+      <div style="font-size:13px;font-weight:600;color:#ffc08a;margin-bottom:6px">${i+1}/${fbMatches.length}: ${m.team1} vs ${m.team2}</div>
       <div class="pbar"><div class="fill" style="width:${pct}%"></div></div>
       <div style="display:flex;gap:12px;font-size:11px;margin-top:4px">
         <span style="color:#22c55e">✅ ${updated}</span>
@@ -1738,11 +1738,11 @@ async function fetchAllChannels() {
         </div>
         ${r.chs.length?`<div class="chs" style="margin-top:6px">${r.chs.map(c=>`<span class="chtag new">${typeof c==='string'?c:c.name+' ('+c.country+')'}</span>`).join('')}</div>`:''}
         ${r.status==='no_dict'?`<div style="font-size:10px;color:#f59e0b;margin-top:4px">⚠️ "${r.team1}" / "${r.team2}"</div>`:''}
-        ${r.matchUrl?`<div style="font-size:9px;color:#475569;margin-top:4px;direction:ltr;word-break:break-all">🔗 ${r.matchUrl}</div>`:''}
+        ${r.matchUrl?`<div style="font-size:9px;color:#4a4a55;margin-top:4px;direction:ltr;word-break:break-all">🔗 ${r.matchUrl}</div>`:''}
         ${r.en1||r.en2?`<div style="font-size:9px;color:#64748b;margin-top:2px;direction:ltr">${r.en1||'?'} vs ${r.en2||'?'}</div>`:''}
-        ${r.info?`<div style="font-size:9px;color:#a78bfa;margin-top:2px;direction:ltr">📋 ${r.info}</div>`:''}
+        ${r.info?`<div style="font-size:9px;color:#ff9a3d;margin-top:2px;direction:ltr">📋 ${r.info}</div>`:''}
         <div style="margin-top:8px;padding:8px;background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.2);border-radius:8px">
-          <div style="font-size:11px;color:#a78bfa;font-weight:600;margin-bottom:4px">${r.status==='ok' ? '🔄 تحديث القنوات بلينك تاني:' : '🔗 أضف لينك الماتش يدوي:'}</div>
+          <div style="font-size:11px;color:#ff9a3d;font-weight:600;margin-bottom:4px">${r.status==='ok' ? '🔄 تحديث القنوات بلينك تاني:' : '🔗 أضف لينك الماتش يدوي:'}</div>
           ${r.status==='no_url' && r.slug1 && r.slug2 ? `
           <div style="display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap">
             <a href="https://www.livesoccertv.com/schedules/${r.date || ''}" target="_blank" 
@@ -1822,7 +1822,7 @@ async function autoTryUrl(idx) {
   if (!r || !r.slug1 || !r.slug2) return;
   
   const resultDiv = document.getElementById('manual-result-' + idx);
-  resultDiv.innerHTML = '<span style="color:#818cf8;font-size:11px">⏳ بيدور...</span>';
+  resultDiv.innerHTML = '<span style="color:#ffa15c;font-size:11px">⏳ بيدور...</span>';
   
   // Get known countries from dictionary
   const country1 = findCountry(r.team1);
@@ -1866,7 +1866,7 @@ async function autoTryUrl(idx) {
       if (matchUrl) break;
       for (const trySlug of [...new Set(slugVariants)].slice(0, 5)) {
         try {
-          resultDiv.innerHTML = `<span style="color:#818cf8;font-size:10px">🔍 ${trySlug} (${country})...</span>`;
+          resultDiv.innerHTML = `<span style="color:#ffa15c;font-size:10px">🔍 ${trySlug} (${country})...</span>`;
           const teamHtml = await fetchViaProxy(`https://www.livesoccertv.com/teams/${country}/${trySlug}/`);
           if (!teamHtml || !teamHtml.includes('/match/')) continue;
           
@@ -1926,7 +1926,7 @@ async function fetchManualUrl(idx) {
     return;
   }
   
-  resultDiv.innerHTML = '<span style="color:#818cf8;font-size:11px">⏳ جاري الجلب...</span>';
+  resultDiv.innerHTML = '<span style="color:#ffa15c;font-size:11px">⏳ جاري الجلب...</span>';
   
   const extracted = await extractMatchAndChannels(url);
   const chs = extracted ? extracted.channels : [];
@@ -1963,7 +1963,7 @@ async function fetchSingleUrl(idx, matchId) {
     return;
   }
   
-  resultDiv.innerHTML = '<span style="color:#818cf8;font-size:11px">⏳ جاري الجلب...</span>';
+  resultDiv.innerHTML = '<span style="color:#ffa15c;font-size:11px">⏳ جاري الجلب...</span>';
   
   const m = fbMatches.find(x => x.id === matchId);
   if (!m) { resultDiv.innerHTML = '<span style="color:#ef4444;font-size:11px">❌ مباراة مش موجودة</span>'; return; }
@@ -2341,7 +2341,7 @@ async function searchDict() {
   
   if (!query) { resultsDiv.innerHTML = '<span style="color:#94a3b8;font-size:11px">اكتب اسم للبحث</span>'; return; }
   
-  resultsDiv.innerHTML = '<span style="color:#818cf8;font-size:11px">⏳ بحث...</span>';
+  resultsDiv.innerHTML = '<span style="color:#ffa15c;font-size:11px">⏳ بحث...</span>';
   
   try {
     const snap = await db.collection('teamDict').get();
@@ -2368,8 +2368,8 @@ async function searchDict() {
       <div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(15,23,42,0.5);border:1px solid rgba(255,255,255,0.06);border-radius:8px;margin-bottom:4px;font-size:12px">
         <span style="font-weight:700;color:#fff;min-width:100px">${m.ar||''}</span>
         <span style="color:#64748b">→</span>
-        <span style="color:#a78bfa;flex:1;direction:ltr">${m.slug||m.en||''}${m.country?' <span style="color:#f59e0b;font-size:10px">('+m.country+')</span>':''}</span>
-        <button onclick="openEditModal('${m.id}','${arSafe}','${enSafe}','${countrySafe}')" style="background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);color:#c4b5fd;border-radius:6px;padding:2px 8px;font-size:10px;cursor:pointer">✏️</button>
+        <span style="color:#ff9a3d;flex:1;direction:ltr">${m.slug||m.en||''}${m.country?' <span style="color:#f59e0b;font-size:10px">('+m.country+')</span>':''}</span>
+        <button onclick="openEditModal('${m.id}','${arSafe}','${enSafe}','${countrySafe}')" style="background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);color:#ffc08a;border-radius:6px;padding:2px 8px;font-size:10px;cursor:pointer">✏️</button>
         <button onclick="deleteDict('${m.id}')" style="background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#f87171;border-radius:6px;padding:2px 8px;font-size:10px;cursor:pointer">🗑️</button>
       </div>`;
     }).join('') + `<div style="font-size:10px;color:#64748b;margin-top:6px">${matches.length} نتيجة</div>`;
@@ -2491,7 +2491,7 @@ async function importDictCSV(event) {
 // ============ DICT: LOAD ALL ============
 async function loadAllDictEntries() {
   const resultsDiv = document.getElementById('dictResults');
-  resultsDiv.innerHTML = '<span style="color:#818cf8;font-size:11px">⏳ جاري التحميل...</span>';
+  resultsDiv.innerHTML = '<span style="color:#ffa15c;font-size:11px">⏳ جاري التحميل...</span>';
   try {
     const snap = await db.collection('teamDict').get();
     if (snap.empty) { resultsDiv.innerHTML = '<span style="color:#f59e0b;font-size:11px">⚠️ القاموس فاضي</span>'; return; }
@@ -2503,8 +2503,8 @@ async function loadAllDictEntries() {
       return `<div style="display:flex;align-items:center;gap:8px;padding:6px 10px;background:rgba(15,23,42,0.5);border:1px solid rgba(255,255,255,0.06);border-radius:8px;margin-bottom:4px;font-size:12px">
         <span style="font-weight:700;color:#fff;min-width:120px">${m.ar||''}</span>
         <span style="color:#64748b">→</span>
-        <span style="color:#a78bfa;flex:1;direction:ltr">${m.slug||m.en||''}${m.country?' <span style="color:#f59e0b;font-size:10px">('+m.country+')</span>':''}</span>
-        <button onclick="openEditModal('${m.id}','${arSafe}','${enSafe}','${countrySafe}')" style="background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);color:#c4b5fd;border-radius:6px;padding:2px 8px;font-size:10px;cursor:pointer">✏️</button>
+        <span style="color:#ff9a3d;flex:1;direction:ltr">${m.slug||m.en||''}${m.country?' <span style="color:#f59e0b;font-size:10px">('+m.country+')</span>':''}</span>
+        <button onclick="openEditModal('${m.id}','${arSafe}','${enSafe}','${countrySafe}')" style="background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.3);color:#ffc08a;border-radius:6px;padding:2px 8px;font-size:10px;cursor:pointer">✏️</button>
         <button onclick="deleteDict('${m.id}')" style="background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#f87171;border-radius:6px;padding:2px 8px;font-size:10px;cursor:pointer">🗑️</button>
       </div>`;
     }).join('') + `<div style="font-size:10px;color:#64748b;margin-top:8px">${snap.size} فريق في القاموس</div>`;

@@ -8,24 +8,24 @@
   <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
   <style>
     *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-    body{background:linear-gradient(135deg,#0f172a,#1e293b);min-height:100vh;color:#fff;padding:20px}
+    body{background:linear-gradient(135deg,#0f0f13,#1d1d24);min-height:100vh;color:#fff;padding:20px}
     .wrap{max-width:900px;margin:0 auto}
     
     /* Header */
     .hdr{text-align:center;margin-bottom:28px}
-    .hdr h1{font-size:28px;font-weight:800;background:linear-gradient(135deg,#60a5fa,#3b82f6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+    .hdr h1{font-size:28px;font-weight:800;background:linear-gradient(135deg,#ff8a33,#ff6a00);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
     .hdr p{color:#94a3b8;font-size:13px;margin-top:4px}
     
     /* Source Tabs */
     .tabs{display:flex;gap:0;margin-bottom:24px;background:rgba(15,23,42,0.6);border-radius:14px;padding:4px;border:1px solid rgba(255,255,255,0.06)}
     .tab{flex:1;padding:12px;text-align:center;border-radius:10px;cursor:pointer;font-weight:700;font-size:14px;transition:.25s;color:#64748b;user-select:none}
-    .tab:hover{color:#cbd5e1}
+    .tab:hover{color:#d8c8b8}
     .tab.on{color:#fff}
-    .tab.yk.on{background:linear-gradient(135deg,#3b82f6,#2563eb);box-shadow:0 4px 16px rgba(59,130,246,0.35)}
-    .tab.lst.on{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 4px 16px rgba(139,92,246,0.35)}
+    .tab.yk.on{background:linear-gradient(135deg,#ff6a00,#e85d00);box-shadow:0 4px 16px rgba(59,130,246,0.35)}
+    .tab.lst.on{background:linear-gradient(135deg,#ff7a00,#b84d00);box-shadow:0 4px 16px rgba(139,92,246,0.35)}
     .tab.fg.on{background:linear-gradient(135deg,#f59e0b,#d97706);box-shadow:0 4px 16px rgba(245,158,11,0.35)}
     .tab.api.on{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 4px 16px rgba(16,185,129,0.35)}
-    .tab.one.on{background:linear-gradient(135deg,#3b82f6,#1d4ed8);box-shadow:0 4px 16px rgba(59,130,246,0.35)}
+    .tab.one.on{background:linear-gradient(135deg,#ff6a00,#c94e00);box-shadow:0 4px 16px rgba(59,130,246,0.35)}
     .src{display:none}.src.on{display:block}
     
     /* Card */
@@ -36,14 +36,14 @@
     .fg{margin-bottom:16px}
     .fg>label{display:block;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
     input[type=date],select{width:100%;background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:11px 14px;color:#fff;font-size:14px;outline:0;transition:.2s}
-    input[type=date]:focus,select:focus{border-color:#3b82f6;box-shadow:0 0 0 3px rgba(59,130,246,0.12)}
+    input[type=date]:focus,select:focus{border-color:#ff6a00;box-shadow:0 0 0 3px rgba(59,130,246,0.12)}
     
     /* Buttons */
     .btn{border:none;color:#fff;padding:12px 28px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:7px}
     .btn:hover{transform:translateY(-1px)}
     .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-    .btn-blue{background:linear-gradient(135deg,#3b82f6,#2563eb);box-shadow:0 4px 14px rgba(59,130,246,0.35)}
-    .btn-purple{background:linear-gradient(135deg,#8b5cf6,#6d28d9);box-shadow:0 4px 14px rgba(139,92,246,0.35)}
+    .btn-blue{background:linear-gradient(135deg,#ff6a00,#e85d00);box-shadow:0 4px 14px rgba(59,130,246,0.35)}
+    .btn-purple{background:linear-gradient(135deg,#ff7a00,#b84d00);box-shadow:0 4px 14px rgba(139,92,246,0.35)}
     .btn-green{background:linear-gradient(135deg,#10b981,#059669);box-shadow:0 4px 14px rgba(16,185,129,0.35)}
     .btn-ghost{background:rgba(100,116,139,0.15);box-shadow:none}
     
@@ -61,7 +61,7 @@
     
     /* Status */
     .st{padding:14px 20px;border-radius:10px;margin-bottom:14px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px}
-    .st.info{background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);color:#60a5fa}
+    .st.info{background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.25);color:#ff8a33}
     .st.ok{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);color:#22c55e}
     .st.err{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);color:#ef4444}
     
@@ -75,11 +75,11 @@
     .mcard .teams{font-weight:700;font-size:14px}
     .mcard .comp{font-size:11px;color:#94a3b8;margin-top:3px}
     .mcard .chs{margin-top:6px;display:flex;flex-wrap:wrap;gap:4px}
-    .chtag{display:inline-block;padding:3px 8px;border-radius:5px;font-size:10px;font-weight:600;background:rgba(139,92,246,0.12);color:#c4b5fd;border:1px solid rgba(139,92,246,0.2)}
+    .chtag{display:inline-block;padding:3px 8px;border-radius:5px;font-size:10px;font-weight:600;background:rgba(139,92,246,0.12);color:#ffc08a;border:1px solid rgba(139,92,246,0.2)}
     
     /* Progress */
     .pbar{height:6px;background:rgba(15,23,42,0.8);border-radius:3px;overflow:hidden;margin:10px 0}
-    .pbar .fill{height:100%;background:linear-gradient(90deg,#8b5cf6,#10b981);border-radius:3px;transition:width .3s}
+    .pbar .fill{height:100%;background:linear-gradient(90deg,#ff7a00,#10b981);border-radius:3px;transition:width .3s}
     
     /* Actions */
     .acts{display:flex;gap:10px;justify-content:center;margin-top:20px;flex-wrap:wrap}
@@ -87,7 +87,7 @@
     /* Stats */
     .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
     .scard{background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.15);border-radius:10px;padding:14px;text-align:center}
-    .scard b{display:block;font-size:26px;color:#60a5fa}
+    .scard b{display:block;font-size:26px;color:#ff8a33}
     .scard span{font-size:12px;color:#94a3b8}
     
     .link-row{display:flex;gap:8px;margin-top:8px}
@@ -239,8 +239,8 @@
       <div class="fg">
         <label>الدول (هيجيب القنوات الناقلة فيها)</label>
         <div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap">
-          <button onclick="lstGroup('mena')" style="background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.25);color:#93c5fd;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:600">🌍 MENA</button>
-          <button onclick="lstGroup('euro')" style="background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.25);color:#c4b5fd;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:600">🇪🇺 أوروبا</button>
+          <button onclick="lstGroup('mena')" style="background:rgba(59,130,246,0.12);border:1px solid rgba(59,130,246,0.25);color:#ffb27a;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:600">🌍 MENA</button>
+          <button onclick="lstGroup('euro')" style="background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.25);color:#ffc08a;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:600">🇪🇺 أوروبا</button>
           <button onclick="lstGroup('asia')" style="background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.25);color:#fcd34d;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:600">🌏 آسيا</button>
           <button onclick="lstGroup('africa')" style="background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);color:#6ee7b7;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:600">🌍 أفريقيا</button>
           <button onclick="lstGroup('americas')" style="background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.25);color:#fca5a5;padding:4px 10px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:600">🌎 أمريكا</button>
@@ -353,11 +353,11 @@
 
     <!-- LST Match Results -->
     <div class="card" id="lstResults" style="display:none;border-color:rgba(139,92,246,0.2)">
-      <h2>⚽ المباريات المتاحة <span id="lstCount" style="font-weight:400;font-size:13px;color:#a78bfa;margin-right:8px"></span></h2>
+      <h2>⚽ المباريات المتاحة <span id="lstCount" style="font-weight:400;font-size:13px;color:#ff9a3d;margin-right:8px"></span></h2>
       <p style="color:#94a3b8;font-size:11px;margin-bottom:14px">اختار المباريات اللي عايز تستوردها - هيجيب القنوات لكل واحدة أوتوماتيك</p>
       
       <div style="display:flex;gap:8px;margin-bottom:12px">
-        <button onclick="lstToggleAll(true)" style="background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.25);color:#c4b5fd;padding:6px 14px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:600">✅ اختار الكل</button>
+        <button onclick="lstToggleAll(true)" style="background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.25);color:#ffc08a;padding:6px 14px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:600">✅ اختار الكل</button>
         <button onclick="lstToggleAll(false)" style="background:rgba(15,23,42,0.5);border:1px solid rgba(255,255,255,0.06);color:#64748b;padding:6px 14px;border-radius:7px;cursor:pointer;font-size:12px;font-weight:600">❌ إلغاء الكل</button>
       </div>
       
@@ -1335,7 +1335,7 @@ function lstShowResults() {
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;padding:8px 12px;background:rgba(139,92,246,0.1);border:1px solid rgba(139,92,246,0.2);border-radius:10px;">
         <span style="font-size:18px">${emoji}</span>
         <span style="font-weight:700;font-size:14px;flex:1">${comp}</span>
-        <span style="font-size:12px;color:#a78bfa;font-weight:600">${matches.length} مباراة</span>
+        <span style="font-size:12px;color:#ff9a3d;font-weight:600">${matches.length} مباراة</span>
       </div>`;
     
     for (const m of matches) {
@@ -1345,7 +1345,7 @@ function lstShowResults() {
           <div style="flex:1;min-width:0">
             <div class="teams">${m.team1} vs ${m.team2}</div>
           </div>
-          <select class="compSel" data-idx="${m.idx}" style="background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.08);border-radius:6px;color:#a78bfa;font-size:10px;padding:3px 6px;max-width:140px;cursor:pointer" onclick="event.stopPropagation()" onchange="event.stopPropagation();lstMatches[${m.idx}].competition=this.value">
+          <select class="compSel" data-idx="${m.idx}" style="background:rgba(15,23,42,0.8);border:1px solid rgba(255,255,255,0.08);border-radius:6px;color:#ff9a3d;font-size:10px;padding:3px 6px;max-width:140px;cursor:pointer" onclick="event.stopPropagation()" onchange="event.stopPropagation();lstMatches[${m.idx}].competition=this.value">
             <option value="${comp}"${comp?` selected`:``}>${comp || 'غير محدد'}</option>
             ${compOptions.filter(c=>c!==comp).map(c=>`<option value="${c}">${c}</option>`).join('')}
             <option value="غير محدد">غير محدد</option>
@@ -1397,7 +1397,7 @@ async function lstImport() {
       const pct = Math.round((si + 1) / selected.length * 100);
       
       progDiv.innerHTML = `
-        <div style="font-size:13px;font-weight:600;color:#c4b5fd;margin-bottom:6px">${si + 1}/${selected.length}: ${m.team1} vs ${m.team2}</div>
+        <div style="font-size:13px;font-weight:600;color:#ffc08a;margin-bottom:6px">${si + 1}/${selected.length}: ${m.team1} vs ${m.team2}</div>
         <div class="pbar"><div class="fill" style="width:${pct}%"></div></div>
         <div style="color:#64748b;font-size:11px">جاري جلب القنوات الناقلة...</div>
         <div id="lstDebugLive" style="margin-top:8px;font-family:monospace;font-size:10px;color:#64748b;max-height:100px;overflow-y:auto;direction:ltr;text-align:left;white-space:pre-wrap;background:rgba(0,0,0,0.2);padding:8px;border-radius:6px;"></div>`;
@@ -1455,12 +1455,12 @@ async function lstImport() {
             <div style="display:flex;align-items:center;gap:8px">
               <span>${r.status === 'ok' ? '✅' : '⊘'}</span>
               <span class="teams" style="font-size:13px">${r.team1} vs ${r.team2}</span>
-              ${r.matchTime ? `<span style="color:#60a5fa;font-size:11px">${r.matchTime}</span>` : ''}
+              ${r.matchTime ? `<span style="color:#ff8a33;font-size:11px">${r.matchTime}</span>` : ''}
               ${r.status === 'dup' ? '<span style="color:#f59e0b;font-size:10px;font-weight:700">مكررة</span>' : ''}
             </div>
             ${r.compName && r.compName !== 'غير محدد' ? `<div class="comp" style="margin-top:4px">🏆 ${r.compName}</div>` : ''}
             ${r.chs?.length ? `<div class="chs" style="margin-top:6px">${r.chs.map(c => `<span class="chtag">${c}</span>`).join('')}</div>` : `<div style="margin-top:4px;font-size:10px;color:#f59e0b">⚠️ لم يتم العثور على قنوات</div>`}
-            ${r.debug ? `<details style="margin-top:6px"><summary style="font-size:10px;color:#475569;cursor:pointer">🔍 debug</summary><pre style="font-size:9px;color:#64748b;white-space:pre-wrap;margin-top:4px;background:rgba(0,0,0,0.2);padding:6px;border-radius:4px;direction:ltr;text-align:left">${r.debug}</pre></details>` : ''}
+            ${r.debug ? `<details style="margin-top:6px"><summary style="font-size:10px;color:#4a4a55;cursor:pointer">🔍 debug</summary><pre style="font-size:9px;color:#64748b;white-space:pre-wrap;margin-top:4px;background:rgba(0,0,0,0.2);padding:6px;border-radius:4px;direction:ltr;text-align:left">${r.debug}</pre></details>` : ''}
           </div>`).join('')}
       </div>`;
     
@@ -1671,11 +1671,11 @@ async function lstFetchSingle() {
   
   if (extracted.channels.length > 0) {
     let rhtml = '';
-    if (extracted.comp) rhtml += `<div style="font-weight:700;font-size:14px;color:#a78bfa;margin-bottom:10px">🏆 ${extracted.comp}</div>`;
+    if (extracted.comp) rhtml += `<div style="font-weight:700;font-size:14px;color:#ff9a3d;margin-bottom:10px">🏆 ${extracted.comp}</div>`;
     rhtml += `<div class="chs">${extracted.channels.map(c => 
       `<label style="cursor:pointer"><input type="checkbox" class="sc" value="${c}" checked style="display:none"><span class="chtag" style="cursor:pointer">${c}</span></label>`
     ).join('')}</div>`;
-    rhtml += `<details style="margin-top:10px"><summary style="font-size:10px;color:#475569;cursor:pointer">🔍 debug</summary><pre style="font-size:9px;color:#64748b;white-space:pre-wrap;margin-top:4px;background:rgba(0,0,0,0.2);padding:6px;border-radius:4px;direction:ltr;text-align:left">${extracted.debug}</pre></details>`;
+    rhtml += `<details style="margin-top:10px"><summary style="font-size:10px;color:#4a4a55;cursor:pointer">🔍 debug</summary><pre style="font-size:9px;color:#64748b;white-space:pre-wrap;margin-top:4px;background:rgba(0,0,0,0.2);padding:6px;border-radius:4px;direction:ltr;text-align:left">${extracted.debug}</pre></details>`;
     
     resList.innerHTML = rhtml;
     resCard.style.display = 'block';
@@ -2141,8 +2141,8 @@ function oneShowPreview() {
   oneMatches.forEach((m, i) => {
     html += `<div class="mi">
       <b>${m.team1}</b> ضد <b>${m.team2}</b>
-      <span style="color:#a78bfa;margin:0 6px">⏰ ${m.time}</span>
-      <span style="color:#60a5fa">${m.competition}</span>
+      <span style="color:#ff9a3d;margin:0 6px">⏰ ${m.time}</span>
+      <span style="color:#ff8a33">${m.competition}</span>
       ${m.channel !== 'غير محدد' ? `<span style="color:#10b981;margin-right:6px">📺 ${m.channel}</span>` : ''}
     </div>`;
   });

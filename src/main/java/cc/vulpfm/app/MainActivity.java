@@ -5597,6 +5597,8 @@ public class MainActivity extends Activity {
     private void showGetTokenDialog(final int brand) {
         try {
             boolean anis = brand == BRAND_ANIS;
+            int brandA = anis ? ANIS_BLUE_DEEP : ORANGE;
+            int brandB = anis ? ANIS_BLUE : ORANGE2;
             int color = anis ? anisBlue() : ORANGE;
             LinearLayout wrap = new LinearLayout(this);
             wrap.setOrientation(LinearLayout.HORIZONTAL);
@@ -5634,16 +5636,27 @@ public class MainActivity extends Activity {
             root.setOrientation(LinearLayout.VERTICAL);
             root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
             root.setPadding(dp(16), dp(14), dp(16), dp(12));
-            root.setBackground(borderBox(LINE, CARD, 1, 16));
+            root.setBackground(box(CARD, 24));
             root.addView(tv(Lang.t(this, "getToken") + " — " + Lang.t(this, anis ? "tokenAnisTitle" : "tokenFoXTitle"), TEXT, 17, true), new LinearLayout.LayoutParams(-1, -2));
             root.addView(col, new LinearLayout.LayoutParams(-1, -2));
-            TextView close = anis ? actionLabelBlue(Lang.t(this, "close")) : actionLabel(Lang.t(this, "close"));
+            TextView close = tv(Lang.t(this, "close"), WHITE, 13f, true);
+            styleTokenBtn(close, brandA, brandB);
             close.setOnClickListener(v -> { try { dialog.dismiss(); } catch (Throwable ignored) { } });
             LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-1, dp(42));
             clp.topMargin = dp(6);
             root.addView(close, clp);
             dialog.setContentView(root);
             dialog.show();
+            try {
+                android.view.Window dw = dialog.getWindow();
+                if (dw != null) {
+                    dw.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
+                    dw.setDimAmount(0.65f);
+                    android.view.WindowManager.LayoutParams wlp = dw.getAttributes();
+                    wlp.width = android.view.WindowManager.LayoutParams.MATCH_PARENT;
+                    dw.setAttributes(wlp);
+                }
+            } catch (Throwable ignored) { }
         } catch (Throwable t) {
             logCrash(t);
             try { Toast.makeText(this, Lang.t(this, "tokenInvalid"), Toast.LENGTH_SHORT).show(); } catch (Throwable ignored) { }
@@ -5655,7 +5668,7 @@ public class MainActivity extends Activity {
         box.setOrientation(LinearLayout.VERTICAL);
         box.setGravity(Gravity.CENTER);
         box.setPadding(dp(6), dp(14), dp(6), dp(12));
-        box.setBackground(borderBox(color, isDark ? 0xFF101820 : 0xFFFFFFFF, 1, 16));
+        box.setBackground(box(isDark ? 0xFF141A22 : 0xFFFFFFFF, 18));
         box.setClickable(true);
         box.setContentDescription(label + " " + sub);
         IconView ic = ico(iconKind, color);
@@ -5903,6 +5916,24 @@ public class MainActivity extends Activity {
 
     private void showTokenDialog() { showTokenDialog(BRAND_FOX); }
 
+    /** Fox/Anis token buttons: clean white text on the brand colour, fitted on one line. */
+    private void styleTokenBtn(TextView btn, int c1, int c2) {
+        try {
+            btn.setTextColor(android.graphics.Color.WHITE);
+            btn.setSingleLine(true);
+            btn.setMaxLines(1);
+            btn.setGravity(Gravity.CENTER);
+            btn.setIncludeFontPadding(false);
+            btn.setPadding(dp(4), dp(4), dp(4), dp(4));
+            btn.setMinHeight(dp(44));
+            btn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12f);
+            if (Build.VERSION.SDK_INT >= 26) {
+                btn.setAutoSizeTextTypeUniformWithConfiguration(8, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+            }
+            btn.setBackground(gradientBox(c1, c2, 12));
+        } catch (Throwable t) { logCrash(t); }
+    }
+
     /** 1.5.02: «ادخل توكنك» with a «جلب التوكن» option beside the field. The token is checked
      *  (one preflight request on the pressed audio's route) before it is saved and playback
      *  starts. Never shown when that brand's token is already stored: presses play at once. */
@@ -5914,6 +5945,8 @@ public class MainActivity extends Activity {
      *  no framework button lookup and no secure-flag call; every callback is guarded with try/catch. */
     private void showTokenDialogUnsafe(final int brand) {
         final boolean anis = brand == BRAND_ANIS;
+        final int brandA = anis ? ANIS_BLUE_DEEP : ORANGE;
+        final int brandB = anis ? ANIS_BLUE : ORANGE2;
         boolean replacing = false;
         try { replacing = anis ? anisHasToken() : foxHasToken(); } catch (Throwable t) { logCrash(t); }
         final int seq = ++tokenDialogSeq;
@@ -5926,9 +5959,10 @@ public class MainActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         root.setPadding(dp(20), dp(16), dp(20), dp(12));
-        root.setBackground(borderBox(LINE, CARD, 1, 16));
+        root.setBackground(borderBox(brandA, CARD, 2, 16));
 
         TextView title = tv(Lang.t(this, replacing ? "tokenChange" : "tokenEnterTitle"), TEXT, 18, true);
+        title.setTextColor(brandA);
         root.addView(title, new LinearLayout.LayoutParams(-1, -2));
 
         TextView message = tv(Lang.t(this, anis ? "tokenHelpAnis" : "tokenHelp"), DIM, 13, false);
@@ -5958,22 +5992,27 @@ public class MainActivity extends Activity {
         buttons.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         buttons.setGravity(Gravity.CENTER_VERTICAL);
 
-        final TextView fetch = anis ? actionLabelBlue(Lang.t(this, "getToken")) : actionLabel(Lang.t(this, "getToken"));
-        final TextView negative = tv(Lang.t(this, "cancel"), DIM, 13, true);
-        negative.setPadding(dp(12), dp(6), dp(12), dp(6));
-        negative.setMinHeight(dp(40));
+        final TextView fetch = tv(Lang.t(this, "getToken"), WHITE, 12f, true); styleTokenBtn(fetch, brandA, brandB);
+        final TextView negative = tv(Lang.t(this, "cancel"), DIM, 12, true);
+        negative.setPadding(dp(4), dp(4), dp(4), dp(4));
+        negative.setSingleLine(true);
+        negative.setMaxLines(1);
+        negative.setGravity(Gravity.CENTER);
+        negative.setIncludeFontPadding(false);
+        if (Build.VERSION.SDK_INT >= 26) negative.setAutoSizeTextTypeUniformWithConfiguration(8, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        negative.setMinHeight(dp(44));
         negative.setGravity(Gravity.CENTER);
         negative.setBackground(borderBox(LINE, CARD, 1, 12));
-        final TextView positive = anis ? actionLabelBlue(Lang.t(this, "tokenActivate")) : actionLabel(Lang.t(this, "tokenActivate"));
+        final TextView positive = tv(Lang.t(this, "tokenActivate"), WHITE, 12f, true); styleTokenBtn(positive, brandA, brandB);
 
-        LinearLayout.LayoutParams bp1 = new LinearLayout.LayoutParams(0, dp(42), 1f);
-        bp1.setMargins(dp(2), dp(10), dp(2), 0);
+        LinearLayout.LayoutParams bp1 = new LinearLayout.LayoutParams(0, dp(44), 1.35f);
+        bp1.setMargins(dp(3), dp(10), dp(3), 0);
         buttons.addView(fetch, bp1);
-        LinearLayout.LayoutParams bp2 = new LinearLayout.LayoutParams(0, dp(42), 1f);
-        bp2.setMargins(dp(2), dp(10), dp(2), 0);
+        LinearLayout.LayoutParams bp2 = new LinearLayout.LayoutParams(0, dp(44), 0.9f);
+        bp2.setMargins(dp(3), dp(10), dp(3), 0);
         buttons.addView(negative, bp2);
-        LinearLayout.LayoutParams bp3 = new LinearLayout.LayoutParams(0, dp(42), 1f);
-        bp3.setMargins(dp(2), dp(10), dp(2), 0);
+        LinearLayout.LayoutParams bp3 = new LinearLayout.LayoutParams(0, dp(44), 1.35f);
+        bp3.setMargins(dp(3), dp(10), dp(3), 0);
         buttons.addView(positive, bp3);
         root.addView(buttons, new LinearLayout.LayoutParams(-1, -2));
 
