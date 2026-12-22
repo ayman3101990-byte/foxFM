@@ -29,10 +29,23 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
       - name: 0. Info
         run: |
           aws --version
           echo "write_latest=${{ inputs.write_latest }} copy_assets=${{ inputs.copy_assets }}"
+
+      - name: 0b. Upload radio catalog.json to R2
+        run: |
+          set -euo pipefail
+          SRC="src/main/assets/radio-catalog.json"
+          echo "CATALOG_LOCAL_BYTES: $(wc -c < "$SRC")"
+          aws --endpoint-url "$ENDPOINT" s3 cp "$SRC" "$B/catalog.json" --content-type "application/json" --cache-control "public, max-age=300" --only-show-errors
+          curl -fsS "$NEW/catalog.json" -o /tmp/catalog_probe.json
+          cmp "$SRC" /tmp/catalog_probe.json
+          echo "CATALOG_UPLOAD_OK"
 
       - name: 1. Download schedule.json
         run: aws --endpoint-url "$ENDPOINT" s3 cp "$B/schedule.json" schedule.json --only-show-errors
