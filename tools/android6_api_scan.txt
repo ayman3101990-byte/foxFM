@@ -1,0 +1,10 @@
+src/main/java/cc/vulpfm/app/AnisTokenPath.java:149 [getContentLengthLong] try { len = Build.VERSION.SDK_INT >= 24 ? connection.getContentLengthLong() : connection.getContentLength(); } catch (RuntimeException ignored) { }
+src/main/java/cc/vulpfm/app/CacheCleaner.java:71 [getPendingJob] if (Build.VERSION.SDK_INT >= 24 && js.getPendingJob(JOB_ID) != null) return;
+src/main/java/cc/vulpfm/app/FoxTokenPath.java:220 [getContentLengthLong] try { len = Build.VERSION.SDK_INT >= 24 ? connection.getContentLengthLong() : connection.getContentLength(); } catch (RuntimeException ignored) { }
+src/main/java/cc/vulpfm/app/MainActivity.java:407 [requestPermissions] requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1);
+src/main/java/cc/vulpfm/app/MainActivity.java:3256 [setExtras] clip.getDescription().setExtras(extras);
+src/main/java/cc/vulpfm/app/PlayerService.java:4 [NotificationChannel] import android.app.NotificationChannel;
+src/main/java/cc/vulpfm/app/PlayerService.java:90 [NotificationChannel] nm.createNotificationChannel(new NotificationChannel(
+src/main/java/cc/vulpfm/app/PlayerService.java:262 [startForegroundService] startForegroundService(i);
+src/main/java/cc/vulpfm/app/PlayerService.java:271 [startForegroundService] // API 26+: a startForegroundService() start must call startForeground() within 5 seconds.
+src/main/java/cc/vulpfm/app/UpdateChecker.java:219 [getContentLengthLong] else if (Build.VERSION.SDK_INT >= 24) total = conn.getContentLengthLong();
