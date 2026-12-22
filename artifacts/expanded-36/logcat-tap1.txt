@@ -1,0 +1,1105 @@
+--------- beginning of main
+12-22 17:53:13.440  1826  1826 W com.google.android.googlequicksearchbox:search: type=1400 audit(0.0:12): avc:  denied  { read } for  comm=424720546872656164202330 name="/" dev="vdd1" ino=2 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:metadata_file:s0 tclass=dir permissive=0 app=com.google.android.googlequicksearchbox
+12-22 17:53:13.477  1577  1689 I .apps.wellbeing: AssetManager2(0x7944565f3c58) locale list changing from [] to [en-US]
+12-22 17:53:13.477  2106  3211 W HWUI    : Image decoding logging dropped!
+12-22 17:53:13.480  1577  1689 I .apps.wellbeing: AssetManager2(0x7944565f6b38) locale list changing from [] to [en-US]
+12-22 17:53:13.484  1577  1689 I .apps.wellbeing: AssetManager2(0x7944565f7178) locale list changing from [] to [en-US]
+12-22 17:53:13.496  2106  3213 W HWUI    : Image decoding logging dropped!
+12-22 17:53:13.505   459   459 D Zygote  : Forked child process 3723
+--------- beginning of system
+12-22 17:53:13.510   672   705 I ActivityManager: Start proc 3723:com.google.android.healthconnect.controller/u0a201 for broadcast {com.google.android.healthconnect.controller/com.android.healthconnect.controller.safetycenter.SafetySourceBroadcastReceiver}
+12-22 17:53:13.514   672   705 I ActivityManager: ProcessObserver broadcast disabled
+12-22 17:53:13.514  1539  2633 I ChimeraCfgMgr: Updating module config: container:2526359260800 -> container:2526359260800
+12-22 17:53:13.515  1539  2633 E DowngradeHelper: isModuleDowngradeRequired false
+12-22 17:53:13.525  2106  3212 W HWUI    : Image decoding logging dropped!
+12-22 17:53:13.538  1826  2032 D WM-Processor: WorkerWrapper could not be found for 991ccff7-1e79-4aca-9d83-3082c267f3ee
+12-22 17:53:13.545  1826  2105 W achh    : Abort, client detached.
+12-22 17:53:13.546  1826  2055 I esmq    : (REDACTED) [%s] All resources wrote to PDS and notified client.
+12-22 17:53:13.546  1826  2055 I esmq    : (REDACTED) [%s] hotwordLatency: %d, tdsidLatency: %d, All resources latency: %d
+12-22 17:53:13.548  3723  3723 I nect.controller: Using CollectorTypeCMC GC.
+12-22 17:53:13.549  3723  3723 W nect.controller: Unexpected CPU variant for x86: x86_64.
+12-22 17:53:13.549  3723  3723 W nect.controller: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-22 17:53:13.551  3723  3723 E nect.controller: Not starting debugger since process cannot load the jdwp agent.
+12-22 17:53:13.553  1826  2105 W achh    : Abort, client detached.
+12-22 17:53:13.555  3723  3723 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-22 17:53:13.556  1826  2032 D WM-GreedyScheduler: Cancelling work ID 991ccff7-1e79-4aca-9d83-3082c267f3ee
+12-22 17:53:13.558  1539  3344 I gle.android.gms: AssetManager2(0x794456608798) locale list changing from [] to [en-US]
+12-22 17:53:13.575   541  3726 E adbd    : error reading output FD 30: Connection reset by peer
+12-22 17:53:13.578   672  1314 W AS.PlaybackActivityMon: No piid assigned for invalid/internal port id 15
+12-22 17:53:13.584  1298  1298 W ContextImpl: Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1269 android.content.ContextWrapper.sendBroadcast:506 android.content.ContextWrapper.sendBroadcast:506 com.android.settings.fuelgauge.batteryusage.BootBroadcastReceiver.$r8$lambda$NYbzklSftprvatAlISPsV0wCKqc:86 com.android.settings.fuelgauge.batteryusage.BootBroadcastReceiver$$ExternalSyntheticLambda0.run:0 
+12-22 17:53:13.585  1577  1689 I .apps.wellbeing: AssetManager2(0x7944565fb318) locale list changing from [] to [en-US]
+12-22 17:53:13.589  1826  1826 I aynr    : processValidityUpdateForAllData
+12-22 17:53:13.590  1826  2055 I eoet    : (REDACTED) %s TNG App is logging Clearcut event named %s with the %s account state and %s source
+12-22 17:53:13.592  1826  2017 I esqq    : (REDACTED) [%s] Returning ResourceResponse.
+12-22 17:53:13.595  1826  2113 I esqa    : (REDACTED) [%s] SRM session terminated after all resources accounted for: %s.
+12-22 17:53:13.595  1826  2113 I esrf    : (REDACTED) Stream terminated with all resources resolved. Of %d resources, %d resources were transmitted. In total, %d initial responses were received.
+12-22 17:53:13.613  1826  2032 W JobInfo : Requested important-while-foreground flag for job17 is ignored and takes no effect
+12-22 17:53:13.613  1826  2032 D WM-SystemJobScheduler: Scheduling work ID a92e7ce8-20f5-49b0-9855-9e06ed2b4fffJob ID 17
+12-22 17:53:13.619  3723  3723 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+12-22 17:53:13.619  3723  3723 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-22 17:53:13.619  3723  3723 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-22 17:53:13.620   528   643 D AudioFlinger: mixer(0x76b6b7421770) throttle end: throttle time(33)
+12-22 17:53:13.623   672  1785 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 17:53:13.623   672  1785 D PackageManager: Clear ephemeral installer activity
+12-22 17:53:13.624   672  1785 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 17:53:13.624   672  1785 D PackageManager: Clear ephemeral installer activity
+12-22 17:53:13.626  1539  2633 I GmsDebugLogger: [46] container:2526359260800
+12-22 17:53:13.630  1379  1390 W .gms.persistent: Suspending all threads took: 612.069ms
+12-22 17:53:13.647  3723  3723 D nativeloader: Configuring clns-shared-9 for other apk /apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@360527520/HealthConnectControllerGoogle.apk. target_sdk_version=36, uses_libraries=, library_path=/apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@360527520/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.healthconnect.controller:/apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@360527520:/system/lib64:/system_ext/lib64
+12-22 17:53:13.648  3723  3723 D nativeloader: InitApexLibraries:
+12-22 17:53:13.648  3723  3723 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-22 17:53:13.648  3723  3723 D nativeloader:   com_android_appsearch: libicing.so
+12-22 17:53:13.648  3723  3723 D nativeloader:   com_android_art: libartservice.so
+12-22 17:53:13.648  3723  3723 D nativeloader:   com_android_bt: libbluetooth_jni.so
+12-22 17:53:13.648  3723  3723 D nativeloader:   com_android_conscrypt: libjavacrypto.so
+12-22 17:53:13.648  3723  3723 D nativeloader:   com_android_mediaprovider: libpdfclient.so
+12-22 17:53:13.648  3723  3723 D nativeloader:   com_android_nfcservices: libnfc_nci_jni.so
+12-22 17:53:13.648  3723  3723 D nativeloader:   com_android_ondevicepersonalization: libfcp_cpp_dep_jni.so:libfcp_hpke_jni.so
+12-22 17:53:13.648  3723  3723 D nativeloader:   com_android_os_statsd: libstats_jni.so
+12-22 17:53:13.648  3723  3723 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libmainlinecronet.133.0.6876.3.so:libservice-connectivity.so:libservice-thread-jni.so:stable_cronet_libcrypto.so:stable_cronet_libssl.so
+12-22 17:53:13.648  3723  3723 D nativeloader:   com_android_uwb: libuwb_uci_jni_rust.so
+12-22 17:53:13.648  3723  3723 D nativeloader:   com_android_virt: libvirtualizationservice_jni.so:libvirtualmachine_jni.so
+12-22 17:53:13.648  3723  3723 D nativeloader:   com_android_wifi: libservice-wifi-jni.so
+12-22 17:53:13.652  1577  1692 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=4ef39fb2-1f4a-47bd-ae53-cb5c515bc369, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker,TikTokWorker#com.google.android.apps.wellbeing.widget.WidgetFlagCheckWorker } ]
+12-22 17:53:13.654   456   494 I netd    : tetherGetStats() -> {[]} <0.34ms>
+12-22 17:53:13.662  1379  1562 I Wear_Controller: Wearable module requires a companion app to be installed.
+12-22 17:53:13.662  1379  1562 I WearableService: onCreate: Wearable Services not starting. Wear is not available on this device.
+12-22 17:53:13.662  1379  1892 I HeterodyneSyncer: Removed 0 invalid users [CONTEXT service_id=51 ]
+12-22 17:53:13.671  1379  1593 I .gms.persistent: AssetManager2(0x794456608ab8) locale list changing from [] to [en-US]
+12-22 17:53:13.674  1379  1593 W PhBaseOp: Phenotype API error. Event: # hfmj@6fa69d33, EventCode: COMMIT_CONFIG [CONTEXT service_id=51 ]
+12-22 17:53:13.674  1379  1593 W PhBaseOp: eebn: 29503
+12-22 17:53:13.674  1379  1593 W PhBaseOp: 	at eedm.d(:com.google.android.gms@252635038@25.26.35 (260800-783060121):161)
+12-22 17:53:13.674  1379  1593 W PhBaseOp: 	at eedm.b(:com.google.android.gms@252635038@25.26.35 (260800-783060121):43)
+12-22 17:53:13.674  1379  1593 W PhBaseOp: 	at eedl.i(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+12-22 17:53:13.674  1379  1593 W PhBaseOp: 	at eedh.h(:com.google.android.gms@252635038@25.26.35 (260800-783060121):35)
+12-22 17:53:13.674  1379  1593 W PhBaseOp: 	at eedh.f(:com.google.android.gms@252635038@25.26.35 (260800-783060121):17)
+12-22 17:53:13.674  1379  1593 W PhBaseOp: 	at cheh.fI(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+12-22 17:53:13.674  1379  1593 W PhBaseOp: 	at chel.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):128)
+12-22 17:53:13.674  1379  1593 W PhBaseOp: 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+12-22 17:53:13.674  1379  1593 W PhBaseOp: 	at azpj.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):50)
+12-22 17:53:13.674  1379  1593 W PhBaseOp: 	at azpj.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):89)
+12-22 17:53:13.674  1379  1593 W PhBaseOp: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+12-22 17:53:13.674  1379  1593 W PhBaseOp: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+12-22 17:53:13.674  1379  1593 W PhBaseOp: 	at azva.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+12-22 17:53:13.674  1379  1593 W PhBaseOp: 	at java.lang.Thread.run(Thread.java:1119)
+12-22 17:53:13.674  1379  1593 W AsyncOperation: operation=CommitToConfigurationOperationCall, opStatusCode=29503 [CONTEXT service_id=51 ]
+12-22 17:53:13.674  1379  1593 W AsyncOperation: OperationException[Status{statusCode=unknown status code: 29503, resolution=null}]
+12-22 17:53:13.674  1379  1593 W AsyncOperation: 	at eedh.h(:com.google.android.gms@252635038@25.26.35 (260800-783060121):65)
+12-22 17:53:13.674  1379  1593 W AsyncOperation: 	at eedh.f(:com.google.android.gms@252635038@25.26.35 (260800-783060121):17)
+12-22 17:53:13.674  1379  1593 W AsyncOperation: 	at cheh.fI(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+12-22 17:53:13.674  1379  1593 W AsyncOperation: 	at chel.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):128)
+12-22 17:53:13.674  1379  1593 W AsyncOperation: 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+12-22 17:53:13.674  1379  1593 W AsyncOperation: 	at azpj.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):50)
+12-22 17:53:13.674  1379  1593 W AsyncOperation: 	at azpj.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):89)
+12-22 17:53:13.674  1379  1593 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+12-22 17:53:13.674  1379  1593 W AsyncOperation: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+12-22 17:53:13.674  1379  1593 W AsyncOperation: 	at azva.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+12-22 17:53:13.674  1379  1593 W AsyncOperation: 	at java.lang.Thread.run(Thread.java:1119)
+12-22 17:53:13.675  1379  1593 W GetConfigSnapshotOp: Succeeded but not registered: com.google.android.libraries.search.audio.device#com.google.android.tts [CONTEXT service_id=51 ]
+12-22 17:53:13.676  2623  3607 W MDD     : MobileDataDownloadTikTokBuilder: Failed to commitToFlagSnapshot: cbo: 29503: 
+12-22 17:53:13.690   456   494 I netd    : bandwidthSetGlobalAlert(2097152) <0.12ms>
+12-22 17:53:13.692  2106  3213 W HWUI    : Image decoding logging dropped!
+12-22 17:53:13.693  2623  2675 E MendelPackageState: Failed to fetch after encountering old config
+12-22 17:53:13.693  2623  2675 E MendelPackageState: htr: Timed out: hsu@bf5f7ba[status=PENDING, info=[delegate=[hqh@d11566b[status=PENDING, info=[inputFuture=[crb@a7895c8[status=PENDING, info=[ckc@3aae661]]], exceptionType=[class cbo], fallback=[bup@1fbd586]]]]]]
+12-22 17:53:13.693  2623  2675 E MendelPackageState: 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E MendelPackageState: 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E MendelPackageState: 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E MendelPackageState: 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E MendelPackageState: 	at tk_trace.Startup Listeners(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E MendelPackageState: 	at tk_trace.Application.onCreate(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E MendelPackageState: 	at tk_trace.Application creation(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E MendelPackageState: 	Suppressed: gtx: 
+12-22 17:53:13.693  2623  2675 E MendelPackageState: 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : Got more than one input Future failure. Logging failures after the first
+12-22 17:53:13.693  2623  2675 E hrg     : htr: Timed out: hsu@5910099[status=PENDING, info=[delegate=[hqh@c420f5e[status=PENDING, info=[inputFuture=[crb@9835f3f[status=PENDING, info=[ckc@daef00c]]], exceptionType=[class cbo], fallback=[bup@5e80d55]]]]]]
+12-22 17:53:13.693  2623  2675 E hrg     : 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : 	at tk_trace.Startup Listeners(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : 	at tk_trace.Application.onCreate(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : 	at tk_trace.Application creation(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : 	Suppressed: gtx: 
+12-22 17:53:13.693  2623  2675 E hrg     : 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : Got more than one input Future failure. Logging failures after the first
+12-22 17:53:13.693  2623  2675 E hrg     : htr: Timed out: hsu@c9bc36a[status=PENDING, info=[delegate=[hqh@1d8b05b[status=PENDING, info=[inputFuture=[crb@6100f8[status=PENDING, info=[ckc@f6929d1]]], exceptionType=[class cbo], fallback=[bup@32aac36]]]]]]
+12-22 17:53:13.693  2623  2675 E hrg     : 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : 	at tk_trace.Startup Listeners(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : 	at tk_trace.Application.onCreate(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : 	at tk_trace.Application creation(Unknown Source:0)
+12-22 17:53:13.693  2623  2675 E hrg     : 	Suppressed: gtx: 
+12-22 17:53:13.693  2623  2675 E hrg     : 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: Failed to obtain initial snapshot
+12-22 17:53:13.697  2623  2675 E AndroidFutures: htr: Timed out: hsu@d654674[status=PENDING, info=[delegate=[hqh@14e879d[status=PENDING, info=[inputFuture=[crb@c2fc412[status=PENDING, info=[ckc@60027e3]]], exceptionType=[class cbo], fallback=[bup@6ca55e0]]]]]]
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	at tk_trace.Startup Listeners(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	at tk_trace.Application.onCreate(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	at tk_trace.Application creation(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	Suppressed: gtx: 
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E MendelPackageState: Failed to fetch after encountering old config
+12-22 17:53:13.697  2623  2675 E MendelPackageState: htr: Timed out: hsu@22134a4[status=PENDING, info=[delegate=[hqh@105920d[status=PENDING, info=[inputFuture=[crb@4ed55c2[status=PENDING, info=[ckc@f3acfd3]]], exceptionType=[class cbo], fallback=[bup@78ef710]]]]]]
+12-22 17:53:13.697  2623  2675 E MendelPackageState: 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E MendelPackageState: 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E MendelPackageState: 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E MendelPackageState: 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E MendelPackageState: 	at tk_trace.Startup Listeners(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E MendelPackageState: 	at tk_trace.Application.onCreate(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E MendelPackageState: 	at tk_trace.Application creation(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E MendelPackageState: 	Suppressed: gtx: 
+12-22 17:53:13.697  2623  2675 E MendelPackageState: 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: Failed to register for com.google.android.apps.search.transcription.device#com.google.android.tts
+12-22 17:53:13.697  2623  2675 E AndroidFutures: htr: Timed out: hsu@dd4743c[status=PENDING, info=[delegate=[hqh@147f5c5[status=PENDING, info=[inputFuture=[crb@3e3db1a[status=PENDING, info=[ckc@4e2664b]]], exceptionType=[class cbo], fallback=[bup@8929828]]]]]]
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	at tk_trace.Registering packages with phenotype(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	at tk_trace.Startup Listeners(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	at tk_trace.Application.onCreate(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	at tk_trace.Application creation(Unknown Source:0)
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 	Suppressed: gtx: 
+12-22 17:53:13.697  2623  2675 E AndroidFutures: 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+12-22 17:53:13.709  1379  1593 W GetConfigSnapshotOp: Succeeded but not registered: com.google.android.libraries.search.device#com.google.android.tts [CONTEXT service_id=51 ]
+12-22 17:53:13.718  3723  3723 I nect.controller: AssetManager2(0x7944565f6b38) locale list changing from [] to [en-US]
+12-22 17:53:13.729  1539  3204 W gle.android.gms: Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.GmsIntentOperationChimeraService-Executor] processing com.google.android.gms.chimera.container.GmsModuleFinder$ConfigUpdateIntentOperation for action android.intent.action.LOCKED_BOOT_COMPLETED (2633) at void vzd.run()(:com.google.android.gms@252635038@25.26.35 (260800-783060121):67) waiters=0 in void vzd.run() for 592ms
+12-22 17:53:13.731  1826  2032 D WM-GreedyScheduler: Starting work for a92e7ce8-20f5-49b0-9855-9e06ed2b4fff
+12-22 17:53:13.737  2106  3211 W HWUI    : Image decoding logging dropped!
+12-22 17:53:13.741  1539  3344 I gle.android.gms: AssetManager2(0x794456604f58) locale list changing from [] to [en-US]
+12-22 17:53:13.750  1539  2633 E gle.android.gms: hiddenapi: Accessing hidden method Landroid/net/ConnectivityManager;->isNetworkTypeMobile(I)Z (runtime_flags=0, domain=platform, api=max-target-p) from Lbqlr; (domain=app) using reflection: denied
+12-22 17:53:13.757  3723  3723 V GraphicsEnvironment: Currently set values for:
+12-22 17:53:13.757  3723  3723 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-22 17:53:13.757  3723  3723 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-22 17:53:13.757  3723  3723 V GraphicsEnvironment: com.google.android.healthconnect.controller is not listed in per-application setting
+12-22 17:53:13.757  3723  3723 V GraphicsEnvironment: ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+12-22 17:53:13.757  3723  3723 V GraphicsEnvironment: com.google.android.healthconnect.controller is not listed in ANGLE allowlist or settings, returning default
+12-22 17:53:13.757  3723  3723 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-22 17:53:13.758  2106  3212 W HWUI    : Image decoding logging dropped!
+12-22 17:53:13.761   672  2044 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 17:53:13.764  1539  2633 E gle.android.gms: hiddenapi: Accessing hidden method Landroid/os/PowerManager;->isLightDeviceIdleMode()Z (runtime_flags=0, domain=platform, api=max-target-s) from Lbqlr; (domain=app) using reflection: denied
+12-22 17:53:13.764  1539  1604 I fkev    : Shared storage file not found for com.google.android.gms.httpflags#com.google.android.gms
+12-22 17:53:13.764  1577  1689 I .apps.wellbeing: AssetManager2(0x794456600778) locale list changing from [] to [en-US]
+12-22 17:53:13.764  1334  1352 I s.nexuslauncher: AssetManager2(0x794456608478) locale list changing from [] to [en-US]
+12-22 17:53:13.765   672  2044 D PackageManager: Clear ephemeral installer activity
+12-22 17:53:13.779  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:13.801  1539  1830 I HttpflagsFlagsFile: No HTTP flags file found, writing a new one [CONTEXT service_id=350 ]
+12-22 17:53:13.803  1539  1604 I fkev    : Unable to retrieve flag snapshot for com.google.android.gms.httpflags#com.google.android.gms, using defaults.
+12-22 17:53:13.811  1539  2633 I GCM-GMS : Scheduling task to register GMS
+12-22 17:53:13.821  1539  2633 E gle.android.gms: hiddenapi: Accessing hidden method Landroid/os/PowerManager;->isLightDeviceIdleMode()Z (runtime_flags=0, domain=platform, api=max-target-s) from Legce; (domain=app) using reflection: denied
+12-22 17:53:13.825  1539  3335 I Icing   : Query from package: com.google.android.gms, component: AppsCorpus, restrict package: com.google.android.gms, start: 0, num: 100
+12-22 17:53:13.825   672  1128 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 17:53:13.826   672  1128 D PackageManager: Clear ephemeral installer activity
+12-22 17:53:13.843  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:13.846  1539  3335 E native  : E0000 00:00:1797961993.846319    3335 score-accumulator.cc:255] No scoring data for corpus [0]
+12-22 17:53:13.850   672  1128 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-22 17:53:13.851  1826  2389 E ajwr    : Couldn't get logged in Google account.
+12-22 17:53:13.852   672  1314 I AppWidgetServiceImpl: notifyProviderInheritance() 0
+12-22 17:53:13.858  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:13.866  1379  3283 I NearbySharing: There is no account metadata, return default instance.
+12-22 17:53:13.874  1379  3283 I NearbySharing: There is no account metadata, return default instance.
+12-22 17:53:13.885  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:13.901  2106  3213 W HWUI    : Image decoding logging dropped!
+12-22 17:53:13.903   672  2044 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 17:53:13.904   672  2044 D PackageManager: Clear ephemeral installer activity
+12-22 17:53:13.908  1826  2032 I A       : (REDACTED) updateConfig: Hotword present: %b, LP directory: %s
+12-22 17:53:13.918  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:13.923   672  2044 I AppsFilter: interaction: PackageSetting{e43a5de com.android.microdroid.empty_payload/10190} -> PackageSetting{9dd03e5 com.google.android.healthconnect.controller/10201} BLOCKED
+12-22 17:53:13.924   672  2044 I AppsFilter: interaction: PackageSetting{70b73bf cc.vulpfm.app/10216} -> PackageSetting{9dd03e5 com.google.android.healthconnect.controller/10201} BLOCKED
+12-22 17:53:13.928  1379  3503 I WakefulBroadcastRcvr: Processing wakeful broadcast: BootOrGmsUpdated
+12-22 17:53:13.944   672  2044 D SafetySourceDataValidat: No cert check requested for package com.google.android.healthconnect.controller
+12-22 17:53:13.971  2106  3211 W HWUI    : Image decoding logging dropped!
+12-22 17:53:13.986   672   730 E ActivityManager: Unable to freeze binder for 3723: -11
+--------- beginning of kernel
+12-22 17:53:14.068     0     0 I binder  : 672:730 ioctl 400c620e 79421aa1bd6c returned -11
+12-22 17:53:14.126     0     0 I binder  : 672:730 ioctl 400c620e 79421aa1bd6c returned -11
+12-22 17:53:14.014  1539  3344 I gle.android.gms: AssetManager2(0x794456606538) locale list changing from [] to [en-US]
+12-22 17:53:14.015  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.024  2106  3212 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.032  1539  3334 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-22 17:53:14.032  1539  3334 I gle.android.gms: AssetManager2(0x7944566090f8) locale list changing from [] to [en-US]
+12-22 17:53:14.033  1539  3334 I PackageParsing: Parse times for '/data/user_de/0/com.google.android.gms/app_chimera/m/00000006/MapsDynamite.apk': parse=166ms, update_cache=0 ms
+12-22 17:53:14.033  1539  3334 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+12-22 17:53:14.033  1539  3334 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-22 17:53:14.033  1539  3334 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-22 17:53:14.040  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.046  1539  3344 I gle.android.gms: AssetManager2(0x7944566045f8) locale list changing from [] to [en-US]
+12-22 17:53:14.055  1379  1389 I .gms.persistent: Compiler allocated 6463KB to compile eegs eegt.t(ganp, giba, java.lang.String, boolean, gamn, ganp, boolean, gzsr)
+12-22 17:53:14.058  1379  3199 I Dtdi    : [DtdiModuleInitIntentOperation] Init runtime state. flags: 2 [CONTEXT service_id=312 ]
+12-22 17:53:14.069  1379  3508 I AnomalyConfigLogger: Setting GMS Core subscriber PendingIntent to StatsManager. [CONTEXT service_id=231 ]
+12-22 17:53:14.074  1334  1352 I s.nexuslauncher: AssetManager2(0x79445660a9f8) locale list changing from [] to [en-US]
+12-22 17:53:14.077   458   462 W statsd  : AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. This might not be intended. AIBinder_DeathRecipient_setOnUnlinked should be called first.
+12-22 17:53:14.077  1379  2414 I NearbyConnections: Runtime state initialization complete. Nearby connections setting is disabled
+12-22 17:53:14.078  1379  2414 I NearbyMediums: ModuleInitializer handles incoming intent android.intent.action.BOOT_COMPLETED
+12-22 17:53:14.078   672  1217 I WifiService: getWifiEnabledState uid=10145 state=3
+12-22 17:53:14.080   672  2010 I WifiService: is5GHzBandSupported uid=10145
+12-22 17:53:14.082  1379  1538 W WearableService: onGetService: Wear is not available on this device.
+12-22 17:53:14.083   672  2010 I WifiService: getWifiEnabledState uid=10145 state=3
+12-22 17:53:14.083   672  2010 I WifiService: is6GHzBandSupported uid=10145
+12-22 17:53:14.084  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.084  1379  3243 I Nearby  : Beginning attempt #1 out of 3 for RestoreDeviceName... [CONTEXT service_id=49 ]
+12-22 17:53:14.086  1379  3243 I NearbyMediums: BluetoothAdapter's name was not set by Nearby Connections, ignoring call to restore default scan mode.
+12-22 17:53:14.089  1539  3332 I Icing   : Query from package: com.google.android.gms, component: IpaAppsCorpus, restrict package: com.google.android.gms, start: 0, num: 100
+12-22 17:53:14.090  1379  3243 I NearbyMediums: BluetoothAdapter's name was not set by Nearby Connections, ignoring call to restore device name
+12-22 17:53:14.093  1334  1352 I s.nexuslauncher: AssetManager2(0x794456603c98) locale list changing from [] to [en-US]
+12-22 17:53:14.103  1379  1593 I RegisterSyncOperation: Register sync called by com.google.android.gms, syncing since something changed [CONTEXT service_id=51 ]
+12-22 17:53:14.108  1379  1593 I HeterodyneSyncer: Removed 0 invalid users [CONTEXT service_id=51 ]
+12-22 17:53:14.118  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.119   672   730 I ActivityManager: Killing 3723:com.google.android.healthconnect.controller/u0a201 (adj 0): change com.google.android.healthconnect.controller
+12-22 17:53:14.121  1826  2016 D WM-Processor: kug: processing WorkGenerationalId(workSpecId=a92e7ce8-20f5-49b0-9855-9e06ed2b4fff, generation=0)
+12-22 17:53:14.125   672   730 W IPCThreadState: Sending oneway calls to frozen process.
+12-22 17:53:14.125   672   730 W IPCThreadState: Sending oneway calls to frozen process.
+12-22 17:53:14.126   672  1128 W system_server: Long monitor contention with owner PackageManager (730) at int com.android.server.am.ActivityManagerService$LocalService.broadcastIntent(android.content.Intent, android.content.IIntentReceiver, java.lang.String[], boolean, int, int[], java.util.function.BiFunction, android.os.Bundle)(ActivityManagerService.java:17255) waiters=1 in android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String) for 114ms
+12-22 17:53:14.127   456   494 I netd    : tetherGetStats() -> {[]} <0.28ms>
+12-22 17:53:14.129  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.131   672  2021 V ActivityManager: Got obituary of 3723:com.google.android.healthconnect.controller
+12-22 17:53:14.131   459   459 I Zygote  : Process 3723 exited due to signal 9 (Killed)
+12-22 17:53:14.131  1539  1539 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.credential.manager.service.zeroparty.checkup.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }
+12-22 17:53:14.135   672   704 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 1027, packageName = null, attributionTag = null, token = android.os.Binder@d54e1a1, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-22 17:53:14.136  1194  1194 D CarrierSvcBindHelper: onPackageModified: com.google.android.healthconnect.controller
+12-22 17:53:14.137   672   706 I libprocessgroup: Removed cgroup /sys/fs/cgroup/apps/uid_10201/pid_3723
+12-22 17:53:14.137  1826  2131 V ClearcutMetricXmitter: Transmission is done.
+12-22 17:53:14.138  1194  1464 I SatelliteAppTracker: onPackageModified : com.google.android.healthconnect.controller
+12-22 17:53:14.138  1539  3366 W GmscoreIpa: Query failed: 8: Found no matching corpora for package [CONTEXT service_id=255 ]
+12-22 17:53:14.140  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.140  1194  1194 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 17:53:14.141  1826  2055 W cdac    : No value provided for the places model index flag.
+12-22 17:53:14.141  1044  1044 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-22 17:53:14.143   672  2044 W ActivityManager: finishReceiver: no app for android.os.BinderProxy@f7b3ff8
+12-22 17:53:14.145  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.146  1334  1352 I s.nexuslauncher: AssetManager2(0x7944566365f8) locale list changing from [] to [en-US]
+12-22 17:53:14.149  1826  2055 W cdac    : No value provided for the places model index flag.
+12-22 17:53:14.150  1826  2055 W cdac    : No value provided for the places model index flag.
+12-22 17:53:14.155  1577  1701 W WellbeingSettingsProvid: <DWB> Call failed: get_actions
+12-22 17:53:14.155  1577  1701 W WellbeingSettingsProvid: java.util.concurrent.TimeoutException: Waited 5000 milliseconds (plus 11 milliseconds, 856273 nanoseconds delay) for lqt@600e0e[status=PENDING, info=[inputFuture=[lqs@a02702f[status=PENDING, setFuture=[lqa@492463c[status=PENDING, info=[inputFuture=[lqt@2165fc5[status=PENDING, info=[inputFuture=[lqt@c12fd1a[status=PENDING, info=[inputFuture=[lrn@94fe04b[status=PENDING, info=[futures=[lqt@25b8a28[status=PENDING, info=[inputFuture=[lqt@8023341[status=PENDING, info=[inputFuture=[lsm@9d3d0e6[status=PENDING, info=[delegate=[ltr@ba3627[status=PENDING, info=[task=[running=[NOT STARTED YET], propagating=[bxz@4f320d4]]]]]]]], function=[propagating=[bxj@77dc27d]]]]], function=[propagating=[dfl@b7c1572]]]]]]]], function=[propagating=[cxt@a8a0dc3]]]]], function=[propagating=[buz@4cb7640]]]]], exceptionType=[class java.lang.Throwable], fallback=[propagating=[bxy@e290979]]]]]]], function=[propagating=[buz@4f216be]]]]
+12-22 17:53:14.155  1577  1701 W WellbeingSettingsProvid: 	at lqq.get(PG:52)
+12-22 17:53:14.155  1577  1701 W WellbeingSettingsProvid: 	at lse.get(PG:2)
+12-22 17:53:14.155  1577  1701 W WellbeingSettingsProvid: 	at com.google.android.apps.wellbeing.api.impl.WellbeingSettingsProvider.i(PG:9)
+12-22 17:53:14.155  1577  1701 W WellbeingSettingsProvid: 	at com.google.android.apps.wellbeing.api.impl.WellbeingSettingsProvider.call(PG:154)
+12-22 17:53:14.155  1577  1701 W WellbeingSettingsProvid: 	at android.content.ContentProvider.call(ContentProvider.java:2709)
+12-22 17:53:14.155  1577  1701 W WellbeingSettingsProvid: 	at android.content.ContentProvider$Transport.call(ContentProvider.java:638)
+12-22 17:53:14.155  1577  1701 W WellbeingSettingsProvid: 	at android.content.ContentProviderNative.onTransact(ContentProviderNative.java:307)
+12-22 17:53:14.155  1577  1701 W WellbeingSettingsProvid: 	at android.os.Binder.execTransactInternal(Binder.java:1421)
+12-22 17:53:14.155  1577  1701 W WellbeingSettingsProvid: 	at android.os.Binder.execTransact(Binder.java:1365)
+12-22 17:53:14.158   459   459 D Zygote  : Forked child process 3745
+12-22 17:53:14.159   672   987 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-22 17:53:14.161  1045  2064 I PermissionControllerServiceImpl: Updating user sensitive for uid 10201
+12-22 17:53:14.165   672   787 I RoleService: Granting default roles...
+12-22 17:53:14.166  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.173  1379  3503 I TrustedTime: Initializing single user components. [CONTEXT service_id=326 ]
+12-22 17:53:14.175  1379  3526 W ctxmgr  : [Modules]returning null anonymousZwiebackToken [CONTEXT service_id=47 ]
+12-22 17:53:14.175  1379  3526 W ctxmgr  : java.lang.RuntimeException
+12-22 17:53:14.175  1379  3526 W ctxmgr  : 	at wqf.d(:com.google.android.gms@252635038@25.26.35 (260800-783060121):3)
+12-22 17:53:14.175  1379  3526 W ctxmgr  : 	at wuc.af(:com.google.android.gms@252635038@25.26.35 (260800-783060121):13)
+12-22 17:53:14.175  1379  3526 W ctxmgr  : 	at wpl.m(:com.google.android.gms@252635038@25.26.35 (260800-783060121):102)
+12-22 17:53:14.175  1379  3526 W ctxmgr  : 	at wqc.a(:com.google.android.gms@252635038@25.26.35 (260800-783060121):266)
+12-22 17:53:14.175  1379  3526 W ctxmgr  : 	at wpl.f(:com.google.android.gms@252635038@25.26.35 (260800-783060121):29)
+12-22 17:53:14.175  1379  3526 W ctxmgr  : 	at cheh.fI(:com.google.android.gms@252635038@25.26.35 (260800-783060121):1)
+12-22 17:53:14.175  1379  3526 W ctxmgr  : 	at chel.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):128)
+12-22 17:53:14.175  1379  3526 W ctxmgr  : 	at fyac.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+12-22 17:53:14.175  1379  3526 W ctxmgr  : 	at azpj.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):50)
+12-22 17:53:14.175  1379  3526 W ctxmgr  : 	at azpj.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):70)
+12-22 17:53:14.175  1379  3526 W ctxmgr  : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+12-22 17:53:14.175  1379  3526 W ctxmgr  : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+12-22 17:53:14.175  1379  3526 W ctxmgr  : 	at azva.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+12-22 17:53:14.175  1379  3526 W ctxmgr  : 	at java.lang.Thread.run(Thread.java:1119)
+12-22 17:53:14.179   672  1002 D ShortcutService: received package broadcast intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x45000010 (has extras) }
+12-22 17:53:14.179   672  1002 D ShortcutService: changing package: com.google.android.healthconnect.controller userId=0
+12-22 17:53:14.179  1194  1194 E SmsApplication: com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+12-22 17:53:14.179   672   769 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10146, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.179   672   705 I ActivityManager: Start proc 3745:com.google.android.nfc/1027 for broadcast {com.google.android.nfc/com.android.nfc.NfcBootCompletedReceiver}
+12-22 17:53:14.179   672   705 I ActivityManager: ProcessObserver broadcast disabled
+12-22 17:53:14.181   672   808 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-22 17:53:14.183  1379  3243 I NearbySharing: There is no account metadata, return default instance.
+12-22 17:53:14.183  1826  1826 D WM-WorkerWrapper: Starting work for com.google.apps.tiktok.contrib.work.TikTokListenableWorker
+12-22 17:53:14.184  1826  1826 I aspo    : Start work
+12-22 17:53:14.190  1711  2647 I AiAiEcho: AppIndexer Package:[com.google.android.healthconnect.controller] UserProfile:[0] Enabled:[true].
+12-22 17:53:14.192  1711  2594 I AiAiEcho: Settings changed for uri: content://settings/secure/accessibility_enabled
+12-22 17:53:14.193  1711  2647 I AiAiEcho: AppFetcherImplV2 updateApps package:[com.google.android.healthconnect.controller], userId:[0], reason:[package is updated.].
+12-22 17:53:14.193   672  1785 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.198   672  1794 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.198   672  1794 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.200   672   769 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.200   672   769 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.203  1711  1940 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-22 17:53:14.204  1379  3243 I NearbySharing: There is no account metadata, return default instance.
+12-22 17:53:14.205  1711  1940 I AiAiEcho: EchoTargets: 
+12-22 17:53:14.205  1711  1940 I AiAiEcho: Filtered by AiAi flag check: 
+12-22 17:53:14.205  1711  1940 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-22 17:53:14.205  1711  1940 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-22 17:53:14.206  1711  1940 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+12-22 17:53:14.206  1711  1940 I AiAiEcho: EchoTargets: 
+12-22 17:53:14.206  1711  1940 I AiAiEcho: Filtered by AiAi flag check: 
+12-22 17:53:14.206  1711  1940 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+12-22 17:53:14.206  1711  1940 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+12-22 17:53:14.211  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.211   672  1162 W SignedPackage: Package doesn't have required signing certificate: com.google.android.retaildemo
+12-22 17:53:14.211   672  1162 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-22 17:53:14.212  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.213  1194  1458 D ImsResolver: maybeAddedImsService, packageName: com.google.android.healthconnect.controller
+12-22 17:53:14.213  1194  1458 V ImsResolver: searchForImsServices: package=com.google.android.healthconnect.controller, users=[UserHandle{0}]
+12-22 17:53:14.213  1194  1458 V ImsResolver: searchForImsServices: package=com.google.android.healthconnect.controller, users=[UserHandle{0}]
+12-22 17:53:14.215  1577  1689 I .apps.wellbeing: AssetManager2(0x7944565ffe18) locale list changing from [] to [en-US]
+12-22 17:53:14.219  1711  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-22 17:53:14.221  1379  1379 I GCoreUlr: Unbound from all signal providers.
+12-22 17:53:14.221  1379  1379 I GCoreUlr: Stopping handler for UlrDispSvcFast
+12-22 17:53:14.226  1194  1194 D SatelliteController: packageStateChanged: package:com.google.android.healthconnect.controller DefaultSmsPackageName:com.google.android.apps.messaging
+12-22 17:53:14.229  1379  2282 I HeterodyneConfigVersion: No Heterodyne serving version in database [CONTEXT service_id=51 ]
+12-22 17:53:14.230  1194  1194 V SatelliteController: Neither SMS or SatelliteGateway package
+12-22 17:53:14.232  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.233  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.236  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.236  1711  1940 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-22 17:53:14.238  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.241  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.241  2106  3211 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.243  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.245  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.247  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.250  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.251  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.253  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.254  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.255  2106  3213 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.256  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.258  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.259   672  1162 W SignedPackage: Package doesn't have required signing certificate: com.google.android.apps.work.clouddpc
+12-22 17:53:14.259  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.261  1044  1044 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+12-22 17:53:14.271  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Settings sectionName: S
+12-22 17:53:14.271  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Photos sectionName: P
+12-22 17:53:14.272  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: FoX FM sectionName: F
+12-22 17:53:14.272  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Battery sectionName: B
+12-22 17:53:14.272  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Chrome sectionName: C
+12-22 17:53:14.272  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Gmail sectionName: G
+12-22 17:53:14.273  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Drive sectionName: D
+12-22 17:53:14.273  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Clock sectionName: C
+12-22 17:53:14.273  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Contacts sectionName: C
+12-22 17:53:14.274  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Calendar sectionName: C
+12-22 17:53:14.274  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Maps sectionName: M
+12-22 17:53:14.274  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: YouTube Music sectionName: Y
+12-22 17:53:14.274  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: YouTube sectionName: Y
+12-22 17:53:14.275  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Google sectionName: G
+12-22 17:53:14.275  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Digital Wellbeing sectionName: D
+12-22 17:53:14.275  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Conversations sectionName: C
+12-22 17:53:14.296  1194  1194 E SmsApplication: com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+12-22 17:53:14.296  1379  3284 I WearableLocationShim: paired wearable location unsupported - wearable APIs unavailable [CONTEXT service_id=6 ]
+12-22 17:53:14.303   672  1794 I AppWidgetServiceImpl: getInstalledProvidersForProfiles() 0
+12-22 17:53:14.304   672   769 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10146, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.319   672  1794 W ParceledListSlice: Element #26 is 19620 bytes.
+12-22 17:53:14.319   672  1794 W ParceledListSlice: Element #27 is 19656 bytes.
+12-22 17:53:14.326   672   769 W ParceledListSlice: Element #28 is 19496 bytes.
+12-22 17:53:14.326   672   769 W ParceledListSlice: Element #29 is 19584 bytes.
+12-22 17:53:14.326   672   769 W ParceledListSlice: Element #30 is 19520 bytes.
+12-22 17:53:14.333   672  2044 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.335   672  1217 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.337   672   769 D ContextHubService: Added callback, total callbacks 4
+12-22 17:53:14.338  1379  1613 I AlarmManager: setExactAndAllowWhileIdle [name: GCM_CONN_ALARM type: 2 triggerAtMillis: 109842]
+12-22 17:53:14.340  2106  3212 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.340  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.342   672  1217 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.346   672   808 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:53:14.347  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.348   672   672 W IPCThreadState: Sending oneway calls to frozen process.
+12-22 17:53:14.349  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.350  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.355  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.357  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.359  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.359  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.360  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.361  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.361  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.364  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.367  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.368  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.369  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.369  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.379  3745  3745 I gle.android.nfc: Using CollectorTypeCMC GC.
+12-22 17:53:14.382  3745  3745 W gle.android.nfc: Unexpected CPU variant for x86: x86_64.
+12-22 17:53:14.382  3745  3745 W gle.android.nfc: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-22 17:53:14.384  3745  3745 E gle.android.nfc: Not starting debugger since process cannot load the jdwp agent.
+12-22 17:53:14.386  3745  3745 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-22 17:53:14.388   672   769 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.397  1539  3344 I gle.android.gms: AssetManager2(0x794456605ef8) locale list changing from [] to [en-US]
+12-22 17:53:14.398  1379  1892 D nativeloader: Load /product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk!/lib/x86_64/libbrotli_native.so using class loader ns product-clns-9 (caller=/product/priv-app/PrebuiltGmsCore/PrebuiltGmsCore.apk): ok
+12-22 17:53:14.413  1826  2131 V ClearcutMetricXmitter: Transmission is done.
+12-22 17:53:14.443  1577  1691 W AutoDndManagerImpl: <DWB> Auto DND support connectionless gcore call timed out
+12-22 17:53:14.443  1577  1691 W AutoDndManagerImpl: ltn: Timed out: lqs@93d723b[status=PENDING, setFuture=[lqt@c99cd58[status=PENDING, info=[inputFuture=[ihr@41d6eb1[status=PENDING, info=[htc@6283f96]]], function=[propagating=[Functions.constant(true)]]]]]]
+12-22 17:53:14.586     0     0 I logd    : start watching /data/system/packages.list ...
+12-22 17:53:14.588     0     0 I logd    : ReadPackageList, total packages: 224
+12-22 17:53:14.455  1539  1550 W gle.android.gms: Missing inline cache for wfp vyx.i(java.util.Map, wfp, wfp, wfp, wfp, vys, java.util.Map, java.util.Set)
+12-22 17:53:14.456   672   769 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.456  1194  1194 D SatelliteAccessController: Current default SMS app:ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.shared.receiver.SmsDeliverReceiver}
+12-22 17:53:14.456  1194  1194 D SatelliteController: getSelectedSatelliteSubId: subId=-1
+12-22 17:53:14.457  1194  1194 D SatelliteAccessController: supportedMsgApps:com.google.android.apps.messaging
+12-22 17:53:14.459  1539  3344 I gle.android.gms: AssetManager2(0x794456605278) locale list changing from [] to [en-US]
+12-22 17:53:14.460  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.468  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.472  1577  2175 W AutoDndSettingsInjectio: <DWB> Can't determine if this device supports Auto DND 
+12-22 17:53:14.473  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.473  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.474  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.475  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.475   672  1217 W system_server: Long monitor contention with owner binder:672_19 (1919) at android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String)(ActivityManagerService.java:13756) waiters=0 in void com.android.server.am.ActivityManagerService.serviceDoneExecuting(android.os.IBinder, int, int, int, android.content.Intent) for 129ms
+12-22 17:53:14.476  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.476  1826  1835 W earchbox:search: Suspending all threads took: 58.392ms
+12-22 17:53:14.486  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.489  1711  2027 D SharedPreferencesImpl: Time required to fsync /data/user/0/com.google.android.as/shared_prefs/gms_icing_mdd_migrations.xml: [<1: 0, <2: 0, <4: 0, <8: 0, <16: 0, <32: 0, <64: 0, <128: 0, <256: 1, <512: 0, <1024: 1, <2048: 0, <4096: 0, <8192: 0, <16384: 0, >=16384: 0]
+12-22 17:53:14.490  1711  2027 W MDD     : MDDManager Clearing MDD since FilesMetadata failed or needs migration.
+12-22 17:53:14.494  1577  2175 W AutoDndSettingsInjectio: <DWB> Schedule a retry to determine if this device supports Auto DND
+12-22 17:53:14.522  1379  1757 E WorkSourceUtil: Could not find package: com.google.android.gms.westworld
+12-22 17:53:14.554  1379  3508 W .gms.persistent: Long monitor contention with owner [com.google.android.gms.chimera.container.intentoperation.PersistentIntentOperationChimeraService-Executor] processing com.google.android.gms.westworld.InitOperation for action com.google.android.chimera.IntentOperation.NEW_MODULE (1757) at void vzd.run()(:com.google.android.gms@252635038@25.26.35 (260800-783060121):67) waiters=0 in void vzd.run() for 367ms
+12-22 17:53:14.566   456  3759 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10145 0}
+12-22 17:53:14.566   456  3760 I resolv  : res_nmkquery: (QUERY, IN, AAAA)
+12-22 17:53:14.566   456  3760 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x715e6d854890
+12-22 17:53:14.566   456  3760 I resolv  : doQuery: rcode=0, ancount=8, return value=260
+12-22 17:53:14.566   456  3761 I resolv  : res_nmkquery: (QUERY, IN, A)
+12-22 17:53:14.566   456  3761 I resolv  : resolv_cache_lookup: FOUND IN CACHE entry=0x715cfd857090
+12-22 17:53:14.566   456  3761 I resolv  : doQuery: rcode=0, ancount=8, return value=164
+12-22 17:53:14.567  2106  3213 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.571  2106  3211 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.599  1826  2113 E fbby    : (REDACTED) Failed to register for %s
+12-22 17:53:14.599  1826  2113 E fbby    : fmrw: Timed out (timeout delayed by 32 ms after scheduled time): fmqq@93c41b8[status=PENDING, info=[delegate=[fmnr@6fe3b91[status=PENDING, info=[inputFuture=[dmni@38bbaf6[status=PENDING, info=[cynm@5b9bef7]]], exceptionType=[class cwlg], fallback=[dzre@24fc164]]]]]]
+12-22 17:53:14.599  1826  2113 E fbby    : 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+12-22 17:53:14.599  1826  2113 E fbby    : 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+12-22 17:53:14.599  1826  2113 E fbby    : 	at tk_trace.Registering packages with phenotype(Unknown Source:0)
+12-22 17:53:14.599  1826  2113 E fbby    : 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+12-22 17:53:14.599  1826  2113 E fbby    : 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+12-22 17:53:14.599  1826  2113 E fbby    : 	at tk_trace.Startup Listeners(Unknown Source:0)
+12-22 17:53:14.599  1826  2113 E fbby    : 	at tk_trace.Application.onCreate(Unknown Source:0)
+12-22 17:53:14.599  1826  2113 E fbby    : 	at tk_trace.Application creation(Unknown Source:0)
+12-22 17:53:14.599  1826  2113 E fbby    : 	Suppressed: fcrk: 
+12-22 17:53:14.599  1826  2113 E fbby    : 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+12-22 17:53:14.615  2106  3212 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.622  1539  3344 I gle.android.gms: AssetManager2(0x794456606b78) locale list changing from [] to [en-US]
+12-22 17:53:14.624  3745  3745 D nativeloader: Configuring clns-shared-9 for other apk /apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@360527520/NfcNciApexGoogle.apk. target_sdk_version=36, uses_libraries=, library_path=/apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@360527520/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user_de/0/com.google.android.nfc:/apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@360527520:/system/lib64:/system_ext/lib64
+12-22 17:53:14.624  1379  3526 E ctxmgr  : [ShushGestureSensor] Context hub handle not found [CONTEXT service_id=47 ]
+12-22 17:53:14.625  3745  3745 D nativeloader: InitApexLibraries:
+12-22 17:53:14.625  3745  3745 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-22 17:53:14.625  3745  3745 D nativeloader:   com_android_appsearch: libicing.so
+12-22 17:53:14.625  3745  3745 D nativeloader:   com_android_art: libartservice.so
+12-22 17:53:14.625  3745  3745 D nativeloader:   com_android_bt: libbluetooth_jni.so
+12-22 17:53:14.625  3745  3745 D nativeloader:   com_android_conscrypt: libjavacrypto.so
+12-22 17:53:14.625  3745  3745 D nativeloader:   com_android_mediaprovider: libpdfclient.so
+12-22 17:53:14.625  3745  3745 D nativeloader:   com_android_nfcservices: libnfc_nci_jni.so
+12-22 17:53:14.625  3745  3745 D nativeloader:   com_android_ondevicepersonalization: libfcp_cpp_dep_jni.so:libfcp_hpke_jni.so
+12-22 17:53:14.625  3745  3745 D nativeloader:   com_android_os_statsd: libstats_jni.so
+12-22 17:53:14.625  3745  3745 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libmainlinecronet.133.0.6876.3.so:libservice-connectivity.so:libservice-thread-jni.so:stable_cronet_libcrypto.so:stable_cronet_libssl.so
+12-22 17:53:14.625  3745  3745 D nativeloader:   com_android_uwb: libuwb_uci_jni_rust.so
+12-22 17:53:14.625  3745  3745 D nativeloader:   com_android_virt: libvirtualizationservice_jni.so:libvirtualmachine_jni.so
+12-22 17:53:14.625  3745  3745 D nativeloader:   com_android_wifi: libservice-wifi-jni.so
+12-22 17:53:14.642  1577  1689 I WM-WorkerWrapper: Worker result RETRY for Work [ id=00130b1b-571b-4f8a-ae53-3f94644dd5b5, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker,TikTokWorker#com.google.android.apps.wellbeing.autodnd.SettingsInjectionWorker } ]
+12-22 17:53:14.658  1539  3334 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-22 17:53:14.666  1379  2282 E CCTFlatFileLogStore: Failed to get boot count.
+12-22 17:53:14.666  1379  2282 E CCTFlatFileLogStore: java.util.concurrent.TimeoutException: Timed out waiting for Task
+12-22 17:53:14.666  1379  2282 E CCTFlatFileLogStore: 	at eque.o(:com.google.android.gms@252635038@25.26.35 (260800-783060121):53)
+12-22 17:53:14.666  1379  2282 E CCTFlatFileLogStore: 	at axkm.B(:com.google.android.gms@252635038@25.26.35 (260800-783060121):21)
+12-22 17:53:14.666  1379  2282 E CCTFlatFileLogStore: 	at axgn.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):13)
+12-22 17:53:14.666  1379  2282 E CCTFlatFileLogStore: 	at azpj.c(:com.google.android.gms@252635038@25.26.35 (260800-783060121):50)
+12-22 17:53:14.666  1379  2282 E CCTFlatFileLogStore: 	at azpj.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):89)
+12-22 17:53:14.666  1379  2282 E CCTFlatFileLogStore: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1156)
+12-22 17:53:14.666  1379  2282 E CCTFlatFileLogStore: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:651)
+12-22 17:53:14.666  1379  2282 E CCTFlatFileLogStore: 	at azva.run(:com.google.android.gms@252635038@25.26.35 (260800-783060121):8)
+12-22 17:53:14.666  1379  2282 E CCTFlatFileLogStore: 	at java.lang.Thread.run(Thread.java:1119)
+12-22 17:53:14.677  1539  3334 I gle.android.gms: AssetManager2(0x7944566090f8) locale list changing from [] to [en-US]
+12-22 17:53:14.682  3745  3745 I gle.android.nfc: AssetManager2(0x7944565f6b38) locale list changing from [] to [en-US]
+12-22 17:53:14.695  3642  3642 I AidlLazyServiceRegistrar: Process has 0 (of 1 available) client(s) in use after notification android.hardware.drm.IDrmFactory/clearkey has clients: 0
+12-22 17:53:14.695  3642  3642 I AidlLazyServiceRegistrar: Trying to shut down the service. No clients in use for any service in process.
+12-22 17:53:14.825     0     0 I servicemanager: Notifying android.hardware.drm.IDrmFactory/clearkey they don't (previously: do) have clients when we now have no record of a client
+12-22 17:53:14.837     0     0 I servicemanager: Caller(pid=3642,uid=1013,sid=u:r:hal_drm_clearkey_aidl:s0) Unregistering android.hardware.drm.IDrmFactory/clearkey
+12-22 17:53:14.843     0     0 I BpBinder: onLastStrongRef automatically unlinking death recipients:
+12-22 17:53:14.704  3745  3745 V GraphicsEnvironment: Currently set values for:
+12-22 17:53:14.704  3745  3745 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-22 17:53:14.704  3745  3745 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-22 17:53:14.704  3745  3745 V GraphicsEnvironment: com.google.android.nfc is not listed in per-application setting
+12-22 17:53:14.704  3745  3745 V GraphicsEnvironment: ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+12-22 17:53:14.704  3745  3745 V GraphicsEnvironment: com.google.android.nfc is not listed in ANGLE allowlist or settings, returning default
+12-22 17:53:14.704  3642  3642 I AidlLazyServiceRegistrar: Unregistered all clients and exiting
+12-22 17:53:14.706  3745  3745 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-22 17:53:14.707  1379  1379 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.semanticlocation.service.START_ODLH xflg=0x4 pkg=com.google.android.gms }
+12-22 17:53:14.707  1379  1379 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.semanticlocation.service.START_ODLH xflg=0x4 pkg=com.google.android.gms }
+12-22 17:53:14.848     0     0 I init    : Service 'vendor.drm-clearkey-service' (pid 3642) exited with status 0 oneshot service took 2.943000 seconds in background
+12-22 17:53:14.852     0     0 I init    : Sending signal 9 to service 'vendor.drm-clearkey-service' (pid 3642) process group...
+12-22 17:53:14.717  1379  3503 I AppDoctorConfigChanged: Refreshing configuration on flag commit.
+12-22 17:53:14.720  1379  3508 E WorkSourceUtil: Could not find package: com.google.android.gms.westworld
+12-22 17:53:14.723  1826  2113 E fbby    : (REDACTED) Failed to register for %s
+12-22 17:53:14.723  1826  2113 E fbby    : fmrw: Timed out (timeout delayed by 176 ms after scheduled time): fmqq@2719b48[status=PENDING, info=[delegate=[fmnr@95f3de1[status=PENDING, info=[inputFuture=[dmni@f6e1706[status=PENDING, info=[cynm@187d1c7]]], exceptionType=[class cwlg], fallback=[dzre@fa923f4]]]]]]
+12-22 17:53:14.723  1826  2113 E fbby    : 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+12-22 17:53:14.723  1826  2113 E fbby    : 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+12-22 17:53:14.723  1826  2113 E fbby    : 	at tk_trace.Registering packages with phenotype(Unknown Source:0)
+12-22 17:53:14.723  1826  2113 E fbby    : 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+12-22 17:53:14.723  1826  2113 E fbby    : 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+12-22 17:53:14.723  1826  2113 E fbby    : 	at tk_trace.Startup Listeners(Unknown Source:0)
+12-22 17:53:14.723  1826  2113 E fbby    : 	at tk_trace.Application.onCreate(Unknown Source:0)
+12-22 17:53:14.723  1826  2113 E fbby    : 	at tk_trace.Application creation(Unknown Source:0)
+12-22 17:53:14.723  1826  2113 E fbby    : 	Suppressed: fcrk: 
+12-22 17:53:14.723  1826  2113 E fbby    : 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+12-22 17:53:14.735   672  1162 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+12-22 17:53:14.742   672  1162 W SignedPackage: Cannot get ApplicationInfo for package: com.google.android.devicelockcontroller
+12-22 17:53:14.745  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.746  1539  3344 I gle.android.gms: AssetManager2(0x794456601a38) locale list changing from [] to [en-US]
+12-22 17:53:14.748  1826  2113 E fbby    : (REDACTED) Failed to register for %s
+12-22 17:53:14.748  1826  2113 E fbby    : fmrw: Timed out (timeout delayed by 224 ms after scheduled time): fmqq@de0fd8c[status=PENDING, info=[delegate=[fmnr@c54ccd5[status=PENDING, info=[inputFuture=[dmni@8424cea[status=PENDING, info=[cynm@ea63bdb]]], exceptionType=[class cwlg], fallback=[dzre@9666678]]]]]]
+12-22 17:53:14.748  1826  2113 E fbby    : 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+12-22 17:53:14.748  1826  2113 E fbby    : 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+12-22 17:53:14.748  1826  2113 E fbby    : 	at tk_trace.Registering packages with phenotype(Unknown Source:0)
+12-22 17:53:14.748  1826  2113 E fbby    : 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+12-22 17:53:14.748  1826  2113 E fbby    : 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+12-22 17:53:14.748  1826  2113 E fbby    : 	at tk_trace.Startup Listeners(Unknown Source:0)
+12-22 17:53:14.748  1826  2113 E fbby    : 	at tk_trace.Application.onCreate(Unknown Source:0)
+12-22 17:53:14.748  1826  2113 E fbby    : 	at tk_trace.Application creation(Unknown Source:0)
+12-22 17:53:14.748  1826  2113 E fbby    : 	Suppressed: fcrk: 
+12-22 17:53:14.748  1826  2113 E fbby    : 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+12-22 17:53:14.899     0     0 I libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1013/pid_3642
+12-22 17:53:14.771  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.772  1539  3334 I PackageParsing: Parse times for '/data/user_de/0/com.google.android.gms/app_chimera/m/00000003/DynamiteModulesA.apk': parse=114ms, update_cache=0 ms
+12-22 17:53:14.914     0     0 I servicemanager: Caller(pid=247,uid=1017,sid=u:r:keystore:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+12-22 17:53:14.782   672  1532 I RemoteProvisionSysSvc: getRegistration(android.hardware.security.keymint.IRemotelyProvisionedComponent/default)
+12-22 17:53:14.788  1539  3334 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+12-22 17:53:14.788  1539  3334 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-22 17:53:14.788  1539  3334 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-22 17:53:14.790   672  2042 D PackageManager: Instant App installer not found with android.intent.action.INSTALL_INSTANT_APP_PACKAGE
+12-22 17:53:14.790   672  2042 D PackageManager: Clear ephemeral installer activity
+12-22 17:53:14.795   672  1003 D BackgroundInstallControlService: Package event received: 0
+12-22 17:53:14.797  1379  3508 I NewModuleComplete: Received com.google.android.chimera.IntentOperation.NEW_MODULE(com.google.android.gms.chimera.PersistentIntentOperationService,2,true)
+12-22 17:53:14.800   672  1003 D BackgroundInstallControlService: Package event received: 0
+12-22 17:53:14.803  1334  1352 I s.nexuslauncher: AssetManager2(0x794456617e78) locale list changing from [] to [en-US]
+12-22 17:53:14.805   672   730 I ActivityManager: Killing 3745:com.google.android.nfc/1027 (adj 905): change com.google.android.nfc
+12-22 17:53:14.808   672   672 I RegistrationProxy: onServiceConnected: com.android.rkpdapp.service.RemoteProvisioningService
+12-22 17:53:14.814  1826  2113 I CPController: register the profile change listener
+12-22 17:53:14.822   459   459 I Zygote  : Process 3745 exited due to signal 9 (Killed)
+12-22 17:53:14.823   672  1317 I RegistrationProxy: IGetRegistrationCallback.onSuccess
+12-22 17:53:14.951     0     0 I servicemanager: Caller(pid=3022,uid=10214,sid=u:r:rkpdapp:s0:c214,c256,c512,c768) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+12-22 17:53:14.829  2106  3211 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.830  2106  3213 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.833   672   952 D WifiService: Remove settings for package:com.google.android.nfc
+12-22 17:53:14.833   672   952 D WifiConfigManager: Remove all networks for app ApplicationInfo{9d448a1 com.google.android.nfc}
+12-22 17:53:14.833   672   952 V WifiScanRequestProxy: Clearing scan request timestamps for uid=1027, packageName=com.google.android.nfc
+12-22 17:53:14.833   672   952 I PasspointManager: No app ops listener found for com.google.android.nfc
+12-22 17:53:14.836  1194  1194 D CarrierSvcBindHelper: onPackageModified: com.google.android.nfc
+12-22 17:53:14.836   672   987 I AppWidgetServiceImpl: Received broadcast: android.intent.action.PACKAGE_CHANGED on user 0
+12-22 17:53:14.843   672   672 D AppSearchAppsIndexerManagerS: userid in package receiver: 1027
+12-22 17:53:14.843  1045  2064 I PermissionControllerServiceImpl: Updating user sensitive for uid 1027
+12-22 17:53:14.846  1194  1194 D CarrierSvcBindHelper: No carrier app for: 0
+12-22 17:53:14.850   672  1002 D ShortcutService: received package broadcast intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 (has extras) }
+12-22 17:53:14.850   672  1002 D ShortcutService: changing package: com.google.android.nfc userId=0
+12-22 17:53:14.850   672   704 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10207, packageName = null, attributionTag = null, token = android.os.Binder@d54e1a1, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-22 17:53:14.851  1711  2450 I AiAiEcho: AppIndexer Package:[com.google.android.nfc] UserProfile:[0] Enabled:[false].
+12-22 17:53:14.851  1194  1464 I SatelliteAppTracker: onPackageModified : com.google.android.nfc
+12-22 17:53:14.853  1044  1044 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+12-22 17:53:14.860   672  1217 V ActivityManager: Got obituary of 3745:com.google.android.nfc
+12-22 17:53:14.865  1826  2017 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=a92e7ce8-20f5-49b0-9855-9e06ed2b4fff, tags={ com.google.apps.tiktok.contrib.work.TikTokListenableWorker,TikTokWorker#com.google.android.apps.gsa.staticplugins.opa.worker.nudgeui.ResetOpaNgaQueryCounterTask } ]
+12-22 17:53:14.868   459   459 D Zygote  : Forked child process 3766
+12-22 17:53:14.870   672   705 I ActivityManager: Start proc 3766:com.google.android.ondevicepersonalization.services/u0a207 for broadcast {com.google.android.ondevicepersonalization.services/com.android.ondevicepersonalization.services.OnDevicePersonalizationBroadcastReceiver}
+12-22 17:53:14.870   672   705 I ActivityManager: ProcessObserver broadcast disabled
+12-22 17:53:14.874   672  2042 I RemoteProvisionSysSvc: Fetching key 10145 for client 125708813
+12-22 17:53:14.874   672  2042 I RegistrationProxy: getKeyAsync operation started with callback 35727315
+12-22 17:53:14.874  3022  3085 I RkpdRegistrationBinder: Key requested for : android.hardware.security.keymint.IRemotelyProvisionedComponent/default, clientUid: 1017, keyId: 10145, callback: 199686325
+12-22 17:53:14.875  3022  3085 I RkpdRegistrationBinder: Key successfully assigned to client
+12-22 17:53:14.876  1194  1194 E SmsApplication: com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+12-22 17:53:14.877   672   672 I RemoteProvisionSysSvc: Successfully fetched key for client 125708813
+12-22 17:53:14.878  3766  3766 I zation.services: Using CollectorTypeCMC GC.
+12-22 17:53:14.879  3766  3766 W zation.services: Unexpected CPU variant for x86: x86_64.
+12-22 17:53:14.879  3766  3766 W zation.services: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-22 17:53:14.881  3766  3766 E zation.services: Not starting debugger since process cannot load the jdwp agent.
+12-22 17:53:14.882   672   706 I libprocessgroup: Removed cgroup /sys/fs/cgroup/system/uid_1027/pid_3745
+12-22 17:53:14.888  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.888   672  2042 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10146, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.892   249   249 D SoftKeymaster: system/keymaster/km_openssl/certificate_utils.cpp, Line 148: Using TAG_CERTIFICATE_NOT_BEFORE: 0
+12-22 17:53:14.892   249   249 D SoftKeymaster: system/keymaster/km_openssl/certificate_utils.cpp, Line 154: Using TAG_CERTIFICATE_NOT_AFTER: 2461449600000
+12-22 17:53:14.892   249   249 D SoftKeymaster: system/keymaster/km_openssl/certificate_utils.cpp, Line 159: Got certificate date params:  NotBefore = 0, NotAfter = 2461449600000
+12-22 17:53:15.025     0     0 I servicemanager: Caller(pid=247,uid=1017,sid=u:r:keystore:s0) Found android.hardware.security.keymint.IRemotelyProvisionedComponent/default in device VINTF manifest.
+12-22 17:53:14.892   249   249 D SoftKeymaster: system/keymaster/km_openssl/certificate_utils.cpp, Line 273: Setting notBefore to 0
+12-22 17:53:14.892   249   249 D SoftKeymaster: system/keymaster/km_openssl/certificate_utils.cpp, Line 282: Setting notAfter to 2461449600
+12-22 17:53:14.894   672   808 V AccessibilityManagerService: onUserStateChangedLocked for userId: 0, forceUpdate: false
+12-22 17:53:14.897  1539  3344 I gle.android.gms: AssetManager2(0x794456606b78) locale list changing from [] to [en-US]
+12-22 17:53:14.898  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.902  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.903  2106  3212 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.904  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.908  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.908  3766  3766 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-22 17:53:14.909  1334  1352 I s.nexuslauncher: AssetManager2(0x794456624fd8) locale list changing from [] to [en-US]
+12-22 17:53:14.910  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.912  1334  1352 I s.nexuslauncher: AssetManager2(0x79445661f218) locale list changing from [] to [en-US]
+12-22 17:53:14.912  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.913  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.915  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.917  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.918  1334  1352 I s.nexuslauncher: AssetManager2(0x79445661fe98) locale list changing from [] to [en-US]
+12-22 17:53:14.920  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.921  1539  3344 I gle.android.gms: AssetManager2(0x7944566029d8) locale list changing from [] to [en-US]
+12-22 17:53:14.924  1379  1390 W .gms.persistent: Suspending all threads took: 263.504ms
+12-22 17:53:14.931  1539  3334 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-22 17:53:14.931  1539  3334 I gle.android.gms: AssetManager2(0x7944566090f8) locale list changing from [] to [en-US]
+12-22 17:53:14.938  1826  2055 I ccha    : (REDACTED) Updating user context. Event: %s
+12-22 17:53:14.938  1826  1826 W JobInfo : Job 'com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService#-45' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-22 17:53:14.941  1379  1422 I fkev    : Shared storage file not found for com.google.android.gms.appdoctor
+12-22 17:53:14.943   672  1315 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.943   672  1217 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.944   672  1919 W JobInfo : Job 'com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService#-45' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-22 17:53:14.945   672  1532 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.947   672  1532 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.947  1334  1352 I s.nexuslauncher: AssetManager2(0x794456629ad8) locale list changing from [] to [en-US]
+12-22 17:53:14.950   672  1532 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.954   672   808 W MagnificationConnectionManager: requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-22 17:53:14.955   672   672 W IPCThreadState: Sending oneway calls to frozen process.
+12-22 17:53:14.955  1826  1826 D WM-Processor: kug a92e7ce8-20f5-49b0-9855-9e06ed2b4fff executed; reschedule = false
+12-22 17:53:14.955  1826  1826 D WM-SystemJobService: a92e7ce8-20f5-49b0-9855-9e06ed2b4fff executed on JobScheduler
+12-22 17:53:14.957  1539  3334 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+12-22 17:53:14.957  1539  3334 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-22 17:53:14.957  1539  3334 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-22 17:53:14.965  1539  3344 I gle.android.gms: AssetManager2(0x794456604f58) locale list changing from [] to [en-US]
+12-22 17:53:14.967  1539  3344 I gle.android.gms: AssetManager2(0x794456603fb8) locale list changing from [] to [en-US]
+12-22 17:53:14.970  1826  2055 I eoet    : (REDACTED) %s TNG App is logging Clearcut event named %s with the %s account state and %s source
+12-22 17:53:14.975  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:14.975  1194  1458 D ImsResolver: maybeAddedImsService, packageName: com.google.android.nfc
+12-22 17:53:14.975  1194  1458 V ImsResolver: searchForImsServices: package=com.google.android.nfc, users=[UserHandle{0}]
+12-22 17:53:14.981  1194  1458 V ImsResolver: searchForImsServices: package=com.google.android.nfc, users=[UserHandle{0}]
+12-22 17:53:14.986  1194  1194 D SatelliteController: packageStateChanged: package:com.google.android.nfc DefaultSmsPackageName:com.google.android.apps.messaging
+12-22 17:53:14.986  1194  1194 V SatelliteController: Neither SMS or SatelliteGateway package
+12-22 17:53:14.988   672   952 D WifiClientModeImpl[48345:wlan0]: updateLinkLayerStatsRssiSpeedFrequencyCapabilities rssi=-50 TxLinkspeed=1 freq=2437 RxLinkSpeed=2
+12-22 17:53:14.988   672   952 D WifiDataStall: tx tput in kbps: 37000
+12-22 17:53:14.988   672   952 D WifiDataStall: rx tput in kbps: 37000
+12-22 17:53:14.988   672   952 V WifiConfigManager: Updating scan detail cache freq=2437 BSSID=02:15:b2:00:00:01 RSSI=-50 for "AndroidWifi"NONE
+12-22 17:53:14.988   672   952 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-22 17:53:14.988   672   952 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-22 17:53:14.988   672   952 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-22 17:53:14.988   672   952 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-22 17:53:14.988   672   952 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-22 17:53:14.988   672   952 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-22 17:53:14.988   672   952 D WifiThroughputPredictor:  utilization (LLS) 80 isBluetoothConnected: false final utilization: 80
+12-22 17:53:14.988   672   952 D WifiThroughputPredictor:  BW: 0 RSSI: -50 Nss: 1 Mode: 1 symDur: 4000 snrDb 30 bitPerTone: 4500 rate: 54 throughput: 37
+12-22 17:53:14.989   672   952 D WifiScoreCard: BSSID update SIGNAL_POLL ID: 1544106351 SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b2:00:00:00, IP: /10.0.2.16, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 1Mbps, Tx Link speed: 1Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: 2Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>
+12-22 17:53:14.989   672   952 D WifiScoreCard: txRate: 235 txSpeed: 1
+12-22 17:53:14.989   672   952 D WifiScoreCard: network update SIGNAL_POLL "AndroidWifi" ID: 1644047680 RSSI -50 txSpeed 1
+12-22 17:53:14.990  1194  1194 E SmsApplication: com.google.android.apps.messaging lost android:read_cell_broadcasts:  (fixing)
+12-22 17:53:14.991   672   952 D WifiClientModeImpl[48345:wlan0]:  ClientModeImpl$L2ConnectedState screen=on 1 0 "AndroidWifi" 02:15:b2:00:00:01 rssi=-50 f=2437 sc=60 link=1 tx=234.4, 0.0, 0.0 rx=492.7 bcn=0 [on:0 tx:0 rx:0 period:2996] from screen [on:0 period:-1629302033] score=60
+12-22 17:53:14.992   672  1314 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 10146, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:14.993  1379  1680 W .gms.persistent: Weak pointer dereference blocked for 43 milliseconds.
+12-22 17:53:14.994  1826  2015 D WM-GreedyScheduler: Cancelling work ID a92e7ce8-20f5-49b0-9855-9e06ed2b4fff
+12-22 17:53:14.996  1379  3526 W ctxmgr  : [UpdateFenceRegistrationOperation] Gesture nano app is not available. [CONTEXT service_id=47 ]
+12-22 17:53:14.997  1379  1757 W .gms.persistent: Weak pointer dereference blocked for 44 milliseconds.
+12-22 17:53:14.997  1379  1379 W .gms.persistent: Weak pointer dereference blocked for 41 milliseconds.
+12-22 17:53:15.002  1379  2049 W .gms.persistent: Weak pointer dereference blocked for 50 milliseconds.
+12-22 17:53:15.003   672  1314 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:15.003   672  1314 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:15.003   672  1314 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = RECEIVE_WAP_PUSH, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:15.003   672  1314 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = SEND_SMS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:15.029  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.035  1539  3344 I gle.android.gms: AssetManager2(0x794456608798) locale list changing from [] to [en-US]
+12-22 17:53:15.040   456   494 I netd    : tetherGetStats() -> {[]} <0.58ms>
+12-22 17:53:15.045  3766  3766 D nativeloader: Configuring clns-shared-9 for other apk /apex/com.android.ondevicepersonalization/priv-app/OnDevicePersonalizationGoogle@360527520/OnDevicePersonalizationGoogle.apk. target_sdk_version=36, uses_libraries=, library_path=/apex/com.android.ondevicepersonalization/priv-app/OnDevicePersonalizationGoogle@360527520/lib/x86_64:/system/lib64:/system_ext/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.ondevicepersonalization.services:/apex/com.android.ondevicepersonalization/priv-app/OnDevicePersonalizationGoogle@360527520:/system/lib64:/system_ext/lib64
+12-22 17:53:15.045  3766  3766 D nativeloader: InitApexLibraries:
+12-22 17:53:15.045  3766  3766 D nativeloader:   com_android_adservices: libhpke_jni.so:libtflite_support_classifiers_native.so
+12-22 17:53:15.045  3766  3766 D nativeloader:   com_android_appsearch: libicing.so
+12-22 17:53:15.045  3766  3766 D nativeloader:   com_android_art: libartservice.so
+12-22 17:53:15.045  3766  3766 D nativeloader:   com_android_bt: libbluetooth_jni.so
+12-22 17:53:15.045  3766  3766 D nativeloader:   com_android_conscrypt: libjavacrypto.so
+12-22 17:53:15.045  3766  3766 D nativeloader:   com_android_mediaprovider: libpdfclient.so
+12-22 17:53:15.045  3766  3766 D nativeloader:   com_android_nfcservices: libnfc_nci_jni.so
+12-22 17:53:15.045  3766  3766 D nativeloader:   com_android_ondevicepersonalization: libfcp_cpp_dep_jni.so:libfcp_hpke_jni.so
+12-22 17:53:15.045  3766  3766 D nativeloader:   com_android_os_statsd: libstats_jni.so
+12-22 17:53:15.045  3766  3766 D nativeloader:   com_android_tethering: libandroid_net_connectivity_com_android_net_module_util_jni.so:libframework-connectivity-jni.so:libframework-connectivity-tiramisu-jni.so:libmainlinecronet.133.0.6876.3.so:libservice-connectivity.so:libservice-thread-jni.so:stable_cronet_libcrypto.so:stable_cronet_libssl.so
+12-22 17:53:15.045  3766  3766 D nativeloader:   com_android_uwb: libuwb_uci_jni_rust.so
+12-22 17:53:15.045  3766  3766 D nativeloader:   com_android_virt: libvirtualizationservice_jni.so:libvirtualmachine_jni.so
+12-22 17:53:15.045  3766  3766 D nativeloader:   com_android_wifi: libservice-wifi-jni.so
+12-22 17:53:15.048  1539  3334 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-22 17:53:15.048  1539  3334 I gle.android.gms: AssetManager2(0x7944566090f8) locale list changing from [] to [en-US]
+12-22 17:53:15.049  1539  3334 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+12-22 17:53:15.055  1379  2288 W .gms.persistent: Weak pointer dereference blocked for 82 milliseconds.
+12-22 17:53:15.058  2106  3211 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.059   672  1217 W AppOpService: Ignored setUidMode call for runtime permission app op: uid = 1001, code = READ_CELL_BROADCASTS, mode = allow, callingUid = 1001, oldMode = allow
+12-22 17:53:15.059  1194  1194 D SatelliteAccessController: Current default SMS app:ComponentInfo{com.google.android.apps.messaging/com.google.android.apps.messaging.shared.receiver.SmsDeliverReceiver}
+12-22 17:53:15.060  1194  1194 D SatelliteController: getSelectedSatelliteSubId: subId=-1
+12-22 17:53:15.061  1194  1194 D SatelliteAccessController: supportedMsgApps:com.google.android.apps.messaging
+12-22 17:53:15.063  1826  2032 D nativeloader: Load /product/priv-app/Velvet/Velvet.apk!/lib/x86_64/libgoogle_speech_jni.so using class loader ns product-clns-10 (caller=/product/priv-app/Velvet/Velvet.apk): ok
+12-22 17:53:15.063  1826  2032 I dikm    : (REDACTED) Loaded SODA %s native library: %s
+12-22 17:53:15.064  1826  2105 W achh    : Abort, client detached.
+12-22 17:53:15.064  1826  2105 W achh    : Abort, client detached.
+12-22 17:53:15.069  1334  1352 I s.nexuslauncher: AssetManager2(0x794456622418) locale list changing from [] to [en-US]
+12-22 17:53:15.075  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.077  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.077  1826  2105 W achh    : Abort, client detached.
+12-22 17:53:15.077  1826  2105 W achh    : Abort, client detached.
+12-22 17:53:15.078  2106  3213 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.084  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.087  3766  3766 I zation.services: AssetManager2(0x7944565f90b8) locale list changing from [] to [en-US]
+12-22 17:53:15.088   672  1532 I AppWidgetServiceImpl: getAppWidgetIds() 0
+12-22 17:53:15.089  1826  2055 I SS3PSurfacesSuggestAggr: Neither TNG Smartspace widget nor OEM is enabled.
+12-22 17:53:15.090  1539  3334 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-22 17:53:15.090  1539  3334 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-22 17:53:15.090  1826  2055 I BcSsSuggestionAgg: TNG Bluechip smartspace not enabled.
+12-22 17:53:15.091  1826  2055 W ccdz    : Triggering event does not contain a headphone connection.
+12-22 17:53:15.092  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.096  1539  3344 I gle.android.gms: AssetManager2(0x794456608158) locale list changing from [] to [en-US]
+12-22 17:53:15.096  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.097  3766  3766 V GraphicsEnvironment: Currently set values for:
+12-22 17:53:15.097  3766  3766 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-22 17:53:15.097  3766  3766 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-22 17:53:15.097  3766  3766 V GraphicsEnvironment: com.google.android.ondevicepersonalization.services is not listed in per-application setting
+12-22 17:53:15.097  3766  3766 V GraphicsEnvironment: ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+12-22 17:53:15.097  3766  3766 V GraphicsEnvironment: com.google.android.ondevicepersonalization.services is not listed in ANGLE allowlist or settings, returning default
+12-22 17:53:15.097  3766  3766 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-22 17:53:15.098  1826  2055 I native  : I0000 00:00:1797961995.098799    2055 enrollment_manager_impl.cc:446] UpdateConfigRequest with timeout: 0
+12-22 17:53:15.099  1826  1826 I bekb    : (REDACTED) #onReceive:%s %d
+12-22 17:53:15.101  1826  1826 I cehd    : #onReceive GeofenceRecoveryReceiver
+12-22 17:53:15.101  1826  2113 I eoet    : (REDACTED) %s TNG App is logging Clearcut event named %s with the %s account state and %s source
+12-22 17:53:15.101  1826  2113 I eoet    : (REDACTED) %s TNG App is logging Clearcut event named %s with the %s account state and %s source
+12-22 17:53:15.108  1826  2032 E fbby    : (REDACTED) Failed to recover geofences for LBT Routines using Geller data
+12-22 17:53:15.108  1826  2032 E fbby    : com.google.android.libraries.geller.portable.GellerException: Code: INVALID_ARGUMENT, Message: Account name is null.
+12-22 17:53:15.108  1826  2032 E fbby    : 	at emtm.a(PG:21)
+12-22 17:53:15.108  1826  2032 E fbby    : 	at emtv.a(PG:9)
+12-22 17:53:15.108  1826  2032 E fbby    : 	at fcqs.a(PG:13)
+12-22 17:53:15.108  1826  2032 E fbby    : 	at fmpm.a(PG:3)
+12-22 17:53:15.108  1826  2032 E fbby    : 	at fmrb.run(PG:19)
+12-22 17:53:15.108  1826  2032 E fbby    : 	at djui.run(PG:5)
+12-22 17:53:15.108  1826  2032 E fbby    : 	at fler.run(PG:44)
+12-22 17:53:15.108  1826  2032 E fbby    : 	at djtz.run(PG:42)
+12-22 17:53:15.108  1826  2032 E fbby    : 	at java.lang.Thread.run(Thread.java:1119)
+12-22 17:53:15.108  1826  2032 E fbby    : 	at djvl.run(PG:62)
+12-22 17:53:15.111  1826  1826 I GnpSdk  : (REDACTED) Intent received for action [%s] package [%s].
+12-22 17:53:15.111  1826  1826 I GnpSdk  : Phenotype initialized.
+12-22 17:53:15.112  2690  2804 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 17:53:15.112  1826  1826 I GnpSdk  : (REDACTED) Validation OK for action [%s].
+12-22 17:53:15.112  2690  2804 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 17:53:15.112  1826  1826 I GnpSdk  : (REDACTED) Submitting Broadcast execution [%d] to tiktok executor.
+12-22 17:53:15.108  2690  2690 W lowpool[2]: type=1400 audit(0.0:13): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=338 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-22 17:53:15.120  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.112  2690  2690 W lowpool[2]: type=1400 audit(0.0:14): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=63 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-22 17:53:15.126  1334  1352 I s.nexuslauncher: AssetManager2(0x79445662b6f8) locale list changing from [] to [en-US]
+12-22 17:53:15.142  1379  3199 I Fitness : OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package: flg=0x5000010 xflg=0x4 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+12-22 17:53:15.149  2106  3212 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.152  1539  3334 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-22 17:53:15.157  1539  3344 I gle.android.gms: AssetManager2(0x794456603338) locale list changing from [] to [en-US]
+12-22 17:53:15.167   672   787 I RoleService: Granting default roles...
+12-22 17:53:15.168  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.175   672  1162 W SignedPackage: Package doesn't have required signing certificate: com.google.android.retaildemo
+12-22 17:53:15.175   672  1162 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms.supervision, role: android.app.role.SYSTEM_SUPERVISION
+12-22 17:53:15.176   672  1162 W SignedPackage: Package doesn't have required signing certificate: com.google.android.apps.work.clouddpc
+12-22 17:53:15.177  1539  3673 I NewModuleHelper: Received com.google.android.chimera.container.NEW_MODULE_FINALIZE(2/0): com.google.android.gms.chimera.PersistentIntentOperationService,2,true
+12-22 17:53:15.178  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.188   672   704 V GrammaticalInflectionUtils: AttributionSource: AttributionSource { uid = 10133, packageName = null, attributionTag = null, token = android.os.Binder@d54e1a1, deviceId = 0, next = null } does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+12-22 17:53:15.195   672  1162 E RoleControllerServiceImpl: Default/fallback role holder package doesn't qualify for the role, package: com.google.android.gms, role: android.app.role.WALLET
+12-22 17:53:15.198   672  1162 W SignedPackage: Cannot get ApplicationInfo for package: com.google.android.devicelockcontroller
+12-22 17:53:15.201   459   459 D Zygote  : Forked child process 3782
+12-22 17:53:15.202   672   705 I ActivityManager: Start proc 3782:com.google.android.projection.gearhead:car/u0a133 for broadcast {com.google.android.projection.gearhead/com.google.android.apps.auto.carservice.gmscorecompatstub.StubComponentInitReceiver}
+12-22 17:53:15.202   672   705 I ActivityManager: ProcessObserver broadcast disabled
+12-22 17:53:15.203  1379  1422 I fkev    : Unable to retrieve flag snapshot for com.google.android.gms.appdoctor, using defaults.
+12-22 17:53:15.204  1379  1422 I fkev    : Shared storage file not found for com.google.android.gms.clearcut_client#com.google.android.gms
+12-22 17:53:15.205  1379  1422 I fkev    : Unable to retrieve flag snapshot for com.google.android.gms.clearcut_client#com.google.android.gms, using defaults.
+12-22 17:53:15.212  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.213  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.215  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.215  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.234  1539  3334 I gle.android.gms: AssetManager2(0x7944566090f8) locale list changing from [] to [en-US]
+12-22 17:53:15.243  1539  3334 W ProviderHelper: Unknown dynamite feature providerinstaller.dynamite
+12-22 17:53:15.243  1539  3334 I DynamiteModule: Considering local module com.google.android.gms.providerinstaller.dynamite:1 and remote module com.google.android.gms.providerinstaller.dynamite:0
+12-22 17:53:15.243  1539  3334 I DynamiteModule: Selected local version of com.google.android.gms.providerinstaller.dynamite
+12-22 17:53:15.245  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.248  1539  3344 I gle.android.gms: AssetManager2(0x794456601d58) locale list changing from [] to [en-US]
+12-22 17:53:15.253  1539  3344 I gle.android.gms: AssetManager2(0x794456610498) locale list changing from [] to [en-US]
+12-22 17:53:15.253  1826  1835 W earchbox:search: Suspending all threads took: 20.492ms
+12-22 17:53:15.253  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.260  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.262  1826  3779 I tflite  : Initialized TensorFlow Lite runtime.
+12-22 17:53:15.271  3782  3782 I on.gearhead:car: Using CollectorTypeCMC GC.
+12-22 17:53:15.272  3782  3782 W on.gearhead:car: Unexpected CPU variant for x86: x86_64.
+12-22 17:53:15.272  3782  3782 W on.gearhead:car: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, default
+12-22 17:53:15.278  2106  3213 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.283   672  1003 D BackgroundInstallControlService: Package event received: 0
+12-22 17:53:15.286  3782  3782 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+12-22 17:53:15.287   541   553 I adbd    : jdwp connection from 3782
+12-22 17:53:15.289  2106  3211 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.293  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Settings sectionName: S
+12-22 17:53:15.297  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Photos sectionName: P
+12-22 17:53:15.298  1826  2389 I GnpSdk  : (REDACTED) Executing action in BroadcastReceiver [%s].
+12-22 17:53:15.301  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: FoX FM sectionName: F
+12-22 17:53:15.301  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Battery sectionName: B
+12-22 17:53:15.304  1539  1539 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.wallet.service.BIND xflg=0x4 pkg=com.google.android.gms }
+12-22 17:53:15.305  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Chrome sectionName: C
+12-22 17:53:15.305  1539  1539 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.wallet.service.BIND xflg=0x4 pkg=com.google.android.gms }
+12-22 17:53:15.307  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Gmail sectionName: G
+12-22 17:53:15.314  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Drive sectionName: D
+12-22 17:53:15.318  2690  3660 W libc    : Access denied finding property "persist.adb.tls_server.enable"
+12-22 17:53:15.318  2690  3660 W libc    : Access denied finding property "service.adb.tls.port"
+12-22 17:53:15.318  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Clock sectionName: C
+12-22 17:53:15.312  2690  2690 W binder:2690_5: type=1400 audit(0.0:15): avc:  denied  { read } for  name="u:object_r:system_adbd_prop:s0" dev="tmpfs" ino=338 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:system_adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-22 17:53:15.323  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Contacts sectionName: C
+12-22 17:53:15.316  2690  2690 W binder:2690_5: type=1400 audit(0.0:16): avc:  denied  { read } for  name="u:object_r:adbd_prop:s0" dev="tmpfs" ino=63 scontext=u:r:gmscore_app:s0:c512,c768 tcontext=u:object_r:adbd_prop:s0 tclass=file permissive=0 app=com.google.android.gms
+12-22 17:53:15.326  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Calendar sectionName: C
+12-22 17:53:15.326  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Maps sectionName: M
+12-22 17:53:15.326  1379  1379 D BoundBrokerSvc: onRebind: Intent { act=com.google.android.gms.clearcut.bootcount.service.START dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService }
+12-22 17:53:15.330  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: YouTube Music sectionName: Y
+12-22 17:53:15.332  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: YouTube sectionName: Y
+12-22 17:53:15.332  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Google sectionName: G
+12-22 17:53:15.332  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Digital Wellbeing sectionName: D
+12-22 17:53:15.334  1334  1352 D AlphabeticIndexCompat: computeSectionName: cs: Conversations sectionName: C
+12-22 17:53:15.360  1826  2015 D WM-SystemJobScheduler: Scheduling work ID a92e7ce8-20f5-49b0-9855-9e06ed2b4fffJob ID 18
+12-22 17:53:15.365  1334  1334 I NotificationListener: received notification removed event - android#UserHandle{0},category=-1
+12-22 17:53:15.365  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.369  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.369  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.369  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.369  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.380  1334  1334 I NotificationListener: received notification removed event - android#UserHandle{0},category=-1
+12-22 17:53:15.380  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.383  3782  3782 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+12-22 17:53:15.383  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.384  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.384  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.387  1826  3779 E SpeechMicro: Hotword model is single-channel neuralnet.
+12-22 17:53:15.387  3782  3782 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+12-22 17:53:15.388  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.388  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.388  1826  3779 I native  : I0000 00:00:1797961995.388898    3779 enrollment_manager_impl.cc:1320] Disabling TI-SID.
+12-22 17:53:15.388  1826  3779 W native  : W0000 00:00:1797961995.388963    3779 language_pack_utils.cc:229] Neither language pack directory nor config file path is set.
+12-22 17:53:15.388  1826  3779 W native  : W0000 00:00:1797961995.388976    3779 enrollment_manager_impl_utils.cc:84] No standalone TI-SID pipeline config found:INVALID_ARGUMENT: Could not determine LP directory.
+12-22 17:53:15.388  1826  3779 W native  : === Source Location Trace: === 
+12-22 17:53:15.388  1826  3779 W native  : speech/soda/utils/language_pack_utils.cc:376
+12-22 17:53:15.388  1826  3779 W native  : W0000 00:00:1797961995.388989    3779 enrollment_manager_impl.cc:1332] Unable to select ASR config path: INVALID_ARGUMENT: No provided LP directory.
+12-22 17:53:15.388  1826  3779 W native  : === Source Location Trace: === 
+12-22 17:53:15.388  1826  3779 W native  : speech/soda/utils/language_pack_utils.cc:314
+12-22 17:53:15.389  1826  3779 I native  : I0000 00:00:1797961995.389016    3779 enrollment_manager_impl.cc:1046] Attempting to insert stored TD-SID profiles into config.
+12-22 17:53:15.389  1826  3779 I native  : I0000 00:00:1797961995.389024    3779 enrollment_manager_impl.cc:1070] Found 0 speakers with existing TDSID models.
+12-22 17:53:15.389  1826  3779 W native  : W0000 00:00:1797961995.389050    3779 enrollment_manager_impl.cc:1102] No valid TD-SID models found.
+12-22 17:53:15.389  1826  3779 I native  : I0000 00:00:1797961995.389057    3779 enrollment_manager_impl.cc:1401] Retrieved stored TDSID models. Speakers requiring re-training:0
+12-22 17:53:15.389  1826  3779 I native  : I0000 00:00:1797961995.389065    3779 enrollment_manager_impl.cc:1119] Attempting to insert stored TI-SID profiles into config.
+12-22 17:53:15.389  1826  3779 I native  : I0000 00:00:1797961995.389072    3779 enrollment_manager_impl.cc:1135] TI-SID version is invalid. Returning early.
+12-22 17:53:15.389  1826  3779 I native  : I0000 00:00:1797961995.389087    3779 enrollment_manager_impl.cc:1414] Retrieved stored TISID models. Speakers requiring re-training:0
+12-22 17:53:15.389  1826  3779 I native  : I0000 00:00:1797961995.389106    3779 enrollment_manager_impl.cc:1424] Retrieved Server TISID models. 
+12-22 17:53:15.389  1379  3199 I Fitness : FitCleanupIntentOperation received Intent android.intent.action.PACKAGE_CHANGED [CONTEXT service_id=17 ]
+12-22 17:53:15.390  1826  3779 I native  : I0000 00:00:1797961995.390399    3779 enrollment_manager_impl.cc:459] Invoking listeners with updated speaker profiles.
+12-22 17:53:15.391  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.393  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.394  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.394  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.395  1334  1352 I s.nexuslauncher: AssetManager2(0x79445662b0b8) locale list changing from [] to [en-US]
+12-22 17:53:15.395  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.395  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.396  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.396  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.398  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.398  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.398  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.399  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.399  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.399  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.405  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.407  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.407  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.407  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.407  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.409  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.410  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.410  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.410  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.410  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.415  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.415  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.415  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.415  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.415  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.415  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.415  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.415  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.415  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.416  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.416  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.416  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.416  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.416  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.419  2106  3212 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.428  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: No text view can be set up
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 D SsBaseTemplateCard: Passed-in item info is null
+12-22 17:53:15.430  1334  1334 I SsBaseTemplateCard: Secondary card pane is null
+12-22 17:53:15.434  3782  3782 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libavf.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvendorsupport.so:libvndksupport.so:libvulkan.so
+12-22 17:53:15.434  3782  3782 D nativeloader: Configuring product-clns-9 for unbundled product apk /product/priv-app/AndroidAutoStubPrebuilt/AndroidAutoStubPrebuilt.apk. target_sdk_version=36, uses_libraries=, library_path=/product/priv-app/AndroidAutoStubPrebuilt/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.projection.gearhead:/product/lib64:/system/product/lib64
+12-22 17:53:15.434  3782  3782 D nativeloader: InitVndkspLibrariesProduct: VNDK is deprecated with product
+12-22 17:53:15.439  1334  1352 I s.nexuslauncher: AssetManager2(0x79445661d918) locale list changing from [] to [en-US]
+12-22 17:53:15.440  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.440  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.447  1826  2055 I A       : (REDACTED) handleResponse for  %s user(s)
+12-22 17:53:15.448  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.453  1826  2055 I A       : (REDACTED) Found SodaVmmmClassicWriter. Preparing to propagate model update for status: %s
+12-22 17:53:15.454  1539  1539 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }
+12-22 17:53:15.455  1539  1539 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... xflg=0x4 cmp=com.google.android.gms/.chimera.GmsApiService }
+12-22 17:53:15.457  1826  2055 I A       : Skipping model update propagation to SodaVmmmClassicWriter since speaker model did not change.
+12-22 17:53:15.460  1826  2055 I A       : #handleModelUpdate
+12-22 17:53:15.461  1826  2055 I A       : (REDACTED) # of TDSID models received: %s
+12-22 17:53:15.462  1826  2055 I A       : (REDACTED) Size of TI-SID model bytestring received: %s
+12-22 17:53:15.463  1826  2055 I A       : (REDACTED) # of Server TI-SID voiceprints received: %s
+12-22 17:53:15.463   456  3798 I resolv  : GetAddrInfoHandler::run: {100 786532 100 983140 10145 0}
+12-22 17:53:15.467  1539  1604 I fkev    : Shared storage file not found for com.google.android.gms.pay
+12-22 17:53:15.467  1539  1604 I fkev    : Unable to retrieve flag snapshot for com.google.android.gms.pay, using defaults.
+12-22 17:53:15.469  1539  3674 I GmsModuleFndr: Beginning GMS chimera module scan
+12-22 17:53:15.471  1826  2113 E fbby    : (REDACTED) Failed to register for %s
+12-22 17:53:15.471  1826  2113 E fbby    : fmrw: Timed out: fmqq@496043d[status=PENDING, info=[delegate=[fmnr@d589432[status=PENDING, info=[inputFuture=[dmni@c8a8583[status=PENDING, info=[cynm@1faf300]]], exceptionType=[class cwlg], fallback=[dzre@fe3a739]]]]]]
+12-22 17:53:15.471  1826  2113 E fbby    : 	at tk_trace.PhenotypeApi.getConfigurationSnapshot(Unknown Source:0)
+12-22 17:53:15.471  1826  2113 E fbby    : 	at tk_trace.Fetching experiments for device(Unknown Source:0)
+12-22 17:53:15.471  1826  2113 E fbby    : 	at tk_trace.Registering packages with phenotype(Unknown Source:0)
+12-22 17:53:15.471  1826  2113 E fbby    : 	at tk_trace.StartupAfterPackageReplaced(Unknown Source:0)
+12-22 17:53:15.471  1826  2113 E fbby    : 	at tk_trace.AfterPackageReplaced(Unknown Source:0)
+12-22 17:53:15.471  1826  2113 E fbby    : 	at tk_trace.Startup Listeners(Unknown Source:0)
+12-22 17:53:15.471  1826  2113 E fbby    : 	at tk_trace.Application.onCreate(Unknown Source:0)
+12-22 17:53:15.471  1826  2113 E fbby    : 	at tk_trace.Application creation(Unknown Source:0)
+12-22 17:53:15.471  1826  2113 E fbby    : 	Suppressed: fcrk: 
+12-22 17:53:15.471  1826  2113 E fbby    : 		at tk_trace.PhenotypeApi.getConfigurationSnapshot(unfinished)(Unknown Source:0)
+12-22 17:53:15.472  3782  3782 I on.gearhead:car: AssetManager2(0x7944565f6b38) locale list changing from [] to [en-US]
+12-22 17:53:15.480  3782  3782 V GraphicsEnvironment: Currently set values for:
+12-22 17:53:15.480  3782  3782 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+12-22 17:53:15.480  3782  3782 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+12-22 17:53:15.480  3782  3782 V GraphicsEnvironment: com.google.android.projection.gearhead is not listed in per-application setting
+12-22 17:53:15.480  3782  3782 V GraphicsEnvironment: ANGLE allowlist from config: com.dreamgames.royalmatch com.dts.freefiremax com.dxx.firenow com.gramgames.mergedragons com.ludo.king com.mojang.minecraftpe com.my.defense com.nintendo.zaka com.os.airforce com.playrix.fishdomdd.gplay io.teslatech.callbreak jp.konami.prospia net.peakgames.toonblast
+12-22 17:53:15.480  3782  3782 V GraphicsEnvironment: com.google.android.projection.gearhead is not listed in ANGLE allowlist or settings, returning default
+12-22 17:53:15.480  3782  3782 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-22 17:53:15.483  1826  2055 I dioz    : #getTdsidModel
+12-22 17:53:15.484  1826  2055 I dioz    : #initialize
+12-22 17:53:15.492  1826  2389 I GnpSdk  : (REDACTED) Finished Broadcast execution [%d].
+12-22 17:53:15.494   672   704 D ActivityManager: sync unfroze 2248 com.google.android.partnersetup for 3
+12-22 17:53:15.499  1539  3674 I ModuleSetResolution: Computing pending module set with APKs: [[AdsFdrDynamite.integ:250505301100000], [Cronetdynamite:252635260800], [Dynamiteloader:252635260000], [Dynamitemodulesa:252635260000], [Dynamitemodulesc:252635260000], [Googlecertificates:252635260000], [Mapsdynamite:252635260000], [Measurementdynamite:252635260000]]
+12-22 17:53:15.500  2248  2248 W JobInfo : Job 'com.google.android.partnersetup/.AppHidingJobService#12288' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-22 17:53:15.500   672  1315 W JobInfo : Job 'com.google.android.partnersetup/.AppHidingJobService#12288' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-22 17:53:15.496  1826  1826 W com.google.android.googlequicksearchbox:search: type=1400 audit(0.0:17): avc:  denied  { read } for  comm=424720546872656164202330 name="/" dev="vdd1" ino=2 scontext=u:r:priv_app:s0:c512,c768 tcontext=u:object_r:metadata_file:s0 tclass=dir permissive=0 app=com.google.android.googlequicksearchbox
+12-22 17:53:15.513  2248  2248 W JobInfo : Job 'com.google.android.partnersetup/.ClientIdJobService#8192' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-22 17:53:15.513   672  2042 W JobInfo : Job 'com.google.android.partnersetup/.ClientIdJobService#8192' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+12-22 17:53:15.516  1539  3674 I ModuleSetMgr: Download of container feature CAMERA_LOW_LIGHT_MANAGEMENT is disabled.
+12-22 17:53:15.518  3782  3782 I CAR.GH  : onCreate
+12-22 17:53:15.518   672  1003 D BackgroundInstallControlService: Package event received: 0
+12-22 17:53:15.518  1539  3674 I ModuleSetMgr: Download of container feature actionlearner is disabled.
+12-22 17:53:15.519  1539  3674 I ModuleSetMgr: Download of container feature active_motion is disabled.
+12-22 17:53:15.519  1379  1422 I fkev    : Shared storage file not found for com.google.android.gms.auth_managed
+12-22 17:53:15.519  1379  1422 I fkev    : Unable to retrieve flag snapshot for com.google.android.gms.auth_managed, using defaults.
+12-22 17:53:15.519  1826  2015 I dioz    : Already has an initialized EnrollmentManager.
+12-22 17:53:15.520  1826  2055 I A       : getHotwordSpeakerIdModels
+12-22 17:53:15.521  1539  3674 I ModuleSetMgr: Download of container feature ambient_context is disabled.
+12-22 17:53:15.522  1539  3674 I ModuleSetMgr: Download of container feature antifingerprinting is disabled.
+12-22 17:53:15.522  1539  3674 I ModuleSetMgr: Download of container feature appsearch_dynamite_impl is disabled.
+12-22 17:53:15.523  1826  2055 I dioz    : Returning empty SpeakerId model
+12-22 17:53:15.524  1539  3674 I ModuleSetMgr: Download of container feature appsearch_impl is disabled.
+12-22 17:53:15.524  1539  3674 I ModuleSetMgr: Download of container feature brella_dynamite is disabled.
+12-22 17:53:15.524  1539  3674 I ModuleSetMgr: Download of container feature callstreaming is disabled.
+12-22 17:53:15.524  1539  3674 I ModuleSetMgr: Download of container feature cam_feature_combo_query is disabled.
+12-22 17:53:15.524  1334  1352 D PackageUpdatedTask: Package updated: mOp=UPDATE packages=[com.google.android.googlequicksearchbox], user=UserHandle{0}
+12-22 17:53:15.526  1539  3674 I ModuleSetMgr: Download of container feature continuity is disabled.
+12-22 17:53:15.526  1539  3674 I ModuleSetMgr: Download of container feature dck_management is disabled.
+12-22 17:53:15.526  1539  3674 I ModuleSetMgr: Download of container feature easyunlock is disabled.
+12-22 17:53:15.526  1539  3674 I ModuleSetMgr: Download of container feature enterprise_zt_mp_complete is disabled.
+12-22 17:53:15.528  1539  3674 I ModuleSetMgr: Download of container feature fast_pair is disabled.
+12-22 17:53:15.528  1539  3674 I ModuleSetMgr: Download of container feature game_platform is disabled.
+12-22 17:53:15.528  1539  3674 I ModuleSetMgr: Download of container feature games is disabled.
+12-22 17:53:15.528  1539  3674 I ModuleSetMgr: Download of container feature growth_upgradeparty is disabled.
+12-22 17:53:15.528  1539  3674 I ModuleSetMgr: Download of container feature health_tracking_base is disabled.
+12-22 17:53:15.528  1539  3674 I ModuleSetMgr: Download of container feature home is disabled.
+12-22 17:53:15.529  1539  3674 I ModuleSetMgr: Download of container feature homegraph is disabled.
+12-22 17:53:15.529  1539  3674 I ModuleSetMgr: Download of container feature identity_credentials_platform is disabled.
+12-22 17:53:15.529  1539  3674 I ModuleSetMgr: Download of container feature tflite_dynamite is disabled.
+12-22 17:53:15.534  1539  3674 I ModuleSetMgr: Download of container feature kids_dashboard is disabled.
+12-22 17:53:15.534  1539  3674 I ModuleSetMgr: Download of container feature kids_ensure_supervision_setup is disabled.
+12-22 17:53:15.534  1539  3674 I ModuleSetMgr: Download of container feature kids_get_parent_verification_intent is disabled.
+12-22 17:53:15.536  1539  3674 I ModuleSetMgr: Download of container feature kids_resource_filtering is disabled.
+12-22 17:53:15.536  1539  3674 I ModuleSetMgr: Download of container feature kids_screentime_restriction_callback is disabled.
+12-22 17:53:15.539  1539  3674 I ModuleSetMgr: Download of container feature kids_transparency is disabled.
+12-22 17:53:15.540  1539  3674 I ModuleSetMgr: Download of container feature maps3d is disabled.
+12-22 17:53:15.540  2690  2804 W SystemServiceRegistry: No service published for: persistent_data_block
+12-22 17:53:15.540  1539  3674 I ModuleSetMgr: Download of container feature maps_core is disabled.
+12-22 17:53:15.541  1539  3674 I ModuleSetMgr: Download of container feature mdocstore is disabled.
+12-22 17:53:15.541  1539  3674 I ModuleSetMgr: Download of container feature mlkit.docscan.crop is disabled.
+12-22 17:53:15.541  1539  3674 I ModuleSetMgr: Download of container feature mlkit.docscan.enhance is disabled.
+12-22 17:53:15.541  1539  3674 I ModuleSetMgr: Download of container feature mlkit.docscan.shadow is disabled.
+12-22 17:53:15.541  1539  3674 I ModuleSetMgr: Download of container feature mlkit.segmentation.subject is disabled.
+12-22 17:53:15.542  1539  3674 I ModuleSetMgr: Download of container feature perfetto_processor is disabled.
+12-22 17:53:15.544  1539  3674 I ModuleSetMgr: Download of container feature permissions_debug is disabled.
+12-22 17:53:15.544  1539  3674 I ModuleSetMgr: Download of container feature play_cloud_search is disabled.
+12-22 17:53:15.544  1539  3674 I ModuleSetMgr: Download of container feature semanticlocation_debug is disabled.
+12-22 17:53:15.537  1379  3801 W GCM     : Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-22 17:53:15.545  1539  3674 I ModuleSetMgr: Download of container feature spoon_pc is disabled.
+12-22 17:53:15.545  1539  3674 I ModuleSetMgr: Download of container feature tensorgps_debug is disabled.
+12-22 17:53:15.545  1379  3508 I Auth    : [AuthManaged, PasswordComplexityHelperImpl] Updating password complexity components state.
+12-22 17:53:15.546  1539  3674 I ModuleSetMgr: Download of container feature tensorgps_metrics is disabled.
+12-22 17:53:15.548  1539  3674 I ModuleSetMgr: Download of container feature tflite_delegate_edgetpu is disabled.
+12-22 17:53:15.550  1334  1352 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.551  1539  3674 I ModuleSetMgr: Download of container feature tflite_delegate_test is disabled.
+12-22 17:53:15.551  1379  3508 I Auth    : [AuthManaged, PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.admin.DeviceAdminReceiver
+12-22 17:53:15.551  1379  3744 I FontLog : Package cc.vulpfm.app has no metadata [CONTEXT service_id=132 ]
+12-22 17:53:15.552  1379  1757 W NetworkScheduler: Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package: flg=0x4000010 pkg=com.google.android.gms cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+12-22 17:53:15.552  1539  1604 I fkev    : Shared storage file not found for com.google.android.gms.growth
+12-22 17:53:15.552  1539  3673 I GmsCoreXrpcWrapper: Creating a custom channel provider with trafficStatsTag=6150 trafficStatsUid=-1
+12-22 17:53:15.552  1539  1604 I fkev    : Unable to retrieve flag snapshot for com.google.android.gms.growth, using defaults.
+12-22 17:53:15.552  1539  1604 I fkev    : Shared storage file not found for com.google.android.gms.fido
+12-22 17:53:15.552  1539  1604 I fkev    : Unable to retrieve flag snapshot for com.google.android.gms.fido, using defaults.
+12-22 17:53:15.553  1539  3674 I ModuleSetMgr: Download of container feature tflite_gpu_dynamite is disabled.
+12-22 17:53:15.553  1539  3674 I ModuleSetMgr: Download of container feature usonia_iam is disabled.
+12-22 17:53:15.554  1539  3674 I ModuleSetMgr: Download of container feature vision.face is disabled.
+12-22 17:53:15.554  1379  3508 I Auth    : [AuthManaged, PasswordComplexityHelperImpl] Disabling com.google.android.gms.auth.managed.ui.SetNewPasswordActivity
+12-22 17:53:15.556  1539  3674 I ModuleSetMgr: Download of container feature vision.ica is disabled.
+12-22 17:53:15.556  1539  3674 I ModuleSetMgr: Download of container feature wasmlibs is disabled.
+12-22 17:53:15.560  2106  3213 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.560  1539  3674 I ModuleSetResolution: Pending container module APKs: []
+12-22 17:53:15.569  2106  3211 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.570  1539  3674 I ModuleSetResolution: Pending non-container module APKs: []
+12-22 17:53:15.574  1539  3673 W MDM     : [156] cnxk.d: No accounts found for FMD API
+12-22 17:53:15.589  1539  3344 I gle.android.gms: AssetManager2(0x79445660b678) locale list changing from [] to [en-US]
+12-22 17:53:15.607  1539  3674 V Configuration: Updating configuration, locales updated from [] to [en_US]
+12-22 17:53:15.763     0     0 I logd    : logdr: UID=2000 GID=2000 PID=3805 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-22 17:53:15.627  3782  3804 I PhClient: Unable to retrieve flag snapshot for com.google.android.projection.gearhead, using defaults.
+12-22 17:53:15.632  2106  3212 W HWUI    : Image decoding logging dropped!
+12-22 17:53:15.635  1334  1352 W HWUI    : Image decoding logging dropped!
