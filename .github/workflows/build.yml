@@ -59,13 +59,19 @@ jobs:
             echo "::warning::KEYSTORE_PASSWORD secret is not set in ayman3101990-byte/foxFM - building UNSIGNED release APK"
             exit 0
           fi
-          curl -fsSL --retry 3 -A "Mozilla/5.0" -o keystore.jks "$KEYSTORE_URL"
-          if [ $? -ne 0 ]; then echo "ERROR: download of keystore from Drive failed"; exit 1; fi
+          if [ -f keystore.b64 ]; then
+            echo "Using keystore.b64 from repository"
+            base64 -d keystore.b64 > keystore.jks
+          else
+            echo "keystore.b64 not found in repository; downloading from Drive"
+            curl -fsSL --retry 3 -A "Mozilla/5.0" -o keystore.jks "$KEYSTORE_URL"
+            if [ $? -ne 0 ]; then echo "ERROR: download of keystore from Drive failed"; exit 1; fi
+          fi
           echo "--- keystore.jks ---"
           ls -l keystore.jks
           file keystore.jks || true
           if file keystore.jks | grep -qiE 'HTML|ASCII text|JSON'; then
-            echo "ERROR: downloaded file is not a keystore (looks like HTML/text)"
+            echo "ERROR: keystore file is not a keystore (looks like HTML/text)"
             head -c 600 keystore.jks || true
             exit 1
           fi
