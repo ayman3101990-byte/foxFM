@@ -12,7 +12,6 @@ import android.provider.Settings;
 
 import androidx.core.content.FileProvider;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.BufferedInputStream;
@@ -29,19 +28,17 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Self-update from the public repository aymana1993-dev/foxFM-updates.
+ * Self-update from the public Cloudflare R2 bucket.
  *
- * The newest release is read from (in order):
- *   1. raw latest.json      {"versionCode":40,"versionName":"1.30","apk":"https://.../FoXFM-1.30.apk","size":123,"sha256":"..."}
- *   2. GitHub API           https://api.github.com/repos/aymana1993-dev/foxFM-updates/releases/latest
- *      (tag_name like "v1.30" and an .apk release asset)
+ * The newest release is read from latest.json only:
+ *   {"versionCode":40,"versionName":"1.30","apk":"https://.../FoXFM-1.30.apk","size":123,"sha256":"..."}
  *
  * Plain HttpURLConnection only: no library, no Play services.
  */
 final class UpdateChecker {
 
     static final String RAW_LATEST = "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/latest.json";
-    static final String API_LATEST = "https://api.github.com/repos/aymana1993-dev/foxFM-updates/releases/latest";
+    private static final String RAW_LATEST_HTTP = "http://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/latest.json";
     static final long CHECK_TTL_MS = 12L * 60 * 60 * 1000; // one silent check every 12 hours
     static final String UA = "FoXFM-Android-Updater";
 
@@ -94,20 +91,16 @@ final class UpdateChecker {
 
     // ------------------------------------------------------------ reading
 
-    /** Newest version on the updates repository; throws when neither source answers. */
+    /** Newest version on the public R2 bucket; throws when both https and http fail. */
     static Info fetchLatest() throws Exception {
         Exception first = null;
-        try {
-            Info raw = parseLatestJson(get(RAW_LATEST, 32000));
-            if (raw != null && raw.versionCode > 0 && !raw.apkUrl.isEmpty()) return raw;
-        } catch (Exception e) {
-            first = e;
-        }
-        try {
-            Info api = parseReleaseJson(get(API_LATEST, 200000));
-            if (api != null && api.versionCode > 0 && !api.apkUrl.isEmpty()) return api;
-        } catch (Exception e) {
-            if (first == null) first = e;
+        for (String url : new String[]{RAW_LATEST, RAW_LATEST_HTTP}) {
+            try {
+                Info info = parseLatestJson(get(url, 32000));
+                if (info != null && info.versionCode > 0 && !info.apkUrl.isEmpty()) return info;
+            } catch (Exception e) {
+                if (first == null) first = e;
+            }
         }
         throw first != null ? first : new Exception("update info unavailable");
     }
@@ -140,7 +133,7 @@ final class UpdateChecker {
         }
     }
 
-    /** latest.json written by the updates repository. */
+    /** latest.json on the public R2 bucket. */
     static Info parseLatestJson(String body) throws Exception {
         JSONObject o = new JSONObject(body);
         Info info = new Info();
@@ -150,30 +143,6 @@ final class UpdateChecker {
         info.sha256 = o.optString("sha256", "").trim().toLowerCase(Locale.US);
         info.notes = o.optString("notes", o.optString("changelog", ""));
         info.size = o.optLong("size", 0);
-        return info;
-    }
-
-    /** GET /repos/.../releases/latest: tag_name + first .apk asset. */
-    static Info parseReleaseJson(String body) throws Exception {
-        JSONObject o = new JSONObject(body);
-        Info info = new Info();
-        info.versionName = cleanVersion(o.optString("tag_name", o.optString("name", "")));
-        info.versionCode = o.optInt("versionCode", versionCodeFromName(info.versionName));
-        info.notes = o.optString("body", "");
-        JSONArray assets = o.optJSONArray("assets");
-        if (assets != null) {
-            for (int k = 0; k < assets.length(); k++) {
-                JSONObject a = assets.optJSONObject(k);
-                if (a == null) continue;
-                String name = a.optString("name", "");
-                String url = a.optString("browser_download_url", "");
-                if (name.toLowerCase(Locale.US).endsWith(".apk") && !url.isEmpty()) {
-                    info.apkUrl = url;
-                    info.size = a.optLong("size", 0);
-                    break;
-                }
-            }
-        }
         return info;
     }
 
