@@ -37,18 +37,6 @@ rep('build.gradle', "    namespace 'cc.vulpfm.app'\n    compileSdk 36\n",
 rep('build.gradle', '    buildTypes {\n',
     '    packaging {\n        jniLibs { useLegacyPackaging = false }\n    }\n    buildTypes {\n')
 
-# ---------------- build.yml: JDK17 + Gradle 8.11.1 + platform/build-tools 36 ----------------
-rep('.github/workflows/build.yml', '      - name: Set up Gradle 8.7\n', '      - name: Set up Gradle 8.11.1\n')
-rep('.github/workflows/build.yml', "          gradle-version: '8.7'\n", "          gradle-version: '8.11.1'\n")
-rep('.github/workflows/build.yml', '      - name: Ensure Android SDK platform 34\n', '      - name: Ensure Android SDK platform 36\n')
-rep('.github/workflows/build.yml', '"$SDKM" "platforms;android-34" "build-tools;34.0.0"', '"$SDKM" "platforms;android-36" "build-tools;36.0.0"')
-rep('.github/workflows/build.yml',
-    '          cp "$APK" "dist/$NAME"\n          echo "APK_NAME=$NAME" >> "$GITHUB_ENV"\n',
-    '          cp "$APK" "dist/$NAME"\n          cp "$APK" "dist/FoxFM-1.6.16-android6.apk"\n          echo "APK_NAME=FoxFM-1.6.16-android6.apk" >> "$GITHUB_ENV"\n')
-rep('.github/workflows/build.yml',
-    '          sha256sum "dist/$NAME"\n          du -h "dist/$NAME"\n',
-    '          echo "--- SDK levels (aapt) ---"\n          "${BT}aapt" dump badging "dist/FoxFM-1.6.16-android6.apk" | grep -E "^(package:|sdkVersion:|targetSdkVersion:)" || true\n          echo "--- 16KB page alignment (zipalign -P 16) ---"\n          "${BT}zipalign" -c -P 16 -v 4 "dist/FoxFM-1.6.16-android6.apk" | tail -n 5 || true\n          sha256sum "dist/$NAME"\n          sha256sum "dist/FoxFM-1.6.16-android6.apk"\n          du -h "dist/$NAME"\n          du -h "dist/FoxFM-1.6.16-android6.apk"\n')
-
 # ---------------- AndroidManifest: predictive back opt-out + adjustResize ----------------
 rep('src/main/AndroidManifest.xml',
     '    <application\n        android:label="@string/app_name"\n',
@@ -119,7 +107,7 @@ report = '''# Android 16 (API 36) upgrade — FoX FM 1.6.16
 
 ## ما تم تطبيقه
 - **compileSdk 36** و **targetSdk 36** و **minSdk 23** (Android 6).
-- **AGP 8.10.1** (يدعم API 36) + **Gradle 8.11.1** + **JDK 17**.
+- **AGP 8.10.1** (يدعم API 36) + **Gradle 8.11.1** + **JDK 17** (في build.yml).
 - **buildToolsVersion 36.0.0**، وbuild.yml يثبّت `platforms;android-36` و`build-tools;36.0.0`.
 - **Edge-to-edge (Android 15/16)**: `setDecorFitsSystemWindows(false)` + `OnApplyWindowInsetsListener` على الجذر يضيف padding للـsystem bars + display cutout + IME، فيبقى الهيدر وشريط التبويب السفلي داخل الشاشة والخلفية تمتد خلف الأشرطة.
 - **Predictive back**: `android:enableOnBackInvokedCallback="false"` للحفاظ على سلوك زر الرجوع الحالي مع targetSdk 36.
@@ -136,8 +124,8 @@ write('ANDROID16_AUDIT.md', report)
 
 git('config', 'user.email', 'bot@example.com')
 git('config', 'user.name', 'fox-bot')
-git('add', 'build.gradle', '.github/workflows/build.yml', 'src/main/AndroidManifest.xml',
+git('add', 'build.gradle', 'src/main/AndroidManifest.xml',
     'src/main/java/cc/vulpfm/app/MainActivity.java', 'tools/android16_api_scan.txt', 'ANDROID16_AUDIT.md')
-git('commit', '-m', 'Android 16 (API 36): compileSdk/targetSdk 36, AGP 8.10.1, Gradle 8.11.1, edge-to-edge insets, predictive back opt-out, 16KB packaging')
+git('commit', '-m', 'Android 16 (API 36): compileSdk/targetSdk 36, AGP 8.10.1, edge-to-edge insets, predictive back opt-out, 16KB packaging')
 git('push', 'origin', 'HEAD:main')
 print('PUSHED')
