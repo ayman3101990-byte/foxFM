@@ -12,64 +12,42 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Scan3
+      - name: Scan4
         run: |
           python3 - <<'PYEOF'
           import re
           def rd(p): return open(p,'r',encoding='utf-8',errors='replace').read()
           jp='src/main/java/cc/vulpfm/app/MainActivity.java'
           lines=rd(jp).splitlines()
-          print('=== token dialog funcs ===')
+          print('=== color constants ===')
           for i,l in enumerate(lines,1):
-              if 'showTokenDialog' in l or 'TokenUi' in l and False:
-                  print('CALL',str(i)+': '+l.strip()[:220])
-          start=None
+              if re.search(r'BRAND_ANIS|BRAND_FOX|actionLabelBlue|actionLabel\(|static final int (ACCENT|ANIS|FOX|BLUE|ORANGE|PRIMARY)', l):
+                  print(str(i)+': '+l.strip()[:240])
+          print('=== actionLabel defs ===')
           for i,l in enumerate(lines):
-              if 'void showTokenDialogUnsafe' in l: start=i; break
-          if start is not None:
-              depth=0; started=False
-              for i in range(start, min(len(lines), start+260)):
-                  line=lines[i]
-                  print(str(i+1)+': '+line)
-                  depth+=line.count('{')-line.count('}')
-                  if '{' in line: started=True
-                  if started and depth<=0: break
-          else: print('NOT FOUND showTokenDialogUnsafe')
-          print('=== MainActivity 3407-3470 ===')
-          for i in range(3406,min(3470,len(lines))): print(str(i+1)+': '+lines[i])
-          print('=== index.html ===')
-          print(rd('src/main/assets/satair_web/index.html'))
-          print('=== manifest ===')
-          print(rd('src/main/assets/satair_web/asset-manifest.json'))
-          print('=== CSS ===')
-          css=rd('src/main/assets/satair_web/static/css/main.846da518.css')
-          print('HEAD>', css[:1600])
-          print('dark_n', len(re.findall(r'dark',css,re.I)))
-          for m in list(re.finditer(r'\.dark\b', css))[:20]:
-              print('DARK>', css[max(0,m.start()-80):m.start()+160].replace('\n',' ')[:240])
-          for m in re.finditer(r'(html|body)[^{}]{0,60}\{[^{}]{0,400}\}', css):
-              print('BASERULE>', m.group(0)[:320])
-          for hx in ['#0f172a','#030712','#111827','#1e293b','#1d4ed8','#3b82f6','#ef4444','#22c55e']:
-              for m in list(re.finditer(re.escape(hx), css))[:3]:
-                  s=css.rfind('}',0,m.start())+1
-                  e=css.find('}',m.end())
-                  print('COLOR',hx,'>>',css[s:e+1][:220].replace('\n',' '))
-          print('=== JS theme ===')
-          js=rd('src/main/assets/satair_web/static/js/main.8230c3b6.js')
-          for m in list(re.finditer(r'theme', js))[:15]:
-              print('JSTHEME>', js[max(0,m.start()-140):m.end()+180][:360])
-          print('=== LVS theme ===')
-          lvs=rd('src/main/assets/satair_web/LVS.html')
-          for i,l in enumerate(lvs.splitlines(),1):
-              if re.search(r'theme|localStorage|dark', l, re.I):
-                  print('LVS',str(i)+': '+l.strip()[:240])
-          print('=== main.js encryption/String contexts count ===')
-          for pat in [r'encryption', r'Mega', r'\\u0645\\u0634\\u0641\\u0631 \(', r'text-gray-400 text-xs']:
-              print('PAT',pat,'count',len(re.findall(pat,js)))
-              for m in list(re.finditer(pat,js))[:6]:
-                  print('   >>', js[max(0,m.start()-160):m.end()+200][:420])
-          print('=== 238 chunk type detail ===')
-          js2=rd('src/main/assets/satair_web/static/js/238.2a0965db.chunk.js')
-          for m in list(re.finditer('encryption', js2))[:6]:
-              print('  238>', js2[max(0,m.start()-160):m.end()+200][:420])
+              if 'TextView actionLabel' in l or 'TextView actionLabelBlue' in l:
+                  for j in range(i, min(len(lines), i+40)):
+                      print(str(j+1)+': '+lines[j])
+                      if lines[j].strip()=='}' : break
+          print('=== global color ints ===')
+          for i,l in enumerate(lines[:400],1):
+              if 'static final int' in l and ('0xFF' in l or 'Color' in l):
+                  print(str(i)+': '+l.strip()[:220])
+          print('=== main.js encryption all ===')
+          for p in ['src/main/assets/satair_web/static/js/main.8230c3b6.js','src/main/assets/satair_web/satair_web/static/js/main.8230c3b6.js']:
+              js=rd(p)
+              print('FILE',p)
+              for pat in ['encryption','\\u0645\\u0634\\u0641\\u0631 (']:
+                  ms=list(re.finditer(re.escape(pat), js))
+                  print(' pat',pat,'count',len(ms))
+                  for m in ms[:8]:
+                      print('   >>', js[max(0,m.start()-100):m.end()+120][:300])
+          print('=== 238 chunk encryption/colors ===')
+          for p in ['src/main/assets/satair_web/static/js/238.2a0965db.chunk.js','src/main/assets/satair_web/satair_web/static/js/238.2a0965db.chunk.js']:
+              js2=rd(p)
+              print('FILE',p)
+              for m in list(re.finditer('encryption', js2))[:6]:
+                  print('  >>', js2[max(0,m.start()-140):m.end()+160][:340])
+              for m in list(re.finditer(r'#[0-9a-fA-F]{6}', js2))[:14]:
+                  print('  HEX', m.group(0), js2[max(0,m.start()-90):m.end()+70].replace('\n',' ')[:220])
           PYEOF
