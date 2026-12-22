@@ -9,7 +9,7 @@ on:
         default: '33'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-debug-apk:
@@ -98,3 +98,15 @@ jobs:
           path: artifacts/api-${{ matrix.api }}/
           if-no-files-found: warn
           retention-days: 14
+
+      - name: Publish emulator results to ci-logs-api branch
+        if: always()
+        run: |
+          set +e
+          git config user.name ci-bot
+          git config user.email ci-bot@users.noreply.github.com
+          git checkout -B ci-logs-api-${{ matrix.api }}
+          ls -la artifacts/api-${{ matrix.api }}/ || true
+          git add -f artifacts/api-${{ matrix.api }}/*.txt artifacts/api-${{ matrix.api }}/*.xml artifacts/api-${{ matrix.api }}/*.png 2>/dev/null
+          git commit -m "ci: emulator smoke results API ${{ matrix.api }}" || true
+          git push -f origin ci-logs-api-${{ matrix.api }} || true
