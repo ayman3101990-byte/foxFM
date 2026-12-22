@@ -232,3 +232,191 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();
+
+/* Fox FM: match results + live/finished status from R2 schedule.json (schedule_results_update / Worker foxfm). */
+(function () {
+  'use strict';
+  if (window.__foxResultsInit) return;
+  window.__foxResultsInit = true;
+
+  var SCHEDULE_URL = 'https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/schedule.json';
+  var CACHE_KEY = 'fox_results_cache_v1';
+  var TTL = 60000;
+  var rows = [];
+  var memo = {};
+
+  var STOP = { 'نادي': 1, 'فريق': 1, 'fc': 1, 'cf': 1, 'club': 1, 'sc': 1, 'the': 1, 'of': 1, 'de': 1 };
+  var ALIAS = {
+    'مانشستر': ['manchester'], 'يونايتد': ['united'], 'يوفي': ['juventus'], 'يوفنتوس': ['juventus'],
+    'بايرن': ['bayern'], 'دورتموند': ['dortmund'], 'ليفربول': ['liverpool'], 'ريال': ['real'],
+    'برشلونة': ['barcelona'], 'بارسا': ['barcelona'], 'اتلتيكو': ['atletico'], 'اتليتكو': ['atletico']
+  };
+
+  function norm(s) {
+    return String(s || '')
+      .replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/[أإآٱ]/g, 'ا')
+      .replace(/ؤ/g, 'و')
+      .replace(/ئ/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .replace(/ى/g, 'ي')
+      .toLowerCase()
+      .replace(/[^a-z0-9\u0600-\u06FF]+/g, ' ')
+      .trim();
+  }
+
+  function tokens(name) {
+    var raw = norm(name).split(' ');
+    var out = [];
+    for (var i = 0; i < raw.length; i++) {
+      var t = raw[i];
+      if (!t) continue;
+      if (STOP[t]) continue;
+      if (t.length > 3 && t.indexOf('ال') === 0) t = t.slice(2);
+      if (t && !STOP[t]) out.push(t);
+    }
+    return out.length ? out : raw.filter(Boolean);
+  }
+
+  function tokMatch(a, b) {
+    if (a === b) return true;
+    if (a.length >= 4 && b.indexOf(a) === 0) return true;
+    if (b.length >= 4 && a.indexOf(b) === 0) return true;
+    var la = ALIAS[a] || [], lb = ALIAS[b] || [];
+    for (var i = 0; i < la.length; i++) if (la[i] === b) return true;
+    for (var j = 0; j < lb.length; j++) if (lb[j] === a) return true;
+    return false;
+  }
+
+  function sim(a, b) {
+    var ta = tokens(a), tb = tokens(b);
+    if (!ta.length || !tb.length) return 0;
+    var sh = ta.length <= tb.length ? ta : tb;
+    var lg = ta.length <= tb.length ? tb : ta;
+    var n = 0;
+    for (var i = 0; i < sh.length; i++) {
+      for (var j = 0; j < lg.length; j++) {
+        if (tokMatch(sh[i], lg[j])) { n++; break; }
+      }
+    }
+    return n / sh.length;
+  }
+
+  /* matchDays time is 12h Arabic (ص/م) or 24h. */
+  function toMinCard(s) {
+    var t = String(s || '').replace(/\s+/g, ' ').trim();
+    var m = t.match(/(\d{1,2}):(\d{2})/);
+    if (!m) return null;
+    var h = parseInt(m[1], 10), mi = parseInt(m[2], 10);
+    var pm = t.indexOf('م') >= 0 || /PM/i.test(t);
+    var am = t.indexOf('ص') >= 0 || /AM/i.test(t);
+    if (pm && h < 12) h += 12;
+    if (am && h === 12) h = 0;
+    if (!pm && !am && h >= 1 && h <= 11) h += 12;
+    return h * 60 + mi;
+  }
+
+  /* schedule.json time is 24h HH:MM. */
+  function toMin24(s) {
+    var m = String(s || '').match(/(\d{1,2}):(\d{2})/);
+    return m ? parseInt(m[1], 10) * 60 + parseInt(m[2], 10) : null;
+  }
+
+  function matchFor(m) {
+    if (!m || !m.date || !rows.length) return null;
+    var md = String(m.date), mt = toMinCard(m.time);
+    var t1 = m.team1 || '', t2 = m.team2 || '';
+    var best = null, bestScore = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      if (String(r.d) !== md) continue;
+      var rt = toMin24(r.t);
+      var diff = 0;
+      if (mt !== null && rt !== null) {
+        diff = Math.abs(mt - rt);
+        if (diff > 90) continue;
+      }
+      var a1 = sim(t1, r.h), a2 = sim(t2, r.a);
+      var b1 = sim(t1, r.a), b2 = sim(t2, r.h);
+      var orient = -1;
+      if (a1 >= 0.5 && a2 >= 0.5 && (a1 + a2) >= (b1 + b2)) orient = Math.min(a1, a2);
+      else if (b1 >= 0.5 && b2 >= 0.5) orient = Math.min(b1, b2);
+      else if (a1 >= 0.5 && a2 >= 0.5) orient = Math.min(a1, a2);
+      if (orient < 0) continue;
+      var score = orient - diff * 0.001;
+      if (score > bestScore) { best = r; bestScore = score; }
+    }
+    if (!best) return null;
+    var hs = best.hs, as = best.as;
+    var x1 = sim(t1, best.h), x2 = sim(t2, best.a);
+    var y1 = sim(t1, best.a), y2 = sim(t2, best.h);
+    if ((y1 + y2) > (x1 + x2)) { var tmp = hs; hs = as; as = tmp; }
+    var st = best.st === 'live' ? 'live' : (best.st === 'finished' ? 'ft' : null);
+    return { status: st, homeScore: hs, awayScore: as };
+  }
+
+  window.__foxWithResult = function (m) {
+    if (!m || typeof m !== 'object' || !rows.length) return m;
+    var key = String(m.date || '') + '|' + String(m.team1 || '') + '|' + String(m.team2 || '') + '|' + String(m.time || '');
+    var r;
+    if (Object.prototype.hasOwnProperty.call(memo, key)) r = memo[key];
+    else { r = matchFor(m); memo[key] = r; }
+    if (!r) return m;
+    var out = {};
+    for (var k in m) { if (Object.prototype.hasOwnProperty.call(m, k)) out[k] = m[k]; }
+    if (r.status) out.foxStatus = r.status;
+    if (r.homeScore !== null && r.homeScore !== undefined && r.homeScore !== '' && r.awayScore !== null && r.awayScore !== undefined && r.awayScore !== '') {
+      out.homeScore = r.homeScore;
+      out.awayScore = r.awayScore;
+    }
+    return out;
+  };
+
+  function setRows(list) {
+    rows = [];
+    for (var i = 0; i < (list || []).length; i++) {
+      var m = list[i];
+      if (!m || !m.date) continue;
+      if ((m.status === 'finished' || m.status === 'live') &&
+          m.homeScore !== null && m.homeScore !== undefined && m.homeScore !== '' &&
+          m.awayScore !== null && m.awayScore !== undefined && m.awayScore !== '') {
+        rows.push({ d: m.date, t: m.time || '', h: m.home || '', a: m.away || '', hs: m.homeScore, as: m.awayScore, st: m.status });
+      }
+    }
+    memo = {};
+    try { window.dispatchEvent(new Event('fox-results')); } catch (e) { }
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(CACHE_KEY);
+      if (raw) {
+        var c = JSON.parse(raw);
+        if (c && c.t && (Date.now() - c.t) < TTL && Array.isArray(c.m)) { setRows(c.m); return; }
+      }
+    } catch (e) { }
+    try {
+      fetch(SCHEDULE_URL, { mode: 'cors', credentials: 'omit' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !Array.isArray(d.matches)) return;
+          var list = [];
+          for (var i = 0; i < d.matches.length; i++) {
+            var m = d.matches[i];
+            if (!m || !m.date) continue;
+            if ((m.status === 'finished' || m.status === 'live') &&
+                m.homeScore !== null && m.homeScore !== undefined && m.homeScore !== '' &&
+                m.awayScore !== null && m.awayScore !== undefined && m.awayScore !== '') {
+              list.push({ date: m.date, time: m.time || '', home: m.home || '', away: m.away || '', homeScore: m.homeScore, awayScore: m.awayScore, status: m.status });
+            }
+          }
+          try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), m: list })); } catch (e) { }
+          setRows(list);
+        })
+        .catch(function () { });
+    } catch (e) { }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
+  else load();
+})();
