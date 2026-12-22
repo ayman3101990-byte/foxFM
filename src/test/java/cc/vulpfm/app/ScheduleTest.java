@@ -10,6 +10,8 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.junit.After;
+import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
@@ -35,6 +37,9 @@ public final class ScheduleTest {
     private static String cacheKey() {
         return ScheduleClient.date(0) + "/" + TimeZone.getDefault().getID() + "/" + ScheduleClient.CACHE_SCHEMA;
     }
+
+    @Before public void goOffline() { ScheduleClient.testOffline = true; }
+    @After public void backOnline() { ScheduleClient.testOffline = false; }
 
     private static void seedToday(Context context) throws Exception {
         JSONObject match = new JSONObject()

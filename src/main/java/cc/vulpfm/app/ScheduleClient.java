@@ -72,6 +72,8 @@ final class ScheduleClient {
 
     private static final ArrayList<Runnable> callbacks = new ArrayList<>();
     private static boolean fetching;
+    /** Test hook: Robolectric tests seed a cached schedule and must not hit the network. */
+    static boolean testOffline;
     private static long lastAttempt;
     private static String lastAttemptKey = "";
 
@@ -118,6 +120,7 @@ final class ScheduleClient {
     }
 
     static void refresh(Context context, Runnable done) {
+        if (testOffline) return;
         Context app = context.getApplicationContext();
         String key = key();
         if (fetching) {
@@ -136,6 +139,7 @@ final class ScheduleClient {
 
     /** Pull-to-refresh: ignores the daily cache and the retry window and fetches a fresh schedule now. */
     static void forceRefresh(Context context, Runnable done) {
+        if (testOffline) return;
         Context app = context.getApplicationContext();
         String key = key();
         if (fetching) {
@@ -169,6 +173,7 @@ final class ScheduleClient {
         new Thread(() -> {
             String data = null;
             try { data = load(); } catch (Throwable ignored) { data = null; }
+            if (testOffline) data = null;
             if (data != null && isValidSchedule(data)) {
                 String old = prefs(app).getString("data", "");
                 if (!data.equals(old)) {
@@ -368,6 +373,7 @@ final class ScheduleClient {
     private static final class RetryLoad extends Exception { RetryLoad() { super("retry"); } }
 
     private static String load() throws Exception {
+        if (testOffline) return null;
         // 1.47: CDN + raw.githubusercontent in parallel (short timeouts), pick the newest valid JSON.
         String remote = loadRemoteSchedule();
         if (remote != null) return remote;
