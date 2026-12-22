@@ -1,0 +1,14 @@
+name: fox-probe
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: probe
+        run: python3 tools/fox_probe.py
