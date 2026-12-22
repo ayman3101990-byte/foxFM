@@ -621,7 +621,7 @@ public class MainActivity extends Activity {
         int icoDp = rdp(88);
         p.addView(key, new LinearLayout.LayoutParams(icoDp, icoDp));
         p.setContentDescription(Lang.t(this, anis ? "tokenAnisTitle" : "tokenFoXTitle"));
-        p.setOnClickListener(v -> { try { showTokenDialog(anis ? BRAND_ANIS : BRAND_FOX); } catch (Throwable ignored) { } });
+        p.setOnClickListener(v -> { try { showTokenDialog(anis ? BRAND_ANIS : BRAND_FOX); } catch (Throwable t) { logCrash(t); try { toast("tokenInvalid"); } catch (Throwable ignored) { } } });
         return p;
     }
 
@@ -1887,9 +1887,9 @@ public class MainActivity extends Activity {
 
     private void playAnisChannel(int idx) {
         if (AnisChannels.url(idx) == null) return;
-        if (anisSession.access.grant() == null) {
+        if (!anisHasToken()) {
             pendingAnisIdx = idx;
-            showTokenDialog(BRAND_ANIS);
+            try { showTokenDialog(BRAND_ANIS); } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
             return;
         }
         if (svc != null) {
@@ -1912,9 +1912,9 @@ public class MainActivity extends Activity {
         if (!canUseTransport(BRAND_ANIS)) return;
         if (svc != null) {
             int last = anisLastChannel();
-            if (anisSession.access.grant() == null) {
+            if (!anisHasToken()) {
                 pendingAnisIdx = last;
-                showTokenDialog(BRAND_ANIS);
+                try { showTokenDialog(BRAND_ANIS); } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
                 return;
             }
             try { svc.playAnis(last); } catch (Throwable t) { toast("playUnavailable"); }
@@ -1929,9 +1929,9 @@ public class MainActivity extends Activity {
             refreshAll();
             return;
         }
-        if (anisSession.access.grant() == null) {
+        if (!anisHasToken()) {
             pendingAnisIdx = anisLastChannel();
-            showTokenDialog(BRAND_ANIS);
+            try { showTokenDialog(BRAND_ANIS); } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
             return;
         }
         int next = (anisLastChannel() + by + AnisChannels.count()) % AnisChannels.count();
@@ -2044,9 +2044,9 @@ public class MainActivity extends Activity {
             refreshAll();
             return;
         }
-        if (session.access.grant() == null) {
+        if (!foxHasToken()) {
             if (pendingPlayIdx < 0) pendingPlayIdx = tokenCheckChannel();
-            showTokenDialog(BRAND_FOX);
+            try { showTokenDialog(BRAND_FOX); } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
             return;
         }
         int last = pendingPlayIdx >= 0 ? pendingPlayIdx : prefs().getInt("lastCh", 0);
@@ -2061,9 +2061,9 @@ public class MainActivity extends Activity {
     /** 1.5.02: with no stored token, remember the audio the listener pressed, ask for the
      *  token, and start playback once it is verified and saved. With a token, play at once. */
     private void playFoxChannel(int idx) {
-        if (session.access.grant() == null) {
+        if (!foxHasToken()) {
             pendingPlayIdx = idx;
-            showTokenDialog();
+            try { showTokenDialog(); } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
             return;
         }
         if (svc != null) {
@@ -3113,21 +3113,27 @@ public class MainActivity extends Activity {
     private void beginLinksExport(LinksExport.Format format) {
         LinksExport.Content content = linksContent();
         int proc = linksProc();
-        if ((content == LinksExport.Content.ANIS || content == LinksExport.Content.BOTH)
-                && anisSession.access.grant() == null) {
+        boolean anisMissing = false, foxMissing = false;
+        try {
+            if (content == LinksExport.Content.ANIS || content == LinksExport.Content.BOTH)
+                anisMissing = !anisHasToken();
+            if (content == LinksExport.Content.FOX || content == LinksExport.Content.BOTH)
+                foxMissing = !foxHasToken();
+        } catch (Throwable t) { logCrash(t); }
+        if (anisMissing) {
             toast("linksNeedAnisToken");
-            showTokenDialog(BRAND_ANIS);
+            try { showTokenDialog(BRAND_ANIS); } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
             return;
         }
-        if ((content == LinksExport.Content.FOX || content == LinksExport.Content.BOTH)
-                && session.access.grant() == null) {
+        if (foxMissing) {
             toast("linksNeedFoXToken");
-            showTokenDialog(BRAND_FOX);
+            try { showTokenDialog(BRAND_FOX); } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
             return;
         }
         try {
             LinksExport.entries(content, session.access.grant(), anisSession.access.grant(), proc);
-        } catch (RuntimeException e) {
+        } catch (Throwable e) {
+            logCrash(e);
             toast("saveFailed");
             return;
         }
@@ -3159,10 +3165,15 @@ public class MainActivity extends Activity {
     }
 
     private void beginExport(FoxAccess.Format format) {
-        if (session.access.grant() == null) { showTokenDialog(); return; }
-        if (pendingFormat != null) return;
-        pendingFormat = format;
-        pendingRevision = session.access.revision();
+        try {
+            if (!foxHasToken()) {
+                try { showTokenDialog(); } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
+                return;
+            }
+            if (pendingFormat != null) return;
+            pendingFormat = format;
+            pendingRevision = session.access.revision();
+        } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); return; }
         Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
@@ -3232,17 +3243,19 @@ public class MainActivity extends Activity {
         TextView cp = actionLabel(Lang.t(this, "copy"));
         wrap.addView(cp);
         cp.setOnClickListener(v -> {
-            FoxAccess.Grant grant = session.access.grant();
-            if (grant == null) { showTokenDialog(); return; }
-            String target = grant.shareable(idx);
-            if (target == null) return;
-            ClipboardManager cm = getSystemService(ClipboardManager.class);
-            ClipData clip = ClipData.newPlainText(Channels.NAMES[idx], target);
-            PersistableBundle extras = new PersistableBundle();
-            extras.putBoolean("android.content.extra.IS_SENSITIVE", true);
-            clip.getDescription().setExtras(extras);
-            cm.setPrimaryClip(clip);
-            toast("copied");
+            try {
+                FoxAccess.Grant grant = session.access.grant();
+                if (grant == null) { showTokenDialog(); return; }
+                String target = grant.shareable(idx);
+                if (target == null) return;
+                ClipboardManager cm = getSystemService(ClipboardManager.class);
+                ClipData clip = ClipData.newPlainText(Channels.NAMES[idx], target);
+                PersistableBundle extras = new PersistableBundle();
+                extras.putBoolean("android.content.extra.IS_SENSITIVE", true);
+                clip.getDescription().setExtras(extras);
+                cm.setPrimaryClip(clip);
+                toast("copied");
+            } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
         });
         return wrap;
     }
@@ -5579,49 +5592,64 @@ public class MainActivity extends Activity {
     /** 1.45: shows where to get a token as two big tappable icons; 1.5.02 has one dialog
      *  for Fox FM (Telegram bot + vulpfm portal) and a separate one for Anis FM
      *  (@AnisFM_Tokens_bot + anisfm.pp.ua/get-token). */
-    private void showGetTokenDialog() { showGetTokenDialog(BRAND_FOX); }
+    private void showGetTokenDialog() { try { showGetTokenDialog(BRAND_FOX); } catch (Throwable t) { logCrash(t); try { toast("tokenInvalid"); } catch (Throwable ignored) { } } }
 
     private void showGetTokenDialog(final int brand) {
-        boolean anis = brand == BRAND_ANIS;
-        int color = anis ? anisBlue() : ORANGE;
-        LinearLayout wrap = new LinearLayout(this);
-        wrap.setOrientation(LinearLayout.HORIZONTAL);
-        wrap.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        wrap.setGravity(Gravity.CENTER);
-        wrap.setPadding(dp(6), dp(8), dp(6), dp(4));
+        try {
+            boolean anis = brand == BRAND_ANIS;
+            int color = anis ? anisBlue() : ORANGE;
+            LinearLayout wrap = new LinearLayout(this);
+            wrap.setOrientation(LinearLayout.HORIZONTAL);
+            wrap.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+            wrap.setGravity(Gravity.CENTER);
+            wrap.setPadding(dp(6), dp(8), dp(6), dp(4));
 
-        LinearLayout left = tokenOption("telegram",
-                Lang.t(this, "getTokenBotLabel"),
-                anis ? Lang.t(this, "getTokenBotAnisHandle") : Lang.t(this, "getTokenBotHandle"),
-                anis ? "https://t.me/AnisFM_Tokens_bot" : "https://t.me/FoX_FM_Token_bot", color);
-        LinearLayout.LayoutParams lpLeft = new LinearLayout.LayoutParams(0, -2, 1f);
-        lpLeft.setMargins(0, 0, dp(5), 0);
-        wrap.addView(left, lpLeft);
+            LinearLayout left = tokenOption("telegram",
+                    Lang.t(this, "getTokenBotLabel"),
+                    anis ? Lang.t(this, "getTokenBotAnisHandle") : Lang.t(this, "getTokenBotHandle"),
+                    anis ? "https://t.me/AnisFM_Tokens_bot" : "https://t.me/FoX_FM_Token_bot", color);
+            LinearLayout.LayoutParams lpLeft = new LinearLayout.LayoutParams(0, -2, 1f);
+            lpLeft.setMargins(0, 0, dp(5), 0);
+            wrap.addView(left, lpLeft);
 
-        LinearLayout right = tokenOption("globe",
-                Lang.t(this, "getTokenPortalLabel"),
-                anis ? Lang.t(this, "getTokenPortalAnisUrl") : Lang.t(this, "getTokenPortalUrl"),
-                anis ? "https://anisfm.pp.ua/get-token" : "https://vulpfm.cc/get-token", color);
-        LinearLayout.LayoutParams lpRight = new LinearLayout.LayoutParams(0, -2, 1f);
-        lpRight.setMargins(dp(5), 0, 0, 0);
-        wrap.addView(right, lpRight);
+            LinearLayout right = tokenOption("globe",
+                    Lang.t(this, "getTokenPortalLabel"),
+                    anis ? Lang.t(this, "getTokenPortalAnisUrl") : Lang.t(this, "getTokenPortalUrl"),
+                    anis ? "https://anisfm.pp.ua/get-token" : "https://vulpfm.cc/get-token", color);
+            LinearLayout.LayoutParams lpRight = new LinearLayout.LayoutParams(0, -2, 1f);
+            lpRight.setMargins(dp(5), 0, 0, 0);
+            wrap.addView(right, lpRight);
 
-        LinearLayout col = new LinearLayout(this);
-        col.setOrientation(LinearLayout.VERTICAL);
-        col.addView(wrap);
-        TextView note = tv(Lang.t(this, anis ? "getTokenNoteAnis" : "getTokenNote"), DIM, 12, false);
-        note.setGravity(Gravity.CENTER);
-        note.setPadding(dp(12), dp(2), dp(12), dp(8));
-        col.addView(note, new LinearLayout.LayoutParams(-1, -2));
+            LinearLayout col = new LinearLayout(this);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.addView(wrap);
+            TextView note = tv(Lang.t(this, anis ? "getTokenNoteAnis" : "getTokenNote"), DIM, 12, false);
+            note.setGravity(Gravity.CENTER);
+            note.setPadding(dp(12), dp(2), dp(12), dp(8));
+            col.addView(note, new LinearLayout.LayoutParams(-1, -2));
 
-        new AlertDialog.Builder(this)
-                .setTitle(Lang.t(this, "getToken") + " — " + Lang.t(this, anis ? "tokenAnisTitle" : "tokenFoXTitle"))
-                .setView(col)
-                .setNegativeButton(Lang.t(this, "close"), null)
-                .show();
+            final Dialog dialog = new Dialog(this);
+            try { dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE); } catch (Throwable ignored) { }
+            LinearLayout root = new LinearLayout(this);
+            root.setOrientation(LinearLayout.VERTICAL);
+            root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+            root.setPadding(dp(16), dp(14), dp(16), dp(12));
+            root.setBackground(borderBox(LINE, CARD, 1, 16));
+            root.addView(tv(Lang.t(this, "getToken") + " — " + Lang.t(this, anis ? "tokenAnisTitle" : "tokenFoXTitle"), TEXT, 17, true), new LinearLayout.LayoutParams(-1, -2));
+            root.addView(col, new LinearLayout.LayoutParams(-1, -2));
+            TextView close = anis ? actionLabelBlue(Lang.t(this, "close")) : actionLabel(Lang.t(this, "close"));
+            close.setOnClickListener(v -> { try { dialog.dismiss(); } catch (Throwable ignored) { } });
+            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-1, dp(42));
+            clp.topMargin = dp(6);
+            root.addView(close, clp);
+            dialog.setContentView(root);
+            dialog.show();
+        } catch (Throwable t) {
+            logCrash(t);
+            try { Toast.makeText(this, Lang.t(this, "tokenInvalid"), Toast.LENGTH_SHORT).show(); } catch (Throwable ignored) { }
+        }
     }
 
-    /** One big icon destination inside the «جلب التوكن» dialog. */
     private LinearLayout tokenOption(String iconKind, String label, String sub, final String url, int color) {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -5725,7 +5753,7 @@ public class MainActivity extends Activity {
         mid.addView(title, new LinearLayout.LayoutParams(-1, -2));
         row.addView(mid, new LinearLayout.LayoutParams(0, -2, 1));
         if (anis) anisSettingsTokenLabel = null; else settingsTokenLabel = null;
-        row.setOnClickListener(v -> showTokenDialog(brand));
+        row.setOnClickListener(v -> { try { showTokenDialog(brand); } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); } });
         col.addView(row, new LinearLayout.LayoutParams(-1, -2));
 
         LinearLayout actions = new LinearLayout(this);
@@ -5739,32 +5767,64 @@ public class MainActivity extends Activity {
         row2.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
         // Row 1: «تفعيل التوكن» / «إزالة التوكن»
         TextView activate = anis ? actionLabelBlue(Lang.t(this, "tokenActivate")) : actionLabel(Lang.t(this, "tokenActivate"));
-        activate.setOnClickListener(v -> showTokenDialog(brand));
+        activate.setOnClickListener(v -> { try { showTokenDialog(brand); } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); } });
         LinearLayout.LayoutParams ap = new LinearLayout.LayoutParams(0, dp(40), 1f);
         ap.setMargins(dp(2), dp(8), dp(4), 0);
         row1.addView(activate, ap);
         final String removeLabel = Lang.t(this, anis ? "tokenRemoveAnis" : "tokenRemoveFoX");
         TextView remove = anis ? actionLabelBlue(removeLabel) : actionLabel(removeLabel);
-        remove.setOnClickListener(btn -> new AlertDialog.Builder(this)
-                .setTitle(removeLabel)
-                .setMessage(Lang.t(this, anis ? "tokenRemoveNoteAnis" : "tokenRemoveNote"))
-                .setNegativeButton(Lang.t(this, "cancel"), null)
-                .setPositiveButton(removeLabel, (d, w) -> {
-                    if (anis) { anisSession.access.clear(); anisSessionChanged(); }
-                    else { session.access.clear(); sessionChanged(); }
-                }).show());
+        remove.setOnClickListener(btn -> {
+            try {
+                final Dialog confirm = new Dialog(this);
+                try { confirm.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE); } catch (Throwable ignored) { }
+                LinearLayout box = new LinearLayout(this);
+                box.setOrientation(LinearLayout.VERTICAL);
+                box.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+                box.setPadding(dp(20), dp(16), dp(20), dp(12));
+                box.setBackground(borderBox(LINE, CARD, 1, 16));
+                box.addView(tv(removeLabel, TEXT, 17, true), new LinearLayout.LayoutParams(-1, -2));
+                TextView note = tv(Lang.t(this, anis ? "tokenRemoveNoteAnis" : "tokenRemoveNote"), DIM, 13, false);
+                note.setPadding(0, dp(8), 0, dp(8));
+                box.addView(note, new LinearLayout.LayoutParams(-1, -2));
+                LinearLayout btns = new LinearLayout(this);
+                btns.setOrientation(LinearLayout.HORIZONTAL);
+                btns.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+                TextView cancelBtn = tv(Lang.t(this, "cancel"), DIM, 13, true);
+                cancelBtn.setGravity(Gravity.CENTER);
+                cancelBtn.setMinHeight(dp(40));
+                cancelBtn.setBackground(borderBox(LINE, CARD, 1, 12));
+                cancelBtn.setOnClickListener(v -> { try { confirm.dismiss(); } catch (Throwable ignored) { } });
+                TextView okBtn = anis ? actionLabelBlue(removeLabel) : actionLabel(removeLabel);
+                okBtn.setOnClickListener(v -> {
+                    try {
+                        if (anis) { anisSession.access.clear(); anisSessionChanged(); }
+                        else { session.access.clear(); sessionChanged(); }
+                    } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
+                    try { confirm.dismiss(); } catch (Throwable ignored) { }
+                });
+                LinearLayout.LayoutParams b1 = new LinearLayout.LayoutParams(0, dp(42), 1f);
+                b1.setMargins(dp(2), dp(6), dp(2), 0);
+                btns.addView(cancelBtn, b1);
+                LinearLayout.LayoutParams b2 = new LinearLayout.LayoutParams(0, dp(42), 1f);
+                b2.setMargins(dp(2), dp(6), dp(2), 0);
+                btns.addView(okBtn, b2);
+                box.addView(btns, new LinearLayout.LayoutParams(-1, -2));
+                confirm.setContentView(box);
+                confirm.show();
+            } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
+        });
         LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(0, dp(40), 1f);
         rp.setMargins(dp(4), dp(8), dp(2), 0);
         row1.addView(remove, rp);
         if (anis) anisRemoveTokenBtn = remove; else removeTokenBtn = remove;
         // Row 2: «جلب التوكن» / «تغيير التوكن»
         TextView fetch = anis ? actionLabelBlue(Lang.t(this, "getToken")) : actionLabel(Lang.t(this, "getToken"));
-        fetch.setOnClickListener(v -> showGetTokenDialog(brand));
+        fetch.setOnClickListener(v -> { try { showGetTokenDialog(brand); } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); } });
         LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(0, dp(40), 1f);
         fp.setMargins(dp(2), dp(8), dp(4), 0);
         row2.addView(fetch, fp);
         TextView change = anis ? actionLabelBlue(Lang.t(this, "tokenChange")) : actionLabel(Lang.t(this, "tokenChange"));
-        change.setOnClickListener(v -> showTokenDialog(brand));
+        change.setOnClickListener(v -> { try { showTokenDialog(brand); } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); } });
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(0, dp(40), 1f);
         cp.setMargins(dp(4), dp(8), dp(2), 0);
         row2.addView(change, cp);
@@ -5775,17 +5835,19 @@ public class MainActivity extends Activity {
     }
 
     private void refreshTokenBadges() {
-        boolean active = session.access.grant() != null;
-        boolean anisActive = anisSession.access.grant() != null;
-        if ((svc == null || svc.nowName() == null)) {
-            if (nowName != null) nowName.setText(Lang.t(this, active ? "pickChannel" : "tokenActivate"));
-            if (anisNowName != null) anisNowName.setText(Lang.t(this, anisActive ? "pickChannel" : "tokenActivate"));
-        }
-        if (homeTokenLabel != null) homeTokenLabel.setText(Lang.t(this, active ? "tokenActive" : "tokenActivate"));
-        if (settingsTokenLabel != null) settingsTokenLabel.setText(Lang.t(this, active ? "tokenChange" : "tokenActivate"));
-        if (anisSettingsTokenLabel != null) anisSettingsTokenLabel.setText(Lang.t(this, anisActive ? "tokenChange" : "tokenActivate"));
-        if (removeTokenBtn != null) removeTokenBtn.setVisibility(active ? View.VISIBLE : View.GONE);
-        if (anisRemoveTokenBtn != null) anisRemoveTokenBtn.setVisibility(anisActive ? View.VISIBLE : View.GONE);
+        try {
+            boolean active = foxHasToken();
+            boolean anisActive = anisHasToken();
+            if ((svc == null || svc.nowName() == null)) {
+                if (nowName != null) nowName.setText(Lang.t(this, active ? "pickChannel" : "tokenActivate"));
+                if (anisNowName != null) anisNowName.setText(Lang.t(this, anisActive ? "pickChannel" : "tokenActivate"));
+            }
+            if (homeTokenLabel != null) homeTokenLabel.setText(Lang.t(this, active ? "tokenActive" : "tokenActivate"));
+            if (settingsTokenLabel != null) settingsTokenLabel.setText(Lang.t(this, active ? "tokenChange" : "tokenActivate"));
+            if (anisSettingsTokenLabel != null) anisSettingsTokenLabel.setText(Lang.t(this, anisActive ? "tokenChange" : "tokenActivate"));
+            if (removeTokenBtn != null) removeTokenBtn.setVisibility(active ? View.VISIBLE : View.GONE);
+            if (anisRemoveTokenBtn != null) anisRemoveTokenBtn.setVisibility(anisActive ? View.VISIBLE : View.GONE);
+        } catch (Throwable t) { logCrash(t); }
     }
 
     private boolean canUseTransport() { return canUseTransport(BRAND_FOX); }
@@ -5794,15 +5856,17 @@ public class MainActivity extends Activity {
         if (svc != null && (svc.getChannel() >= 0 || svc.getAnisChannel() >= 0 || svc.hasExternalStation()))
             return true;
         boolean anis = brand == BRAND_ANIS;
-        boolean has = anis ? anisSession.access.grant() != null : session.access.grant() != null;
+        boolean has = anis ? anisHasToken() : foxHasToken();
         if (has) return true;
-        if (anis) {
-            if (pendingAnisIdx < 0) pendingAnisIdx = anisTokenCheckChannel();
-            showTokenDialog(BRAND_ANIS);
-        } else {
-            if (pendingPlayIdx < 0) pendingPlayIdx = tokenCheckChannel();
-            showTokenDialog(BRAND_FOX);
-        }
+        try {
+            if (anis) {
+                if (pendingAnisIdx < 0) pendingAnisIdx = anisTokenCheckChannel();
+                showTokenDialog(BRAND_ANIS);
+            } else {
+                if (pendingPlayIdx < 0) pendingPlayIdx = tokenCheckChannel();
+                showTokenDialog(BRAND_FOX);
+            }
+        } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
         return false;
     }
 
@@ -5815,6 +5879,14 @@ public class MainActivity extends Activity {
     static AnisTokenVerifier anisTokenVerifier;
 
     /** The audio the Fox dialog verifies against: the pressed one, else the current/last one. */
+    private boolean foxHasToken() {
+        try { return session.access.grant() != null; } catch (Throwable t) { logCrash(t); return false; }
+    }
+
+    private boolean anisHasToken() {
+        try { return anisSession.access.grant() != null; } catch (Throwable t) { logCrash(t); return false; }
+    }
+
     private int tokenCheckChannel() {
         if (pendingPlayIdx >= 0 && pendingPlayIdx < Channels.NAMES.length) return pendingPlayIdx;
         if (svc != null && svc.getChannel() >= 0 && svc.getChannel() < Channels.NAMES.length) return svc.getChannel();
@@ -5838,15 +5910,30 @@ public class MainActivity extends Activity {
         try { showTokenDialogUnsafe(brand); } catch (Throwable t) { logCrash(t); try { Toast.makeText(this, Lang.t(this, "tokenInvalid"), Toast.LENGTH_SHORT).show(); } catch (Throwable ignored) { } }
     }
 
-    /** Android 15/16 safe token dialog builder. */
+    /** Manual token dialog (android.app.Dialog + TextView buttons): no AlertDialog.Builder,
+     *  no framework button lookup and no secure-flag call; every callback is guarded with try/catch. */
     private void showTokenDialogUnsafe(final int brand) {
         final boolean anis = brand == BRAND_ANIS;
-        boolean replacing = anis ? anisSession.access.grant() != null : session.access.grant() != null;
+        boolean replacing = false;
+        try { replacing = anis ? anisHasToken() : foxHasToken(); } catch (Throwable t) { logCrash(t); }
         final int seq = ++tokenDialogSeq;
         final int checkChannel = anis ? anisTokenCheckChannel() : tokenCheckChannel();
-        LinearLayout form = new LinearLayout(this);
-        form.setOrientation(LinearLayout.VERTICAL);
-        form.setPadding(dp(20), dp(8), dp(20), 0);
+
+        final Dialog dialog = new Dialog(this);
+        try { dialog.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE); } catch (Throwable ignored) { }
+
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        root.setPadding(dp(20), dp(16), dp(20), dp(12));
+        root.setBackground(borderBox(LINE, CARD, 1, 16));
+
+        TextView title = tv(Lang.t(this, replacing ? "tokenChange" : "tokenEnterTitle"), TEXT, 18, true);
+        root.addView(title, new LinearLayout.LayoutParams(-1, -2));
+
+        TextView message = tv(Lang.t(this, anis ? "tokenHelpAnis" : "tokenHelp"), DIM, 13, false);
+        message.setPadding(0, dp(8), 0, dp(8));
+        root.addView(message, new LinearLayout.LayoutParams(-1, -2));
 
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -5864,96 +5951,153 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 26) code.setImportantForAutofill(View.IMPORTANT_FOR_AUTOFILL_NO);
         if (Build.VERSION.SDK_INT >= 29) code.setImportantForContentCapture(View.IMPORTANT_FOR_CONTENT_CAPTURE_NO);
         row.addView(code, new LinearLayout.LayoutParams(0, -2, 1f));
+        root.addView(row, new LinearLayout.LayoutParams(-1, -2));
+
+        LinearLayout buttons = new LinearLayout(this);
+        buttons.setOrientation(LinearLayout.HORIZONTAL);
+        buttons.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        buttons.setGravity(Gravity.CENTER_VERTICAL);
 
         final TextView fetch = anis ? actionLabelBlue(Lang.t(this, "getToken")) : actionLabel(Lang.t(this, "getToken"));
-        fetch.setPadding(dp(10), dp(8), dp(10), dp(8));
-        LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(-2, -2);
-        fp.setMargins(dp(8), 0, 0, 0);
-        // 1.5.18: the fetch action is the dialog's neutral button «جلب التوكن»
-        fetch.setVisibility(View.GONE);
-        row.addView(fetch, fp);
-        fetch.setOnClickListener(v -> showGetTokenDialog(brand));
-        form.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        final TextView negative = tv(Lang.t(this, "cancel"), DIM, 13, true);
+        negative.setPadding(dp(12), dp(6), dp(12), dp(6));
+        negative.setMinHeight(dp(40));
+        negative.setGravity(Gravity.CENTER);
+        negative.setBackground(borderBox(LINE, CARD, 1, 12));
+        final TextView positive = anis ? actionLabelBlue(Lang.t(this, "tokenActivate")) : actionLabel(Lang.t(this, "tokenActivate"));
 
-        final AlertDialog dialog = new AlertDialog.Builder(this)
-                .setTitle(Lang.t(this, replacing ? "tokenChange" : "tokenEnterTitle"))
-                .setMessage(Lang.t(this, anis ? "tokenHelpAnis" : "tokenHelp"))
-                .setView(form)
-                .setNeutralButton(Lang.t(this, "getToken"), (d, w) -> showGetTokenDialog(brand))
-                .setNegativeButton(Lang.t(this, "cancel"), null)
-                .setPositiveButton(Lang.t(this, "tokenActivate"), null)
-                .create();
-        if (dialog.getWindow() != null)
-            dialog.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE);
-        dialog.setOnDismissListener(d -> {
-            tokenDialogSeq++;
-            pendingPlayIdx = -1;
-            pendingAnisIdx = -1;
-            code.getText().clear();
+        LinearLayout.LayoutParams bp1 = new LinearLayout.LayoutParams(0, dp(42), 1f);
+        bp1.setMargins(dp(2), dp(10), dp(2), 0);
+        buttons.addView(fetch, bp1);
+        LinearLayout.LayoutParams bp2 = new LinearLayout.LayoutParams(0, dp(42), 1f);
+        bp2.setMargins(dp(2), dp(10), dp(2), 0);
+        buttons.addView(negative, bp2);
+        LinearLayout.LayoutParams bp3 = new LinearLayout.LayoutParams(0, dp(42), 1f);
+        bp3.setMargins(dp(2), dp(10), dp(2), 0);
+        buttons.addView(positive, bp3);
+        root.addView(buttons, new LinearLayout.LayoutParams(-1, -2));
+
+        fetch.setOnClickListener(v -> {
+            try { showGetTokenDialog(brand); }
+            catch (Throwable t) { logCrash(t); try { toast("tokenInvalid"); } catch (Throwable ignored) { } }
         });
-        dialog.setOnShowListener(d -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            String input = code.getText().toString().trim();
-            if (!FoxAccess.wellFormed(input)) {
-                code.setError(Lang.t(this, "tokenInvalid"));
-                return;
-            }
-            final android.widget.Button positive = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
-            final android.widget.Button negative = dialog.getButton(AlertDialog.BUTTON_NEGATIVE);
-            positive.setEnabled(false);
-            fetch.setEnabled(false);
-            code.setEnabled(false);
-            positive.setText(Lang.t(this, "tokenVerifying"));
-            final String candidate = input;
-            if (anis) {
-                if (anisTokenVerifier != null) {
-                    AnisTokenPath.State st = anisTokenVerifier.verify(candidate, checkChannel);
+        negative.setOnClickListener(v -> {
+            try { dialog.dismiss(); } catch (Throwable ignored) { }
+        });
+        positive.setOnClickListener(v -> {
+            try {
+                String input = code.getText().toString().trim();
+                if (!FoxAccess.wellFormed(input)) {
+                    code.setError(Lang.t(this, "tokenInvalid"));
+                    return;
+                }
+                positive.setEnabled(false);
+                negative.setEnabled(false);
+                fetch.setEnabled(false);
+                code.setEnabled(false);
+                positive.setText(Lang.t(this, "tokenVerifying"));
+                final String candidate = input;
+                if (anis) {
+                    if (anisTokenVerifier != null) {
+                        AnisTokenPath.State st = anisTokenVerifier.verify(candidate, checkChannel);
+                        handleTokenResult(seq, dialog, code, positive, negative, fetch, candidate, checkChannel,
+                                brand, st == AnisTokenPath.State.AUDIO_RESPONSE ? 0
+                                        : st == AnisTokenPath.State.DENIED ? 1 : 2);
+                    } else {
+                        new Thread(() -> {
+                            int outcome = 2;
+                            try {
+                                final AnisTokenPath.State st = AnisTokenPath.probe(candidate, checkChannel, AnisTokenPath.HTTP);
+                                outcome = st == AnisTokenPath.State.AUDIO_RESPONSE ? 0
+                                        : st == AnisTokenPath.State.DENIED ? 1 : 2;
+                            } catch (Throwable t) { logCrash(t); }
+                            final int out = outcome;
+                            runOnUiThread(() -> {
+                                try {
+                                    if (isFinishing() || isDestroyed()) return;
+                                    handleTokenResult(seq, dialog, code, positive, negative, fetch, candidate, checkChannel,
+                                            brand, out);
+                                } catch (Throwable t) { logCrash(t); }
+                            });
+                        }, "anis-token-check").start();
+                    }
+                } else if (tokenVerifier != null) {
+                    FoxTokenPath.State st = tokenVerifier.verify(candidate, checkChannel);
                     handleTokenResult(seq, dialog, code, positive, negative, fetch, candidate, checkChannel,
-                            brand, st == AnisTokenPath.State.AUDIO_RESPONSE ? 0
-                                    : st == AnisTokenPath.State.DENIED ? 1 : 2);
+                            brand, st == FoxTokenPath.State.AUDIO_RESPONSE ? 0
+                                    : st == FoxTokenPath.State.DENIED ? 1 : 2);
                 } else {
                     new Thread(() -> {
-                        final AnisTokenPath.State st = AnisTokenPath.probe(candidate, checkChannel, AnisTokenPath.HTTP);
-                        final int outcome = st == AnisTokenPath.State.AUDIO_RESPONSE ? 0
-                                : st == AnisTokenPath.State.DENIED ? 1 : 2;
+                        int outcome = 2;
+                        try {
+                            final FoxTokenPath.State st = FoxTokenPath.probe(candidate, checkChannel, FoxTokenPath.HTTPS);
+                            outcome = st == FoxTokenPath.State.AUDIO_RESPONSE ? 0
+                                    : st == FoxTokenPath.State.DENIED ? 1 : 2;
+                        } catch (Throwable t) { logCrash(t); }
+                        final int out = outcome;
                         runOnUiThread(() -> {
-                            if (isFinishing() || isDestroyed()) return;
-                            handleTokenResult(seq, dialog, code, positive, negative, fetch, candidate, checkChannel,
-                                    brand, outcome);
+                            try {
+                                if (isFinishing() || isDestroyed()) return;
+                                handleTokenResult(seq, dialog, code, positive, negative, fetch, candidate, checkChannel,
+                                        brand, out);
+                            } catch (Throwable t) { logCrash(t); }
                         });
-                    }, "anis-token-check").start();
+                    }, "fox-token-check").start();
                 }
-            } else if (tokenVerifier != null) {
-                FoxTokenPath.State st = tokenVerifier.verify(candidate, checkChannel);
-                handleTokenResult(seq, dialog, code, positive, negative, fetch, candidate, checkChannel,
-                        brand, st == FoxTokenPath.State.AUDIO_RESPONSE ? 0
-                                : st == FoxTokenPath.State.DENIED ? 1 : 2);
-            } else {
-                new Thread(() -> {
-                    final FoxTokenPath.State st = FoxTokenPath.probe(candidate, checkChannel, FoxTokenPath.HTTPS);
-                    final int outcome = st == FoxTokenPath.State.AUDIO_RESPONSE ? 0
-                            : st == FoxTokenPath.State.DENIED ? 1 : 2;
-                    runOnUiThread(() -> {
-                        if (isFinishing() || isDestroyed()) return;
-                        handleTokenResult(seq, dialog, code, positive, negative, fetch, candidate, checkChannel,
-                                brand, outcome);
-                    });
-                }, "fox-token-check").start();
+            } catch (Throwable t) {
+                logCrash(t);
+                try {
+                    positive.setEnabled(true);
+                    negative.setEnabled(true);
+                    fetch.setEnabled(true);
+                    code.setEnabled(true);
+                    positive.setText(Lang.t(this, "tokenActivate"));
+                } catch (Throwable ignored) { }
+                try { Toast.makeText(this, Lang.t(this, "tokenInvalid"), Toast.LENGTH_SHORT).show(); } catch (Throwable ignored) { }
             }
-        }));
-        dialog.show();
+        });
+
+        dialog.setOnDismissListener(d -> {
+            try {
+                tokenDialogSeq++;
+                pendingPlayIdx = -1;
+                pendingAnisIdx = -1;
+                code.getText().clear();
+            } catch (Throwable t) { logCrash(t); }
+        });
+        try {
+            dialog.setContentView(root);
+            dialog.show();
+        } catch (Throwable t) {
+            logCrash(t);
+            try { Toast.makeText(this, Lang.t(this, "tokenInvalid"), Toast.LENGTH_SHORT).show(); } catch (Throwable ignored) { }
+        }
     }
 
     /** Applies the preflight result: accepted → save + start the waiting audio; rejected or
      *  unreachable → keep the window open with the reason and nothing is saved. */
-    private void handleTokenResult(int seq, AlertDialog dialog, EditText code,
-                                   android.widget.Button positive, android.widget.Button negative,
+    private void handleTokenResult(int seq, Dialog dialog, EditText code,
+                                   TextView positive, TextView negative,
+                                   TextView fetch, String candidate, int checkChannel,
+                                   int brand, int outcome) {
+        try {
+            handleTokenResultUnsafe(seq, dialog, code, positive, negative, fetch, candidate, checkChannel, brand, outcome);
+        } catch (Throwable t) {
+            logCrash(t);
+            try { restoreTokenDialog(dialog, code, positive, negative, fetch, "tokenCheckFailed"); } catch (Throwable ignored) { }
+            try { Toast.makeText(this, Lang.t(this, "tokenInvalid"), Toast.LENGTH_SHORT).show(); } catch (Throwable ignored) { }
+        }
+    }
+
+    private void handleTokenResultUnsafe(int seq, Dialog dialog, EditText code,
+                                   TextView positive, TextView negative,
                                    TextView fetch, String candidate, int checkChannel,
                                    int brand, int outcome) {
         if (seq != tokenDialogSeq || !dialog.isShowing()) return;
         boolean anis = brand == BRAND_ANIS;
         if (outcome == 0) {
             // 1.5.09: on the very first token entry tell the listener it was accepted.
-            boolean firstTime = anis ? anisSession.access.grant() == null : session.access.grant() == null;
+            boolean firstTime = anis ? !anisHasToken() : !foxHasToken();
             if (anis) {
                 int revision = anisSession.access.revision();
                 FoxAccess.Result result = anisSession.access.activate(candidate);
@@ -5966,7 +6110,7 @@ public class MainActivity extends Activity {
                 final int playIdx = pendingAnisIdx;
                 pendingAnisIdx = -1;
                 dialog.dismiss();
-                if (playIdx >= 0 && anisSession.access.grant() != null && svc != null) {
+                if (playIdx >= 0 && anisHasToken() && svc != null) {
                     try { svc.playAnis(playIdx); } catch (Throwable t) { toast("playUnavailable"); }
                     refreshAll();
                 }
@@ -5982,7 +6126,7 @@ public class MainActivity extends Activity {
                 final int playIdx = pendingPlayIdx;
                 pendingPlayIdx = -1;
                 dialog.dismiss();
-                if (playIdx >= 0 && session.access.grant() != null && svc != null) {
+                if (playIdx >= 0 && foxHasToken() && svc != null) {
                     try { svc.play(playIdx); } catch (Throwable t) { toast("playUnavailable"); }
                     refreshAll();
                 }
@@ -6005,10 +6149,12 @@ public class MainActivity extends Activity {
                 } catch (Throwable t) { otherWorks = false; }
                 final boolean other = otherWorks;
                 runOnUiThread(() -> {
-                    if (isFinishing() || isDestroyed() || seq2 != tokenDialogSeq || !dialog.isShowing()) return;
-                    String key = other ? (b == BRAND_ANIS ? "tokenUseFoX" : "tokenUseAnis") : "tokenWrong";
-                    toast(key);
-                    restoreTokenDialog(dialog, code, positive, negative, fetch, key);
+                    try {
+                        if (isFinishing() || isDestroyed() || seq2 != tokenDialogSeq || !dialog.isShowing()) return;
+                        String key = other ? (b == BRAND_ANIS ? "tokenUseFoX" : "tokenUseAnis") : "tokenWrong";
+                        toast(key);
+                        restoreTokenDialog(dialog, code, positive, negative, fetch, key);
+                    } catch (Throwable t) { logCrash(t); }
                 });
             }, "token-other-brand").start();
             return;
@@ -6042,31 +6188,37 @@ public class MainActivity extends Activity {
         }
     }
 
-    private void restoreTokenDialog(AlertDialog dialog, EditText code,
-                                    android.widget.Button positive, android.widget.Button negative,
+    private void restoreTokenDialog(Dialog dialog, EditText code,
+                                    TextView positive, TextView negative,
                                     TextView fetch, String errorKey) {
-        positive.setEnabled(true);
-        negative.setEnabled(true);
-        fetch.setEnabled(true);
-        code.setEnabled(true);
-        positive.setText(Lang.t(this, "tokenActivate"));
-        code.setError(Lang.t(this, errorKey));
-        code.requestFocus();
+        try {
+            positive.setEnabled(true);
+            negative.setEnabled(true);
+            fetch.setEnabled(true);
+            code.setEnabled(true);
+            positive.setText(Lang.t(this, "tokenActivate"));
+            code.setError(Lang.t(this, errorKey));
+            code.requestFocus();
+        } catch (Throwable t) { logCrash(t); }
     }
 
     private void sessionChanged() {
-        session.saveToken();
-        if (svc != null) svc.stopFoxForGrantChange();
-        refreshTokenBadges();
-        if (linkHost != null) buildLinks(linkHost);
-        refreshAll();
+        try {
+            session.saveToken();
+            if (svc != null) svc.stopFoxForGrantChange();
+            refreshTokenBadges();
+            if (linkHost != null) buildLinks(linkHost);
+            refreshAll();
+        } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
     }
 
     private void anisSessionChanged() {
-        anisSession.saveToken();
-        if (svc != null) svc.stopAnisForGrantChange();
-        refreshTokenBadges();
-        refreshAll();
+        try {
+            anisSession.saveToken();
+            if (svc != null) svc.stopAnisForGrantChange();
+            refreshTokenBadges();
+            refreshAll();
+        } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
     }
 
     // ---------- state ----------
@@ -6133,7 +6285,7 @@ public class MainActivity extends Activity {
             nowName.setText(nm);
             nowState.setText(stateText(paused, buffering, playing, filling, dly));
         } else {
-            nowName.setText(Lang.t(this, session.access.grant() == null ? "tokenActivate" : "pickChannel"));
+            nowName.setText(Lang.t(this, !foxHasToken() ? "tokenActivate" : "pickChannel"));
             nowState.setText("");
         }
         String delayTxt = dly > 0
@@ -6159,7 +6311,7 @@ public class MainActivity extends Activity {
                 anisNowName.setText(nm);
                 anisNowState.setText(stateText(paused, buffering, playing, filling, dly));
             } else {
-                anisNowName.setText(Lang.t(this, anisSession.access.grant() == null ? "tokenActivate" : "pickChannel"));
+                anisNowName.setText(Lang.t(this, !anisHasToken() ? "tokenActivate" : "pickChannel"));
                 anisNowState.setText("");
             }
             anisNowState.setVisibility(View.GONE); // 1.5.67: remove the paused/state line from the Anis card
