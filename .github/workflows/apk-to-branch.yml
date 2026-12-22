@@ -1,0 +1,45 @@
+name: APK to temp branch (artifact export)
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_id:
+        description: Actions artifact id
+        required: true
+      branch:
+        description: Target branch
+        required: true
+        default: apk-tmp
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unzip artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          mkdir -p export
+          curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" "https://api.github.com/repos/${{ github.repository }}/actions/artifacts/${{ inputs.artifact_id }}/zip" -o export/artifact.zip
+          cd export
+          unzip -o artifact.zip
+          ls -la
+      - name: Push files to branch
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd export
+          rm -f artifact.zip
+          git init -b export-branch
+          git config user.email "foxfm-bot@users.noreply.github.com"
+          git config user.name "Fox FM Bot"
+          git add -A
+          git commit -m "export artifact ${{ inputs.artifact_id }}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:refs/heads/${{ inputs.branch }}
