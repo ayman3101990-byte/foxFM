@@ -1,6 +1,7 @@
 package cc.vulpfm.app;
 
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.content.ComponentName;
 import android.content.Context;
 import android.view.View;
@@ -18,6 +19,7 @@ import org.robolectric.Shadows;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 import org.robolectric.shadows.ShadowAlertDialog;
+import org.robolectric.shadows.ShadowDialog;
 import org.robolectric.shadows.ShadowLooper;
 
 import static org.junit.Assert.*;
@@ -52,8 +54,8 @@ public final class MultiSdkSmokeTest {
             assertNotNull(root);
             assertNotNull("home favorites header missing", find(root, "الصوتيات المفضلة"));
             assertNotNull("first audio missing", find(root, "FoX FM Live 1"));
-            click(root, "FoX FM Live 1");
-            AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+            click(root, "تفعيل التوكن");
+            Dialog dialog = ShadowDialog.getLatestDialog();
             assertNotNull("token dialog did not open", dialog);
             assertTrue(dialog.isShowing());
             View dv = dialog.getWindow().getDecorView();

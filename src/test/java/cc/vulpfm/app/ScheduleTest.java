@@ -120,7 +120,7 @@ public final class ScheduleTest {
                 .put("channels", new JSONArray()
                         .put(new JSONObject().put("name", "MBC Shahid").put("commentator", "عبدالله المحيسن")
                                 .put("online", true).put("coverage", ""))
-                        .put(new JSONObject().put("name", "•••").put("commentator", "فهد العتيبي")
+                        .put(new JSONObject().put("name", "beIN Sports 2").put("commentator", "فهد العتيبي")
                                 .put("online", false).put("coverage", "")));
         JSONObject root = new JSONObject().put("matches", new JSONArray().put(match))
                 .put("fetchedZone", TimeZone.getDefault().getID());
@@ -146,7 +146,7 @@ public final class ScheduleTest {
             assertNotNull(dialog);
             View decor = dialog.getWindow().getDecorView();
             assertContainsAnywhere(decor, "MBC Shahid");
-            assertContainsAnywhere(decor, "قناة 2");
+            assertContainsAnywhere(decor, "beIN Sports 2");
             assertContainsAnywhere(decor, "عبدالله المحيسن");
             assertContainsAnywhere(decor, "فهد العتيبي");
             assertContainsAnywhere(decor, "يعرض أيضاً على");

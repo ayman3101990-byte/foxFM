@@ -39,15 +39,15 @@ public final class AccessUnitTest {
         assertEquals(29, Channels.NAMES.length);
         assertEquals(29, suffix.length);
         FoxAccess.Session s = new FoxAccess.Session("sample token+&");
-        assertEquals("foxfm-protected:///channel-0", s.grant().playback(0));
+        assertEquals("foxfm-protected://rdo.vulpfm.cc/hls/live1/playlist.m3u8", s.grant().playback(0));
         assertNull(s.grant().playback(-1));
-        assertNull(s.grant().shareable(33));
+        assertNull(s.grant().shareable(29));
         // Expected files, byte for byte. CFG mirrors the owner's original FoXFM.CFG layout:
         // "ipaudio: 0|k|" header, one blank line, then "0|<name>|<url>" rows (LF endings).
         StringBuilder m3u = new StringBuilder("#EXTM3U\n");
         StringBuilder cfg = new StringBuilder("ipaudio: 0|k|\n\n");
         StringBuilder txt = new StringBuilder();
-        for (int i = 0; i < 33; i++) {
+        for (int i = 0; i < 29; i++) {
             String url = "https://vulpfm.cc/" + suffix[i] + "?token=sample%20token%2B%26";
             assertEquals(url, s.grant().shareable(i));
             m3u.append("#EXTINF:-1,").append(Channels.NAMES[i]).append('\n').append(url).append('\n');

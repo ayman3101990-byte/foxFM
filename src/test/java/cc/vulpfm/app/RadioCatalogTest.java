@@ -72,7 +72,7 @@ public final class RadioCatalogTest {
             assertNotNull(settings);
             while (!settings.isClickable() && settings.getParent() instanceof View) settings=(View)settings.getParent();
             assertTrue(settings.performClick());
-            assertNotNull(find(root,"مسح الكاش",false));
+            assertNotNull(find(root,"تغيير التوكن",false));
             assertNull(ShadowAlertDialog.getLatestAlertDialog());
         }
     }
