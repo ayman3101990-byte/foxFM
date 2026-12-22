@@ -1,0 +1,33 @@
+name: Extract Sat Air paths
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract Sat Air paths
+        run: |
+          grep -rhoE 'https://pub-01ffc6064b9b435aa726a53a561a6f53\.r2\.dev/[^"[:space:]<>)]+' --include='*.json' --include='*.js' --include='*.html' . | sed 's#.*r2\.dev/##' | sort -u > sat-air-paths.txt || true
+          wc -l sat-air-paths.txt
+          head -20 sat-air-paths.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sat-air-paths
+          path: sat-air-paths.txt
+
+      - name: Commit
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "github-actions"
+          git add sat-air-paths.txt
+          git commit -m "Extract Sat Air paths" || echo "nothing to commit"
+          git push
