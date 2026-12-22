@@ -1,6 +1,7 @@
 package cc.vulpfm.app;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -1073,7 +1074,7 @@ final class EpgAr {
 
     static {
         List<Map.Entry<String, String>> te = new ArrayList<>(TEAMS.entrySet());
-        te.sort((a, b) -> b.getKey().length() - a.getKey().length());
+        Collections.sort(te, (a, b) -> b.getKey().length() - a.getKey().length());
         TEAM_RX = new Pattern[te.size()];
         TEAM_VAL = new String[te.size()];
         for (int i = 0; i < te.size(); i++) {
@@ -1081,7 +1082,7 @@ final class EpgAr {
             TEAM_VAL[i] = te.get(i).getValue();
         }
         List<Map.Entry<String, String>> pe = new ArrayList<>(PHRASES.entrySet());
-        pe.sort((a, b) -> b.getKey().length() - a.getKey().length());
+        Collections.sort(pe, (a, b) -> b.getKey().length() - a.getKey().length());
         PHRASE_RX = new Pattern[pe.size()];
         PHRASE_VAL = new String[pe.size()];
         for (int i = 0; i < pe.size(); i++) {

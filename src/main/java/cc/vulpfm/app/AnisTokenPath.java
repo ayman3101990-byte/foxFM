@@ -1,5 +1,7 @@
 package cc.vulpfm.app;
 
+import android.os.Build;
+
 import java.io.Closeable;
 import java.io.IOException;
 import java.io.InputStream;
@@ -144,7 +146,7 @@ final class AnisTokenPath {
                 State state = classify(code, connection.getContentType(), icy);
                 if (state != State.AUDIO_RESPONSE) throw new Failure(state);
                 long len = -1L;
-                try { len = connection.getContentLengthLong(); } catch (RuntimeException ignored) { }
+                try { len = Build.VERSION.SDK_INT >= 24 ? connection.getContentLengthLong() : connection.getContentLength(); } catch (RuntimeException ignored) { }
                 Stream stream = new Stream(connection, connection.getInputStream(), len);
                 handedOff = true;
                 return stream;

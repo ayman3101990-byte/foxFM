@@ -5,6 +5,7 @@ import android.app.job.JobScheduler;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Build;
 
 import java.io.File;
 
@@ -67,7 +68,7 @@ final class CacheCleaner {
         try {
             JobScheduler js = (JobScheduler) context.getSystemService(Context.JOB_SCHEDULER_SERVICE);
             if (js == null) return;
-            if (js.getPendingJob(JOB_ID) != null) return;
+            if (Build.VERSION.SDK_INT >= 24 && js.getPendingJob(JOB_ID) != null) return;
             ComponentName cn = new ComponentName(context.getApplicationContext(), CacheCleanJobService.class);
             JobInfo job = new JobInfo.Builder(JOB_ID, cn)
                     .setPeriodic(WEEK_MS)

@@ -214,7 +214,10 @@ final class UpdateChecker {
             }
             if (conn == null) throw new Exception("too many redirects");
 
-            long total = info.size > 0 ? info.size : conn.getContentLengthLong();
+            long total;
+            if (info.size > 0) total = info.size;
+            else if (Build.VERSION.SDK_INT >= 24) total = conn.getContentLengthLong();
+            else total = conn.getContentLength();
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
             long done = 0;
             int lastPercent = -1;

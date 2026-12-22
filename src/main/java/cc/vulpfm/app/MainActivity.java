@@ -3250,9 +3250,11 @@ public class MainActivity extends Activity {
                 if (target == null) return;
                 ClipboardManager cm = getSystemService(ClipboardManager.class);
                 ClipData clip = ClipData.newPlainText(Channels.NAMES[idx], target);
-                PersistableBundle extras = new PersistableBundle();
-                extras.putBoolean("android.content.extra.IS_SENSITIVE", true);
-                clip.getDescription().setExtras(extras);
+                if (Build.VERSION.SDK_INT >= 24) {
+                    PersistableBundle extras = new PersistableBundle();
+                    extras.putBoolean("android.content.extra.IS_SENSITIVE", true);
+                    clip.getDescription().setExtras(extras);
+                }
                 cm.setPrimaryClip(clip);
                 toast("copied");
             } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
@@ -3304,7 +3306,8 @@ public class MainActivity extends Activity {
                     if (!nm.isEmpty() && !li.isEmpty()) channelNameByLogo.put(logoPathKey(li), nm);
                 }
             }
-            return channelNameByLogo.getOrDefault(logoPathKey(logo), "");
+            String hit = channelNameByLogo.get(logoPathKey(logo));
+            return hit == null ? "" : hit;
         } catch (Throwable ignored) { return ""; }
     }
 
@@ -4928,14 +4931,16 @@ public class MainActivity extends Activity {
     }
 
     /** One horizontal filter chip row (label + الكل + options). */
+    private interface TextPick { void pick(String key); }
+
     private View epgFilterRow(String label, List<GuideKinds.Option> options, String selected,
-                              java.util.function.Consumer<String> onPick) {
+                              TextPick onPick) {
         return chipFilterRow(label, Lang.t(this, "epgAll"), options, selected, onPick);
     }
 
     /** Horizontal chip row: label + the all-option + one chip per option. */
     private View chipFilterRow(String label, String allLabel, List<GuideKinds.Option> options, String selected,
-                               java.util.function.Consumer<String> onPick) {
+                               TextPick onPick) {
         boolean en = Lang.isEn(this);
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -4960,7 +4965,7 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-2, -2);
         lp.setMargins(0, 0, dp(5), 0);
         chips.addView(all, lp);
-        all.setOnClickListener(v -> onPick.accept(""));
+        all.setOnClickListener(v -> onPick.pick(""));
         for (final GuideKinds.Option o : options) {
             boolean on = o.key.equals(selected);
             TextView chip = tv(o.label(en), on ? 0xFFFFFFFF : DIM, 11.5f, on);
@@ -4971,7 +4976,7 @@ public class MainActivity extends Activity {
             LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-2, -2);
             cp.setMargins(0, 0, dp(5), 0);
             chips.addView(chip, cp);
-            chip.setOnClickListener(v -> onPick.accept(o.key));
+            chip.setOnClickListener(v -> onPick.pick(o.key));
         }
         scroll.addView(chips);
         row.addView(scroll, new LinearLayout.LayoutParams(0, -2, 1));
