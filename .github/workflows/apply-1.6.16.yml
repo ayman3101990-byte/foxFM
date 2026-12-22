@@ -1,0 +1,156 @@
+name: Apply 1.6.16
+
+on:
+  push:
+    branches:
+      - w-1.6.16
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Apply replacements
+        run: |
+          python3 - <<'PY'
+          import os, collections
+
+          NEW = 'pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev'
+          REPL = [
+              ('https://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/', 'https://' + NEW + '/'),
+              ('http://raw.githubusercontent.com/aymana1993-dev/foxFM-updates/main/', 'http://' + NEW + '/'),
+              ('https://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/', 'https://' + NEW + '/'),
+              ('https://fastly.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/', 'https://' + NEW + '/'),
+              ('https://gcore.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/', 'https://' + NEW + '/'),
+              ('http://cdn.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/', 'http://' + NEW + '/'),
+              ('http://fastly.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/', 'http://' + NEW + '/'),
+              ('http://gcore.jsdelivr.net/gh/aymana1993-dev/foxFM-updates@main/', 'http://' + NEW + '/'),
+              ('https://pub-01ffc6064b9b435aa726a53a561a6f53.r2.dev', 'https://' + NEW),
+              ('http://pub-01ffc6064b9b435aa726a53a561a6f53.r2.dev', 'http://' + NEW),
+          ]
+          EXTS = ('.java', '.json', '.html', '.js', '.css', '.txt', '.xml', '.gradle', '.pro', '.md')
+          files = []
+          for root, dirs, fs in os.walk('src'):
+              for f in fs:
+                  if f.lower().endswith(EXTS):
+                      files.append(os.path.join(root, f))
+          if os.path.exists('build.gradle'):
+              files.append('build.gradle')
+          files.sort()
+          tot = collections.Counter()
+          per = []
+          changed = []
+          for p in files:
+              try:
+                  t = open(p, encoding='utf-8', errors='ignore').read()
+              except Exception:
+                  continue
+              orig = t
+              fc = collections.Counter()
+              for old, new in REPL:
+                  c = t.count(old)
+                  if c:
+                      t = t.replace(old, new)
+                      fc['rep'] += c
+                      if 'jsdelivr' in old:
+                          fc['jsd'] += c
+                      elif 'r2.dev' in old:
+                          fc['r2'] += c
+                      else:
+                          fc['raw'] += c
+              if p.endswith('LogoLoader.java'):
+                  lines = t.split('\n')
+                  kept = []
+                  drop = 0
+                  for ln in lines:
+                      if ('out.add(1, "https://' + NEW + '/" + tail);' in ln) or ('out.add(2, "https://' + NEW + '/" + tail);' in ln):
+                          drop += 1
+                          continue
+                      kept.append(ln)
+                  if drop:
+                      t = '\n'.join(kept)
+                      fc['logo_dups_dropped'] = drop
+              if t != orig:
+                  open(p, 'w', encoding='utf-8').write(t)
+                  changed.append(p)
+                  per.append(p + ' ' + str(dict(fc)))
+                  for k, v in fc.items():
+                      tot[k] += v
+
+          g = open('build.gradle', encoding='utf-8').read()
+          ver_old = []
+          for ln in g.split('\n'):
+              s = ln.strip()
+              if s.startswith('versionCode') or s.startswith('versionName'):
+                  ver_old.append(s)
+          g2 = g.replace('versionCode 174', 'versionCode 175').replace('versionName "1.6.15"', 'versionName "1.6.16"')
+          if g2 == g:
+              print('VERSION BUMP MISSED')
+          else:
+              open('build.gradle', 'w', encoding='utf-8').write(g2)
+              if 'build.gradle' not in changed:
+                  changed.append('build.gradle')
+
+          rem = collections.Counter()
+          rem_lines = []
+          api_lines = []
+          api_files = 0
+          new_count = 0
+          for p in files:
+              try:
+                  t = open(p, encoding='utf-8', errors='ignore').read()
+              except Exception:
+                  continue
+              new_count += t.count(NEW)
+              for key in ['jsdelivr', 'raw.githubusercontent', 'pub-01ffc606']:
+                  c = t.count(key)
+                  if c:
+                      rem[key] += c
+                      for ln in t.split('\n'):
+                          if key in ln and len(rem_lines) < 40:
+                              rem_lines.append(p + ' :: ' + ln.strip()[:200])
+              if 'api.github.com' in t:
+                  api_files += 1
+                  for ln in t.split('\n'):
+                      if 'api.github.com' in ln and len(api_lines) < 10:
+                          api_lines.append(p + ' :: ' + ln.strip()[:200])
+
+          out = []
+          out.append('REPLACEMENTS: raw=' + str(tot['raw']) + ' jsdelivr=' + str(tot['jsd']) + ' old_r2=' + str(tot['r2']) + ' total=' + str(tot['rep']) + ' logo_dup_lines_dropped=' + str(tot['logo_dups_dropped']))
+          out.append('FILES_CHANGED: ' + str(len(changed)))
+          for x in per:
+              out.append('  ' + x)
+          out.append('VERSION_BEFORE: ' + '; '.join(ver_old))
+          gg = open('build.gradle', encoding='utf-8').read()
+          vv = []
+          for ln in gg.split('\n'):
+              s = ln.strip()
+              if s.startswith('versionCode') or s.startswith('versionName'):
+                  vv.append(s)
+          out.append('VERSION_AFTER: ' + '; '.join(vv))
+          out.append('NEW_R2_OCCURRENCES: ' + str(new_count))
+          out.append('REMAINING_OLD: ' + str(dict(rem)))
+          for x in rem_lines:
+              out.append('  REM ' + x)
+          out.append('API_GITHUB_FILES: ' + str(api_files))
+          for x in api_lines:
+              out.append('  API ' + x)
+          msg = '\n'.join(out)
+          open(os.environ.get('RUNNER_TEMP', '/tmp') + '/summary.txt', 'w', encoding='utf-8').write(msg + '\n')
+          print(msg)
+          PY
+
+      - name: Commit and push to main
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "github-actions"
+          git add -A
+          git commit -m "Fox FM 1.6.16: data URLs to public R2 bucket" -m "$(cat "$RUNNER_TEMP/summary.txt")" || echo "nothing to commit"
+          git push origin HEAD:main
