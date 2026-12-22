@@ -3376,7 +3376,8 @@ public class MainActivity extends Activity {
     private LinearLayout schedNativeHost = null;
 
     private void buildSchedule(LinearLayout p) {
-        schedWebMode = true;
+        // API 23: default to the native schedule; old stock WebViews cannot run the bundled React bundle.
+        schedWebMode = Build.VERSION.SDK_INT >= 24;
         p.setBackground(new HomeBackdropDrawable(isDark));
         p.removeAllViews();
         LinearLayout root = new LinearLayout(this);
@@ -3412,7 +3413,7 @@ public class MainActivity extends Activity {
         LinearLayout host = new LinearLayout(this);
         host.setOrientation(LinearLayout.VERTICAL);
         root.addView(host, new LinearLayout.LayoutParams(-1, 0, 1f));
-        schedWebMode = true;
+        schedWebMode = Build.VERSION.SDK_INT >= 24;
         schedWebHost = new LinearLayout(this);
         schedWebHost.setOrientation(LinearLayout.VERTICAL);
         host.addView(schedWebHost, new LinearLayout.LayoutParams(-1, -1));
@@ -6505,8 +6506,14 @@ public class MainActivity extends Activity {
     }
     @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); }
     @Override protected void onDestroy() {
+        h.removeCallbacks(tick);
+        eqH.removeCallbacks(eqTick);
         try { if (svc != null) svc.setDelay(0); } catch (Throwable ignored) { }
         super.onDestroy();
-        if (bound) { svc.setListener(null); unbindService(conn); bound = false; }
+        if (bound && svc != null) {
+            svc.setListener(null);
+            try { unbindService(conn); } catch (Throwable ignored) { }
+            bound = false;
+        }
     }
 }

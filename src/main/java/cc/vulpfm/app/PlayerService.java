@@ -86,7 +86,7 @@ public class PlayerService extends Service {
     @Override public void onCreate() {
         super.onCreate();
         NotificationManager nm = getSystemService(NotificationManager.class);
-        if (Build.VERSION.SDK_INT >= 26) {
+        if (Build.VERSION.SDK_INT >= 26 && nm != null) {
             nm.createNotificationChannel(new NotificationChannel(
                     CH_ID, Lang.t(this, "notifChannel"), NotificationManager.IMPORTANCE_LOW));
         }
@@ -258,7 +258,7 @@ public class PlayerService extends Service {
         if (player != null && (player.isPlaying() || player.getPlaybackState() == Player.STATE_BUFFERING)) {
             Intent i = new Intent(this, PlayerService.class);
             try {
-                if (Build.VERSION.SDK_INT >= 29) {
+                if (Build.VERSION.SDK_INT >= 26) {
                     startForegroundService(i);
                 } else {
                     startService(i);
@@ -268,6 +268,14 @@ public class PlayerService extends Service {
     }
 
     @Override public int onStartCommand(Intent i, int f, int id) {
+        // API 26+: a startForegroundService() start must call startForeground() within 5 seconds.
+        if (Build.VERSION.SDK_INT >= 26) {
+            if (Build.VERSION.SDK_INT >= 34) {
+                startForeground(NOTIF_ID, buildStub(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK);
+            } else {
+                startForeground(NOTIF_ID, buildStub());
+            }
+        }
         if (i != null && i.getAction() != null) {
             // Widget buttons can arrive as foreground-service starts, including Pause.
             if (Build.VERSION.SDK_INT >= 34) {
