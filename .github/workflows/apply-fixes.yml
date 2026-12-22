@@ -1,0 +1,243 @@
+name: Apply Fox FM 1.6.16 fixes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Apply fixes
+        run: |
+          cat > /tmp/apply.py <<'PYEOF'
+import os, re, json
+
+# ---------- 1) MainActivity.java: token dialog buttons ----------
+jp = 'src/main/java/cc/vulpfm/app/MainActivity.java'
+src = open(jp, encoding='utf-8').read()
+key = 'private void showTokenDialogUnsafe(final int brand) {'
+start = src.index(key)
+i = src.index('{', start)
+depth = 0
+end = None
+for j in range(i, len(src)):
+    if src[j] == '{': depth += 1
+    elif src[j] == '}':
+        depth -= 1
+        if depth == 0:
+            end = j + 1
+            break
+block = src[start:end]
+orig_block = block
+
+def rep(old, new, s):
+    assert old in s, 'MISSING: ' + old[:90]
+    return s.replace(old, new, 1)
+
+block = rep('        final boolean anis = brand == BRAND_ANIS;\n',
+            '        final boolean anis = brand == BRAND_ANIS;\n        final int brandA = anis ? ANIS_BLUE_DEEP : ORANGE;\n        final int brandB = anis ? ANIS_BLUE : ORANGE2;\n', block)
+block = rep('        root.setBackground(borderBox(LINE, CARD, 1, 16));',
+            '        root.setBackground(borderBox(brandA, CARD, 2, 16));', block)
+block = rep('        root.addView(title, new LinearLayout.LayoutParams(-1, -2));',
+            '        title.setTextColor(brandA);\n        root.addView(title, new LinearLayout.LayoutParams(-1, -2));', block)
+block = rep('final TextView fetch = anis ? actionLabelBlue(Lang.t(this, \"getToken\")) : actionLabel(Lang.t(this, \"getToken\"));',
+            'final TextView fetch = tv(Lang.t(this, \"getToken\"), WHITE, 12f, true); styleTokenBtn(fetch, brandA, brandB);', block)
+block = rep('final TextView positive = anis ? actionLabelBlue(Lang.t(this, \"tokenActivate\")) : actionLabel(Lang.t(this, \"tokenActivate\"));',
+            'final TextView positive = tv(Lang.t(this, \"tokenActivate\"), WHITE, 12f, true); styleTokenBtn(positive, brandA, brandB);', block)
+block = rep('        final TextView negative = tv(Lang.t(this, \"cancel\"), DIM, 13, true);\n        negative.setPadding(dp(12), dp(6), dp(12), dp(6));\n        negative.setMinHeight(dp(40));',
+            '        final TextView negative = tv(Lang.t(this, \"cancel\"), DIM, 12, true);\n        negative.setSingleLine(true);\n        negative.setMaxLines(1);\n        negative.setGravity(Gravity.CENTER);\n        negative.setIncludeFontPadding(false);\n        negative.setPadding(dp(4), dp(4), dp(4), dp(4));\n        negative.setMinHeight(dp(44));\n        if (Build.VERSION.SDK_INT >= 26) negative.setAutoSizeTextTypeUniformWithConfiguration(8, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);', block)
+old_bp = '''        LinearLayout.LayoutParams bp1 = new LinearLayout.LayoutParams(0, dp(42), 1f);
+        bp1.setMargins(dp(2), dp(10), dp(2), 0);
+        buttons.addView(fetch, bp1);
+        LinearLayout.LayoutParams bp2 = new LinearLayout.LayoutParams(0, dp(42), 1f);
+        bp2.setMargins(dp(2), dp(10), dp(2), 0);
+        buttons.addView(negative, bp2);
+        LinearLayout.LayoutParams bp3 = new LinearLayout.LayoutParams(0, dp(42), 1f);
+        bp3.setMargins(dp(2), dp(10), dp(2), 0);
+        buttons.addView(positive, bp3);'''
+new_bp = '''        LinearLayout.LayoutParams bp1 = new LinearLayout.LayoutParams(0, dp(44), 1.35f);
+        bp1.setMargins(dp(3), dp(10), dp(3), 0);
+        buttons.addView(fetch, bp1);
+        LinearLayout.LayoutParams bp2 = new LinearLayout.LayoutParams(0, dp(44), 0.9f);
+        bp2.setMargins(dp(3), dp(10), dp(3), 0);
+        buttons.addView(negative, bp2);
+        LinearLayout.LayoutParams bp3 = new LinearLayout.LayoutParams(0, dp(44), 1.35f);
+        bp3.setMargins(dp(3), dp(10), dp(3), 0);
+        buttons.addView(positive, bp3);'''
+block = rep(old_bp, new_bp, block)
+src = src[:start] + block + src[end:]
+
+helper_anchor = '    private void showTokenDialog() { showTokenDialog(BRAND_FOX); }\n'
+helper = '''    private void showTokenDialog() { showTokenDialog(BRAND_FOX); }
+
+    /** Fox/Anis token buttons: clean white text on the brand colour, fitted on one line. */
+    private void styleTokenBtn(TextView btn, int c1, int c2) {
+        try {
+            btn.setTextColor(android.graphics.Color.WHITE);
+            btn.setSingleLine(true);
+            btn.setMaxLines(1);
+            btn.setGravity(Gravity.CENTER);
+            btn.setIncludeFontPadding(false);
+            btn.setPadding(dp(4), dp(4), dp(4), dp(4));
+            btn.setMinHeight(dp(44));
+            btn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12f);
+            if (Build.VERSION.SDK_INT >= 26) {
+                btn.setAutoSizeTextTypeUniformWithConfiguration(8, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+            }
+            btn.setBackground(gradientBox(c1, c2, 12));
+        } catch (Throwable t) { logCrash(t); }
+    }
+'''
+src = rep(helper_anchor, helper, src)
+open(jp, 'w', encoding='utf-8').write(src)
+print('JAVA_TOKEN_DIALOG_OK', len(orig_block), '->', len(block), 'braces', block.count('{'), block.count('}'))
+
+# ---------- 2+3) satair_web: Mega Share text + Fox orange theme ----------
+MEGA_OLD = r'"\u0645\u0634\u0641\u0631 (".concat(e.encryption||"",")")'
+MEGA_NEW = r'"\u0645\u0634\u0641\u0631"'
+
+PALETTE = {
+ '#3b82f6':'#ff6a00', '#2563eb':'#e85d00', '#1d4ed8':'#c94e00', '#60a5fa':'#ff8a33',
+ '#93c5fd':'#ffb27a', '#bfdbfe':'#ffd6b8', '#dbeafe':'#ffe8d6', '#eff6ff':'#fff4ea',
+ '#1e40af':'#8f3a00', '#1e3a8a':'#5e2600',
+ '#8b5cf6':'#ff7a00', '#a78bfa':'#ff9a3d', '#c4b5fd':'#ffc08a', '#818cf8':'#ffa15c',
+ '#6d28d9':'#b84d00', '#6366f1':'#ff7a00', '#a5b4fc':'#ffc7a1', '#d8b4fe':'#ffd2ad',
+ '#c7d2fe':'#ffe0c7', '#9333ea':'#cc5200', '#7c3aed':'#b54800', '#a855f7':'#ff7a00',
+ '#c084fc':'#ffa64d',
+ '#030712':'#0b0b0f', '#0f172a':'#0f0f13', '#111827':'#15151a', '#1e293b':'#1d1d24',
+ '#1f2937':'#22222a', '#334155':'#33333d', '#374151':'#3a3a44', '#475569':'#4a4a55',
+ '#eef2f6':'#fff6ec', '#f1f5f9':'#fff8f0', '#f8fafc':'#fffaf4', '#e2e8f0':'#f0e4d8',
+ '#cbd5e1':'#d8c8b8', '#d1d5db':'#caa98f', '#e5e7eb':'#e8dccf', '#9ca3af':'#a89684',
+ '#6b7280':'#7c6a5c', '#4b5563':'#4a4140',
+}
+RGB_MAP = [
+ ('59 130 246','255 106 0'), ('37 99 235','232 93 0'), ('29 78 216','201 78 0'),
+ ('96 165 250','255 138 51'), ('147 197 253','255 178 122'), ('191 219 254','255 214 184'),
+ ('219 234 254','255 232 214'), ('239 246 255','255 244 234'), ('30 64 175','143 58 0'),
+ ('30 58 138','94 38 0'), ('3 7 18','11 11 15'), ('15 23 42','15 15 19'),
+ ('17 24 39','21 21 26'), ('30 41 59','29 29 36'), ('31 41 55','34 34 42'),
+ ('51 65 85','51 51 61'), ('55 65 81','58 58 68'), ('71 85 105','74 74 85'),
+ ('238 242 246','255 246 236'), ('241 245 249','255 248 240'), ('248 250 252','255 250 244'),
+ ('226 232 240','240 228 216'), ('203 213 225','216 200 184'),
+]
+
+HEX_RE = re.compile(r'#([0-9a-fA-F]{6})([0-9a-fA-F]{2})?\\b')
+
+def map_hex(m):
+    base = '#' + m.group(1).lower()
+    rep = PALETTE.get(base)
+    if not rep:
+        return m.group(0)
+    return rep + (m.group(2) or '')
+
+base_dir = 'src/main/assets/satair_web'
+mega_total = 0
+changed_files = []
+for dp, dn, fn in os.walk(base_dir):
+    for f in fn:
+        p = os.path.join(dp, f)
+        ext = os.path.splitext(f)[1].lower()
+        if ext not in ('.css', '.js', '.html'):
+            continue
+        t = open(p, encoding='utf-8').read()
+        orig = t
+        if ext == '.js' and f.startswith('main.'):
+            n = t.count(MEGA_OLD)
+            if n:
+                t = t.replace(MEGA_OLD, MEGA_NEW)
+                mega_total += n
+        t2 = HEX_RE.sub(map_hex, t)
+        for a, b in RGB_MAP:
+            t2 = t2.replace(a, b)
+        t = t2
+        if f == 'index.html':
+            if 'name="theme-color"' not in t:
+                t = t.replace('<meta charset="UTF-8"/>', '<meta charset="UTF-8"/><meta name="theme-color" content="#0B0B0F"/>')
+        if f.startswith('main.') and f.endswith('.css'):
+            marker = '/* FoX FM orange theme */'
+            if marker not in t:
+                t += '\n' + marker + '\n:root{--fox:#FF6A00;--fox2:#FF7A00;--fox-dark:#0B0B0F;--fox-card:#15151A;--fox-line:#2B2B34;--fox-light:#FFF6EC;--fox-light-card:#FFFFFF;}\nbody{background:#0B0B0F}\nhtml[data-theme=light],html[data-theme=light] body{background:#FFF6EC!important;color:#1A1310!important}\nhtml[data-theme=light] .bg-gray-950,html[data-theme=light] .bg-gray-900,html[data-theme=light] .bg-slate-900,html[data-theme=light] .bg-slate-950{background-color:#FFFFFF!important}\nhtml[data-theme=light] .border-gray-800,html[data-theme=light] .border-gray-700,html[data-theme=light] .border-slate-800{border-color:#EADBCB!important}\nhtml[data-theme=light] .text-gray-400,html[data-theme=light] .text-slate-400{color:#7A6252!important}\n::selection{background:#FF6A00;color:#fff}\n'
+        if t != orig:
+            open(p, 'w', encoding='utf-8').write(t)
+            changed_files.append(p)
+print('MEGA_SHARE_REPLACED', mega_total)
+print('WEB_FILES_CHANGED', len(changed_files))
+
+# ---------- verify Mega Share is gone ----------
+left = 0
+for dp, dn, fn in os.walk('.'):
+    if '.git' in dp: continue
+    for f in fn:
+        if f in ('src.tar.gz',) or f.startswith('apply-fixes'): continue
+        p = os.path.join(dp, f)
+        if os.path.splitext(f)[1].lower() in ('.png','.jpg','.webp','.apk','.gz','.zip'): continue
+        try: t = open(p, encoding='utf-8', errors='replace').read()
+        except: continue
+        left += len(re.findall(r'mega\s*share', t, re.I))
+print('MEGA_SHARE_LEFT', left)
+
+# ---------- 4) upload-catalog workflow ----------
+wf = '''name: Upload radio catalog to R2 (foxfm/catalog.json)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/main/assets/radio-catalog.json"
+
+permissions:
+  contents: read
+
+env:
+  AWS_ACCESS_KEY_ID: eaa854a2809098f24eee785f93d6d143
+  AWS_SECRET_ACCESS_KEY: ee3859eb973b40662a9a7c249d737728f3975977fbc23f5573201a401e651093
+  AWS_DEFAULT_REGION: auto
+  ENDPOINT: https://65ace9049c078671602efa0f3a2d573e.r2.cloudflarestorage.com
+  B: s3://foxfm
+  PUB: https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate and upload catalog.json
+        run: |
+          set -euo pipefail
+          python3 -c "import json;d=json.load(open('src/main/assets/radio-catalog.json',encoding='utf-8'));print('STATIONS',len(d['stations']),'REV',d['revision']);assert len(d['stations'])>0"
+          aws --endpoint-url "$ENDPOINT" s3 cp src/main/assets/radio-catalog.json "$B/catalog.json" --content-type "application/json" --cache-control "public, max-age=300" --only-show-errors
+          curl -fsS "$PUB/catalog.json" -o /tmp/probe.json
+          python3 -c "import json;d=json.load(open('/tmp/probe.json',encoding='utf-8'));print('R2_CATALOG_OK STATIONS',len(d['stations']),'REV',d['revision'])"
+'''
+open('.github/workflows/upload-catalog.yml', 'w', encoding='utf-8').write(wf)
+
+# ---------- remove temp workflows ----------
+for w in ['.github/workflows/inspect-satair.yml', '.github/workflows/apply-fixes.yml']:
+    if os.path.exists(w):
+        os.remove(w)
+print('APPLY_DONE')
+PYEOF
+          sed -i 's/^          //' /tmp/apply.py
+          python3 /tmp/apply.py
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          git commit -m "Fox FM 1.6.16: Fox orange schedule theme, remove Mega Share label, token dialog fix, R2 catalog upload"
+          git push origin HEAD:main
+          echo "COMMIT_SHA=$(git rev-parse HEAD)"
+          git show --stat --oneline HEAD
