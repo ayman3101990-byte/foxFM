@@ -1,0 +1,135 @@
+name: Inspect satair/catalog/theme
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan
+        run: |
+          python3 - <<'PYEOF'
+          import os, re, json, hashlib
+          root='.'
+          skip_dirs={'.git','logo_cache','build','.gradle'}
+          exts_skip={'.png','.jpg','.jpeg','.webp','.gif','.apk','.keystore','.jar','.gz','.zip','.ttf','.woff','.woff2'}
+          def walk(base='.'):
+              for dp,dn,fn in os.walk(base):
+                  dn[:]=[d for d in dn if d not in skip_dirs]
+                  for f in fn:
+                      p=os.path.join(dp,f).replace('\\','/')
+                      if p.startswith('./'): p=p[2:]
+                      if os.path.splitext(f)[1].lower() in exts_skip: continue
+                      try: sz=os.path.getsize(p)
+                      except: continue
+                      if sz>2500000: continue
+                      yield p
+          def rd(p):
+              try:
+                  return open(p,'r',encoding='utf-8',errors='replace').read()
+              except: return ''
+          files=list(walk())
+          print('TOTAL_TEXT_FILES', len(files))
+          print('=== A. MEGA / MESHFR / MIGA matches ===')
+          pats=[re.compile(r'mega\s*share',re.I),re.compile('ميجا'),re.compile('مشفر'),re.compile(r'MegaShare',re.I),re.compile('مشفّر')]
+          for p in files:
+              t=rd(p)
+              hits=[]
+              for pat in pats:
+                  for m in pat.finditer(t):
+                      s=max(0,m.start()-120); e=min(len(t),m.end()+120)
+                      hits.append((m.start(), t[s:e].replace('\n',' ')))
+              if hits:
+                  hits.sort()
+                  print('FILE',p,'COUNT',len(hits))
+                  seen=set()
+                  for pos,ctx in hits[:12]:
+                      k=ctx[:80]
+                      if k in seen: continue
+                      seen.add(k)
+                      print('   @',pos,':',ctx[:260])
+          print('=== B. JAVA satair/WebView refs ===')
+          for p in files:
+              if not p.endswith('.java'): continue
+              t=rd(p).splitlines()
+              for i,l in enumerate(t,1):
+                  if re.search(r'satair|WebView|loadUrl|loadDataWithBaseURL|android_asset|LVS|SPORTS|IMPORT\.html|evaluateJavascript|addJavascriptInterface', l, re.I):
+                      print(p+':'+str(i)+': '+l.strip()[:240])
+          print('=== C. CSS colors and vars ===')
+          for p in files:
+              if not p.endswith('.css'): continue
+              t=rd(p)
+              hexes=re.findall(r'#[0-9a-fA-F]{3,8}\b',t)
+              from collections import Counter
+              c=Counter(x.lower() for x in hexes)
+              print('CSSFILE',p,'len',len(t),'hex_count',len(hexes))
+              print(' TOP', c.most_common(40))
+              for m in re.finditer(r':root\s*\{[^}]*\}', t):
+                  print(' ROOTBLOCK>', m.group(0)[:1500])
+              for m in re.finditer(r'\[data-theme[^\]]*\]\s*\{[^}]*\}', t):
+                  print(' THEMEBLOCK>', m.group(0)[:1000])
+              for kw in ['prefers-color-scheme','--bg','--primary','--accent','--text','dark-mode','light']:
+                  idxs=[m.start() for m in re.finditer(re.escape(kw), t)][:4]
+                  print('  kw',kw,'n',t.count(kw))
+                  for i in idxs[:2]: print('    ctx>', t[max(0,i-80):i+160].replace('\n',' '))
+          print('=== D. HTML colors ===')
+          for p in files:
+              if not p.endswith('.html'): continue
+              t=rd(p)
+              hexes=re.findall(r'#[0-9a-fA-F]{6}\b',t)
+              from collections import Counter
+              c=Counter(x.lower() for x in hexes)
+              print('HTMLFILE',p,'len',len(t),'hex',len(hexes),'top',c.most_common(15))
+              for kw in ['Mega','مشفر','--fox','theme-color','background-color']:
+                  n=t.count(kw)
+                  if n: print('  kw',kw,n)
+          print('=== E. JS color stats ===')
+          for p in files:
+              if not p.endswith('.js'): continue
+              t=rd(p)
+              hexes=re.findall(r'#[0-9a-fA-F]{6}\b',t)
+              from collections import Counter
+              c=Counter(x.lower() for x in hexes)
+              print('JSFILE',p,'len',len(t),'hex',len(hexes),'top',c.most_common(20))
+              for kw in ['Mega Share','MegaShare','مشفر','theme','--primary','--bg','localStorage','documentElement']:
+                  n=t.count(kw)
+                  if n: print('  kw',kw,n)
+          print('=== F. radio-catalog.json ===')
+          p='src/main/assets/radio-catalog.json'
+          if os.path.exists(p):
+              d=json.load(open(p,encoding='utf-8'))
+              print('keys',list(d.keys()),'revision',d.get('revision'),'stations',len(d.get('stations',[])))
+              st=d.get('stations',[])
+              print('first', json.dumps(st[0],ensure_ascii=False)[:600] if st else None)
+              print('last', json.dumps(st[-1],ensure_ascii=False)[:400] if st else None)
+              from collections import Counter
+              print('cats',Counter(x.get('category') for x in st))
+              print('kinds',Counter(x.get('kind') for x in st))
+          print('=== G. satair_web file listing & hash compare ===')
+          base='src/main/assets/satair_web'
+          def listdir(b):
+              out={}
+              for dp,dn,fn in os.walk(b):
+                  for f in fn:
+                      p=os.path.join(dp,f)
+                      rel=p[len(b)+1:]
+                      h=hashlib.sha1(open(p,'rb').read()).hexdigest()[:10]
+                      out[rel]=(os.path.getsize(p),h)
+              return out
+          a=listdir(base)
+          print('OUTER',len(a))
+          for k in sorted(a): print('  ',k,a[k])
+          b2=base+'/satair_web'
+          if os.path.exists(b2):
+              b=listdir(b2)
+              print('NESTED',len(b))
+              for k in sorted(b): print('  ',k,b[k])
+              print('IDENTICAL_KEYS', sorted(set(a)&set(b))[:200])
+              print('DIFF', [k for k in set(a)&set(b) if a[k]!=b[k]])
+          PYEOF
