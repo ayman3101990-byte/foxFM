@@ -1,0 +1,78 @@
+name: Scan 1.6.16
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scan URLs
+        run: |
+          python3 - <<'PY'
+          import os, re, collections, json
+          EXTS = ('.java', '.json', '.html', '.js', '.css', '.txt', '.xml', '.gradle', '.pro', '.md', '.yml', '.yaml')
+          urlre = re.compile(r"https?://[^\s\"'<>)\\,]+")
+          files = []
+          for root, dirs, fs in os.walk('.'):
+              dirs[:] = [d for d in dirs if d != '.git']
+              for f in fs:
+                  p = os.path.join(root, f)
+                  if p.startswith('./'):
+                      p = p[2:]
+                  if f.lower().endswith(EXTS) or f == 'build.gradle':
+                      files.append(p)
+          files.sort()
+          total = collections.Counter()
+          perhost = collections.Counter()
+          occ = collections.defaultdict(list)
+          filecount = collections.Counter()
+          for p in files:
+              try:
+                  t = open(p, encoding='utf-8', errors='ignore').read()
+              except Exception:
+                  continue
+              for m in urlre.finditer(t):
+                  u = m.group(0)
+                  host = u.split('/')[2] if '://' in u else ''
+                  perhost[host] += 1
+              for key in ['jsdelivr', 'raw.githubusercontent', 'r2.dev', 'workers.dev', 'pages.dev', 'githubusercontent']:
+                  ms = list(re.finditer(re.escape(key), t))
+                  if ms:
+                      total[key] += len(ms)
+                      filecount[p] += len(ms)
+              for key in ['jsdelivr', 'raw.githubusercontent', 'r2.dev', 'workers.dev']:
+                  for m in list(re.finditer(re.escape(key), t))[:8]:
+                      s = max(0, m.start() - 130)
+                      e = min(len(t), m.end() + 180)
+                      occ[p].append(key + ' :: ' + t[s:e].replace('\n', '\\n'))
+          print('FILES SCANNED', len(files))
+          print('TOTAL', dict(total))
+          print('HOSTS', json.dumps(perhost.most_common(40), ensure_ascii=False))
+          print('FILES WITH MATCHES', json.dumps(filecount.most_common(100), ensure_ascii=False))
+          report = []
+          report.append('FILES SCANNED ' + str(len(files)))
+          report.append('TOTAL ' + json.dumps(dict(total)))
+          report.append('HOSTS ' + json.dumps(perhost.most_common(40)))
+          report.append('FILES ' + json.dumps(filecount.most_common(100)))
+          for p in sorted(occ):
+              report.append('')
+              report.append('### ' + p)
+              for x in occ[p]:
+                  report.append('  ' + x)
+          open('scan-1.6.16.txt', 'w').write('\n'.join(report) + '\n')
+          print('REPORT LINES', len(report))
+          PY
+
+      - name: Commit report on work branch
+        run: |
+          git config user.email "actions@github.com"
+          git config user.name "github-actions"
+          git add scan-1.6.16.txt
+          git commit -m "Scan 1.6.16 URL report" || echo "nothing to commit"
+          git push
