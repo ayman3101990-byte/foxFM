@@ -1,0 +1,31 @@
+name: Catalog merge (gist Quran stations)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AWS_ACCESS_KEY_ID: eaa854a2809098f24eee785f93d6d143
+  AWS_SECRET_ACCESS_KEY: ee3859eb973b40662a9a7c249d737728f3975977fbc23f5573201a401e651093
+  AWS_DEFAULT_REGION: auto
+  ENDPOINT: https://65ace9049c078671602efa0f3a2d573e.r2.cloudflarestorage.com
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run merge script
+        run: python3 scripts/merge_catalog.py | tee merge.out
+      - name: Upload catalog to R2
+        run: |
+          set -euo pipefail
+          aws --endpoint-url "$ENDPOINT" s3 cp catalog.new.json s3://foxfm/catalog.json --content-type application/json --cache-control "public, max-age=300" --only-show-errors
+          sleep 3
+          curl -fsS "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/catalog.json" -o probe.json
+          cmp catalog.new.json probe.json && echo CATALOG_UPLOAD_OK
+          python3 -c "import json;d=json.load(open('probe.json',encoding='utf-8'));print('PROBE revision',d['revision'],'stations',len(d['stations']))"
+          python3 -c "import json;d=json.load(open('merge_summary.json',encoding='utf-8'));print(json.dumps(d,ensure_ascii=False))"
