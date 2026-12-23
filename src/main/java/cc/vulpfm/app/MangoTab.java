@@ -1425,7 +1425,7 @@ final class MangoTab {
         btns.setOrientation(LinearLayout.HORIZONTAL);
         btns.setGravity(Gravity.CENTER_VERTICAL);
         TextView cancel = pill(s("إلغاء", "Cancel"), cText());
-        Button save = primaryButton(s("حفظ", "Save"), 14f, 44);
+        TextView save = primaryButton(s("حفظ", "Save"), 14f, 44);
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, -2, 1f);
         clp.setMargins(dp(2), dp(12), dp(4), 0);
         btns.addView(cancel, clp);
