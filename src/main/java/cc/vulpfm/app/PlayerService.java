@@ -248,7 +248,12 @@ public class PlayerService extends Service {
     private String[] currentUrls() {
         if (external != null) {
             String[] out = new String[external.urls.size()];
-            for (int i = 0; i < out.length; i++) out[i] = Urls.http(external.urls.get(i));
+            for (int i = 0; i < out.length; i++) {
+                // 1.6.16 security: keep every link's own scheme — never convert an https link to
+                // http, and never force https on an original http link.
+                String u = external.urls.get(i);
+                out[i] = u == null ? "" : u.trim();
+            }
             return out;
         }
         return null;

@@ -391,8 +391,25 @@
     };
   }
 
+  function foxEn() { try { return localStorage.getItem('lang') === 'en'; } catch (e) { return false; } }
+  function foxEnSwap(m) {
+    if (!foxEn() || !m || typeof m !== 'object') return m;
+    var h = m.homeEn || m.team1En || m.foxHomeEn || '';
+    var a = m.awayEn || m.team2En || m.foxAwayEn || '';
+    var l = m.leagueEn || m.foxLeagueEn || '';
+    if (!h && !a && !l) return m;
+    var out = {};
+    for (var k in m) { if (Object.prototype.hasOwnProperty.call(m, k)) out[k] = m[k]; }
+    if (h) out.team1 = h;
+    if (a) out.team2 = a;
+    if (l) out.league = l;
+    return out;
+  }
+
   window.__foxWithResult = function (m) {
-    if (!m || typeof m !== 'object' || !rows.length) return m;
+    if (!m || typeof m !== 'object') return m;
+    m = foxEnSwap(m);
+    if (!rows.length) return m;
     var key = String(m.date || '') + '|' + String(m.team1 || '') + '|' + String(m.team2 || '') + '|' + String(m.time || '');
     var r;
     if (Object.prototype.hasOwnProperty.call(memo, key)) r = memo[key];
@@ -408,6 +425,11 @@
     if (r.homeEn) out.foxHomeEn = r.homeEn;
     if (r.awayEn) out.foxAwayEn = r.awayEn;
     if (r.leagueEn) out.foxLeagueEn = r.leagueEn;
+    if (foxEn()) {
+      if (r.homeEn) out.team1 = r.homeEn;
+      if (r.awayEn) out.team2 = r.awayEn;
+      if (r.leagueEn) out.league = r.leagueEn;
+    }
     return out;
   };
 
@@ -429,6 +451,7 @@
       rows.push(mapRow(m));
     }
     memo = {};
+    try { if (window.__foxSetEnDict) window.__foxSetEnDict(rows); } catch (e) { }
     try { window.dispatchEvent(new Event('fox-results')); } catch (e) { }
   }
 
@@ -460,4 +483,68 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load);
   else load();
+})();
+
+/* Fox FM: when the app language is English, show English team and league names in the guide. */
+(function () {
+  'use strict';
+  if (window.__foxEnNames) return;
+  window.__foxEnNames = true;
+  var dict = {};
+  function en() { try { return localStorage.getItem('lang') === 'en'; } catch (e) { return false; } }
+  function keyOf(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
+  window.__foxSetEnDict = function (list) {
+    var d = {};
+    for (var i = 0; i < (list || []).length; i++) {
+      var r = list[i];
+      if (r.h && r.he) d[keyOf(r.h)] = r.he;
+      if (r.a && r.ae) d[keyOf(r.a)] = r.ae;
+      if (r.l && r.le) d[keyOf(r.l)] = r.le;
+    }
+    dict = d;
+  };
+  function swap(txt) {
+    var k = keyOf(txt);
+    if (!k) return null;
+    if (!Object.prototype.hasOwnProperty.call(dict, k)) return null;
+    var lead = (txt.match(/^\s*/) || [''])[0];
+    var trail = (txt.match(/\s*$/) || [''])[0];
+    return lead + dict[k] + trail;
+  }
+  function walk(node) {
+    if (!node) return;
+    if (node.nodeType === 3) {
+      var t = swap(node.nodeValue || '');
+      if (t !== null && t !== node.nodeValue) node.nodeValue = t;
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    var tag = node.tagName;
+    if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TEXTAREA') return;
+    for (var c = node.firstChild; c; c = c.nextSibling) walk(c);
+  }
+  function pass() {
+    if (!en()) return;
+    var n = 0;
+    for (var k in dict) { if (Object.prototype.hasOwnProperty.call(dict, k)) { n++; break; } }
+    if (!n) return;
+    try { walk(document.body); } catch (e) { }
+  }
+  var timer = null;
+  function schedule() {
+    if (timer) return;
+    timer = setTimeout(function () { timer = null; pass(); }, 120);
+  }
+  function start() {
+    pass();
+    try {
+      var mo = new MutationObserver(function (muts) {
+        for (var i = 0; i < muts.length; i++) { schedule(); return; }
+      });
+      mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+    } catch (e2) { }
+    window.addEventListener('fox-results', schedule);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();

@@ -117,7 +117,10 @@ public class MainActivity extends Activity {
     private boolean ipFetching;
     private boolean updateChecking, updateDownloading;
     private File pendingInstallFile;
-    private static final long IP_TTL_MS = 12L * 60 * 60 * 1000;
+    // 1.6.16: short TTL — the IP country must follow network/VPN changes, not stay cached for hours.
+    private static final long IP_TTL_MS = 2L * 60 * 1000;
+    private String ipNetKey = "";
+    private android.net.ConnectivityManager.NetworkCallback ipNetCallback;
     private IconView playIco, themeIco;
     private View liveDot;
     private WaveView bigWave, bigWaveRight;
@@ -716,8 +719,75 @@ public class MainActivity extends Activity {
         if (anisListenName != null) anisListenName.setText(label);
     }
 
+    /** 1.6.16: identity of the current network (handle + transport). Any change, such as turning a
+     *  VPN on or off, invalidates the cached IP country at once. */
+    private String ipNetworkKey() {
+        try {
+            android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            if (cm == null) return "";
+            android.net.Network n = cm.getActiveNetwork();
+            if (n == null) return "";
+            String tr = "";
+            try {
+                android.net.NetworkCapabilities nc = cm.getNetworkCapabilities(n);
+                if (nc != null) {
+                    if (nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN)) tr = "vpn";
+                    else if (nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_WIFI)) tr = "wifi";
+                    else if (nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_CELLULAR)) tr = "cell";
+                    else if (nc.hasTransport(android.net.NetworkCapabilities.TRANSPORT_ETHERNET)) tr = "eth";
+                }
+            } catch (Throwable ignored) { }
+            return n.toString() + "/" + tr;
+        } catch (Throwable t) { return ""; }
+    }
+
+    /** 1.6.16: re-checks the IP country whenever the network changed (VPN, Wi-Fi, mobile data). */
+    private void refreshIpCountryOnNetworkChange() {
+        String key = ipNetworkKey();
+        if (!key.isEmpty() && !key.equals(ipNetKey)) {
+            ipNetKey = key;
+            prefs().edit().remove("ip_country_at").apply();
+        }
+        refreshIpCountryIfStale();
+    }
+
+    private void registerIpNetworkCallback() {
+        if (ipNetCallback != null || Build.VERSION.SDK_INT < 24) return;
+        try {
+            android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            if (cm == null) return;
+            android.net.ConnectivityManager.NetworkCallback cb = new android.net.ConnectivityManager.NetworkCallback() {
+                @Override public void onAvailable(android.net.Network network) {
+                    runOnUiThread(() -> { if (!isDestroyed()) refreshIpCountryOnNetworkChange(); });
+                }
+                @Override public void onLost(android.net.Network network) {
+                    runOnUiThread(() -> { if (!isDestroyed()) refreshIpCountryOnNetworkChange(); });
+                }
+                @Override public void onCapabilitiesChanged(android.net.Network network, android.net.NetworkCapabilities caps) {
+                    runOnUiThread(() -> { if (!isDestroyed()) refreshIpCountryOnNetworkChange(); });
+                }
+            };
+            cm.registerDefaultNetworkCallback(cb);
+            ipNetCallback = cb;
+        } catch (Throwable ignored) { }
+    }
+
+    private void unregisterIpNetworkCallback() {
+        if (ipNetCallback == null) return;
+        try {
+            android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            if (cm != null) cm.unregisterNetworkCallback(ipNetCallback);
+        } catch (Throwable ignored) { }
+        ipNetCallback = null;
+    }
+
     /** Refreshes the public-IP country in the background when the stored value is old or missing. */
     private void refreshIpCountryIfStale() {
+        String key = ipNetworkKey();
+        if (!key.isEmpty() && !key.equals(ipNetKey)) {
+            ipNetKey = key;
+            prefs().edit().remove("ip_country_at").apply();
+        }
         if (ipFetching) return;
         long at = prefs().getLong("ip_country_at", 0);
         String code = prefs().getString("ip_country_code", "");
@@ -2867,11 +2937,16 @@ public class MainActivity extends Activity {
             boolean on = k == radioSub;
             subBtns[k].setBackground(on ? box(ORANGE, 19) : borderBox(LINE, CARD, 1, 19));
             subBtns[k].setTextColor(on ? WHITE : TEXT);
+            // 1.6.16: station count beside each section, computed from catalog.json
+            String label = Lang.t(this, RADIO_SUB_KEYS[k]);
+            int count = catalog == null ? 0 : catalog.current().category(k).size();
+            subBtns[k].setText(count > 0 ? label + " · " + count : label);
         }
     }
 
     private void fillRadioList() {
         if (radioList == null) return;
+        styleRadioSubs(); // 1.6.16: keep the section station counts current
         radioList.removeAllViews();
         boolean playing = svc != null && svc.isPlaying();
         java.util.List<RadioCatalog.Entry> visible = catalog.current().category(radioSub);
@@ -3457,8 +3532,9 @@ public class MainActivity extends Activity {
             ws.setJavaScriptEnabled(true);
             ws.setDomStorageEnabled(true);
             ws.setDatabaseEnabled(true);
-            ws.setAllowFileAccess(true);
-            ws.setAllowContentAccess(true);
+            // 1.6.16 security: the guide page needs no local file/content access.
+            ws.setAllowFileAccess(false);
+            ws.setAllowContentAccess(false);
             ws.setLoadWithOverviewMode(true);
             ws.setUseWideViewPort(true);
             ws.setMediaPlaybackRequiresUserGesture(false);
@@ -3474,9 +3550,19 @@ public class MainActivity extends Activity {
                     return super.shouldInterceptRequest(view, request);
                 }
                 @Override
+                public boolean shouldOverrideUrlLoading(android.webkit.WebView view, android.webkit.WebResourceRequest request) {
+                    try {
+                        Uri u = request.getUrl();
+                        String host = u == null || u.getHost() == null ? "" : u.getHost().toLowerCase(Locale.US);
+                        boolean ok = host.equals("appassets.androidplatform.net") || host.equals("r2.dev") || host.endsWith(".r2.dev");
+                        return !ok;
+                    } catch (Throwable t) { return true; }
+                }
+                @Override
                 public void onPageFinished(android.webkit.WebView view, String url) {
                     String want = isDark ? "dark" : "light";
-                    view.evaluateJavascript("(function(){try{var t='" + want + "';if(localStorage.getItem('theme')!==t){localStorage.setItem('theme',t);location.reload();}}catch(e){}})()", null);
+                    String wantLang = Lang.isEn(MainActivity.this) ? "en" : "ar";
+                    view.evaluateJavascript("(function(){try{var t='" + want + "';var l='" + wantLang + "';var c=false;if(localStorage.getItem('theme')!==t){localStorage.setItem('theme',t);c=true;}if(localStorage.getItem('lang')!==l){localStorage.setItem('lang',l);c=true;}if(c){location.reload();}}catch(e){}})()", null);
                 }
             });
             wv.loadUrl("https://appassets.androidplatform.net/");
@@ -5826,46 +5912,7 @@ public class MainActivity extends Activity {
         row1.addView(activate, ap);
         final String removeLabel = Lang.t(this, anis ? "tokenRemoveAnis" : "tokenRemoveFoX");
         TextView remove = anis ? actionLabelBlue(removeLabel) : actionLabel(removeLabel);
-        remove.setOnClickListener(btn -> {
-            try {
-                final Dialog confirm = new Dialog(this);
-                try { confirm.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE); } catch (Throwable ignored) { }
-                LinearLayout box = new LinearLayout(this);
-                box.setOrientation(LinearLayout.VERTICAL);
-                box.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-                box.setPadding(dp(20), dp(16), dp(20), dp(12));
-                box.setBackground(borderBox(LINE, CARD, 1, 16));
-                box.addView(tv(removeLabel, TEXT, 17, true), new LinearLayout.LayoutParams(-1, -2));
-                TextView note = tv(Lang.t(this, anis ? "tokenRemoveNoteAnis" : "tokenRemoveNote"), DIM, 13, false);
-                note.setPadding(0, dp(8), 0, dp(8));
-                box.addView(note, new LinearLayout.LayoutParams(-1, -2));
-                LinearLayout btns = new LinearLayout(this);
-                btns.setOrientation(LinearLayout.HORIZONTAL);
-                btns.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-                TextView cancelBtn = tv(Lang.t(this, "cancel"), DIM, 13, true);
-                cancelBtn.setGravity(Gravity.CENTER);
-                cancelBtn.setMinHeight(dp(40));
-                cancelBtn.setBackground(borderBox(LINE, CARD, 1, 12));
-                cancelBtn.setOnClickListener(v -> { try { confirm.dismiss(); } catch (Throwable ignored) { } });
-                TextView okBtn = anis ? actionLabelBlue(removeLabel) : actionLabel(removeLabel);
-                okBtn.setOnClickListener(v -> {
-                    try {
-                        if (anis) { anisSession.access.clear(); anisSessionChanged(); }
-                        else { session.access.clear(); sessionChanged(); }
-                    } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
-                    try { confirm.dismiss(); } catch (Throwable ignored) { }
-                });
-                LinearLayout.LayoutParams b1 = new LinearLayout.LayoutParams(0, dp(42), 1f);
-                b1.setMargins(dp(2), dp(6), dp(2), 0);
-                btns.addView(cancelBtn, b1);
-                LinearLayout.LayoutParams b2 = new LinearLayout.LayoutParams(0, dp(42), 1f);
-                b2.setMargins(dp(2), dp(6), dp(2), 0);
-                btns.addView(okBtn, b2);
-                box.addView(btns, new LinearLayout.LayoutParams(-1, -2));
-                confirm.setContentView(box);
-                confirm.show();
-            } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
-        });
+        remove.setOnClickListener(btn -> { try { showRemoveTokenDialog(brand); } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); } });
         LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(0, dp(40), 1f);
         rp.setMargins(dp(4), dp(8), dp(2), 0);
         row1.addView(remove, rp);
@@ -5885,6 +5932,80 @@ public class MainActivity extends Activity {
         actions.addView(row2, new LinearLayout.LayoutParams(-1, -2));
         col.addView(actions, new LinearLayout.LayoutParams(-1, -2));
         return col;
+    }
+
+    /** 1.6.16: the «remove token» confirmation uses the same window style as the token window:
+     *  brand colours, one-line buttons of equal width and a bottom margin that is never clipped. */
+    private void showRemoveTokenDialog(final int brand) {
+        final boolean anis = brand == BRAND_ANIS;
+        final int brandA = anis ? ANIS_BLUE_DEEP : ORANGE;
+        final int brandB = anis ? ANIS_BLUE : ORANGE2;
+        final String removeLabel = Lang.t(this, anis ? "tokenRemoveAnis" : "tokenRemoveFoX");
+        final Dialog confirm = new Dialog(this);
+        try { confirm.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE); } catch (Throwable ignored) { }
+        LinearLayout box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        box.setPadding(dp(14), dp(16), dp(14), dp(38));
+        box.setBackground(borderBox(brandA, CARD, 1, 22));
+        TextView title = tv(removeLabel, brandA, 18, true);
+        title.setSingleLine(true);
+        title.setMaxLines(1);
+        title.setIncludeFontPadding(false);
+        if (Build.VERSION.SDK_INT >= 26) {
+            title.setAutoSizeTextTypeUniformWithConfiguration(10, 18, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        }
+        box.addView(title, new LinearLayout.LayoutParams(-1, -2));
+        TextView note = tv(Lang.t(this, anis ? "tokenRemoveNoteAnis" : "tokenRemoveNote"), DIM, 13, false);
+        note.setPadding(0, dp(8), 0, dp(4));
+        box.addView(note, new LinearLayout.LayoutParams(-1, -2));
+        LinearLayout btns = new LinearLayout(this);
+        btns.setOrientation(LinearLayout.HORIZONTAL);
+        btns.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
+        btns.setGravity(Gravity.CENTER_VERTICAL);
+        final TextView cancelBtn = tv(Lang.t(this, "cancel"), DIM, 12f, true);
+        cancelBtn.setSingleLine(true);
+        cancelBtn.setMaxLines(1);
+        cancelBtn.setIncludeFontPadding(false);
+        cancelBtn.setGravity(Gravity.CENTER);
+        cancelBtn.setMinHeight(dp(44));
+        cancelBtn.setPadding(dp(4), dp(4), dp(4), dp(4));
+        cancelBtn.setBackground(borderBox(LINE, CARD, 1, 12));
+        if (Build.VERSION.SDK_INT >= 26) {
+            cancelBtn.setAutoSizeTextTypeUniformWithConfiguration(8, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        }
+        cancelBtn.setOnClickListener(v -> { try { confirm.dismiss(); } catch (Throwable ignored) { } });
+        final TextView okBtn = tv(removeLabel, WHITE, 12f, true);
+        styleTokenBtn(okBtn, brandA, brandB);
+        okBtn.setOnClickListener(v -> {
+            try {
+                if (anis) { anisSession.access.clear(); anisSessionChanged(); }
+                else { session.access.clear(); sessionChanged(); }
+            } catch (Throwable t) { logCrash(t); toast("tokenInvalid"); }
+            try { confirm.dismiss(); } catch (Throwable ignored) { }
+        });
+        LinearLayout.LayoutParams b1 = new LinearLayout.LayoutParams(0, dp(46), 1f);
+        b1.setMargins(dp(4), dp(12), dp(4), 0);
+        btns.addView(cancelBtn, b1);
+        LinearLayout.LayoutParams b2 = new LinearLayout.LayoutParams(0, dp(46), 1f);
+        b2.setMargins(dp(4), dp(12), dp(4), 0);
+        btns.addView(okBtn, b2);
+        LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-1, -2);
+        blp.bottomMargin = dp(12);
+        box.addView(btns, blp);
+        confirm.setContentView(box);
+        confirm.show();
+        try {
+            android.view.Window dw = confirm.getWindow();
+            if (dw != null) {
+                dw.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
+                dw.setLayout(android.view.WindowManager.LayoutParams.MATCH_PARENT,
+                        android.view.WindowManager.LayoutParams.WRAP_CONTENT);
+                android.view.WindowManager.LayoutParams wlp = dw.getAttributes();
+                wlp.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.94f);
+                dw.setAttributes(wlp);
+            }
+        } catch (Throwable ignored) { }
     }
 
     private void refreshTokenBadges() {
@@ -6082,7 +6203,7 @@ public class MainActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        root.setPadding(dp(14), dp(16), dp(14), dp(20));
+        root.setPadding(dp(14), dp(16), dp(14), dp(38));
         root.setBackground(borderBox(brandA, CARD, 1, 22));
 
         TextView title = tv(Lang.t(this, replacing ? "tokenChange" : "tokenEnterTitle"), TEXT, 18, true);
@@ -6139,7 +6260,7 @@ public class MainActivity extends Activity {
         bp3.setMargins(dp(4), dp(10), dp(4), 0);
         buttons.addView(positive, bp3);
         LinearLayout.LayoutParams buttonsLp = new LinearLayout.LayoutParams(-1, -2);
-        buttonsLp.bottomMargin = dp(6);
+        buttonsLp.bottomMargin = dp(16);
         root.addView(buttons, buttonsLp);
 
         fetch.setOnClickListener(v -> {
@@ -6523,7 +6644,8 @@ public class MainActivity extends Activity {
         loadTheme();
         if (before != isDark) { recreate(); return; }
         refreshListenPill();
-        refreshIpCountryIfStale();
+        refreshIpCountryOnNetworkChange();
+        registerIpNetworkCallback();
         if (curTab == TAB_SCHED) refreshSchedule();
         refreshRadioCatalog();
         checkUpdateSilently();
@@ -6538,7 +6660,7 @@ public class MainActivity extends Activity {
         if (curTab != TAB_HOME) { selectTab(TAB_HOME); return; }
         super.onBackPressed();
     }
-    @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); }
+    @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); unregisterIpNetworkCallback(); }
     @Override protected void onDestroy() {
         h.removeCallbacks(tick);
         eqH.removeCallbacks(eqTick);
