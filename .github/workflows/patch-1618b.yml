@@ -1,0 +1,27 @@
+name: Patch 1.6.18 b
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Apply card-scale patch
+        run: python3 scripts/p1618_patch2.py
+      - name: Commit and push
+        run: |
+          git config user.name ci-bot
+          git config user.email ci-bot@users.noreply.github.com
+          git add -A
+          git commit -m "1.6.18: active favourite card scales to 110% in Fox and Anis (frame + logo)" || true
+          git push origin HEAD:main
