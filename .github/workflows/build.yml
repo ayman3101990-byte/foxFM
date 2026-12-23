@@ -1,4 +1,4 @@
-name: Build FoxFM 1.6.19 (test APK)
+name: Build FoxFM 1.6.20 (test APK)
 
 on:
   workflow_dispatch:
@@ -107,24 +107,24 @@ jobs:
           if [ -z "$APK" ]; then echo "ERROR: no APK produced"; ls -R build/outputs 2>/dev/null || true; exit 1; fi
           echo "Built APK: $APK"
           ls -l build/outputs/apk/release || true
-          if [ "${SIGNED:-no}" = "yes" ]; then NAME="FoxFM-1.6.19-test.apk"; else NAME="FoxFM-1.6.19-unsigned-test.apk"; fi
+          if [ "${SIGNED:-no}" = "yes" ]; then NAME="FoxFM-1.6.20-test.apk"; else NAME="FoxFM-1.6.20-unsigned-test.apk"; fi
           cp "$APK" "dist/$NAME"
-          cp "$APK" "dist/FoxFM-1.6.19-android6.apk"
-          echo "APK_NAME=FoxFM-1.6.19-android6.apk" >> "$GITHUB_ENV"
+          cp "$APK" "dist/FoxFM-1.6.20-android6.apk"
+          echo "APK_NAME=FoxFM-1.6.20-android6.apk" >> "$GITHUB_ENV"
           ls -l dist
           BT="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n1)"
           echo "--- aapt badging ---"
           "${BT}aapt" dump badging "dist/$NAME" | head -n 3 || true
           echo "--- SDK levels (aapt) ---"
-          "${BT}aapt" dump badging "dist/FoxFM-1.6.19-android6.apk" | grep -E "^(package:|sdkVersion:|targetSdkVersion:)" || true
+          "${BT}aapt" dump badging "dist/FoxFM-1.6.20-android6.apk" | grep -E "^(package:|sdkVersion:|targetSdkVersion:)" || true
           echo "--- apksigner ---"
           if "${BT}apksigner" verify --print-certs "dist/$NAME"; then echo "SIGNATURE=valid"; else echo "SIGNATURE=missing-or-invalid"; fi
           echo "--- 16KB page alignment (zipalign -P 16) ---"
-          "${BT}zipalign" -c -P 16 -v 4 "dist/FoxFM-1.6.19-android6.apk" | tail -n 5 || true
+          "${BT}zipalign" -c -P 16 -v 4 "dist/FoxFM-1.6.20-android6.apk" | tail -n 5 || true
           sha256sum "dist/$NAME"
-          sha256sum "dist/FoxFM-1.6.19-android6.apk"
+          sha256sum "dist/FoxFM-1.6.20-android6.apk"
           du -h "dist/$NAME"
-          du -h "dist/FoxFM-1.6.19-android6.apk"
+          du -h "dist/FoxFM-1.6.20-android6.apk"
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4

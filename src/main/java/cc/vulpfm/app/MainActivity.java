@@ -5599,7 +5599,7 @@ public class MainActivity extends Activity {
         box.addView(btns);
         Dialog dlg = new Dialog(this);
         dlg.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
-        dlg.setContentView(box);
+        dlg.setContentView(wrapDialogCard(box, 6, 6));
         dlg.setCancelable(false);
         dlg.setCanceledOnTouchOutside(false);
         android.view.Window w = dlg.getWindow();
@@ -5648,7 +5648,7 @@ public class MainActivity extends Activity {
         box.addView(btns);
         Dialog dlg = new Dialog(this);
         dlg.requestWindowFeature(android.view.Window.FEATURE_NO_TITLE);
-        dlg.setContentView(box);
+        dlg.setContentView(wrapDialogCard(box, 6, 6));
         android.view.Window w = dlg.getWindow();
         if (w != null) {
             w.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
@@ -5787,7 +5787,7 @@ public class MainActivity extends Activity {
             LinearLayout root = new LinearLayout(this);
             root.setOrientation(LinearLayout.VERTICAL);
             root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-            root.setPadding(dp(16), dp(14), dp(16), dp(12));
+            root.setPadding(dp(16), dp(14), dp(16), dp(14));
             root.setBackground(box(CARD, 24));
             root.addView(tv(Lang.t(this, "getToken") + " — " + Lang.t(this, anis ? "tokenAnisTitle" : "tokenFoXTitle"), TEXT, 17, true), new LinearLayout.LayoutParams(-1, -2));
             root.addView(col, new LinearLayout.LayoutParams(-1, -2));
@@ -5797,7 +5797,7 @@ public class MainActivity extends Activity {
             LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(-1, dp(42));
             clp.topMargin = dp(6);
             root.addView(close, clp);
-            dialog.setContentView(root);
+            dialog.setContentView(wrapDialogCard(root, 12, 10));
             dialog.show();
             makeDialogFullWidth(dialog);
             try { if (dialog.getWindow() != null) dialog.getWindow().setDimAmount(0.65f); } catch (Throwable ignored) { }
@@ -5964,7 +5964,7 @@ public class MainActivity extends Activity {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        box.setPadding(dp(14), dp(12), dp(14), dp(12));
+        box.setPadding(dp(14), dp(14), dp(14), dp(14));
         box.setBackground(borderBox(brandA, CARD, 1, 22));
         TextView title = tv(removeLabel, brandA, 18, true);
         title.setSingleLine(true);
@@ -6011,7 +6011,7 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-1, -2);
         blp.bottomMargin = dp(4);
         box.addView(btns, blp);
-        confirm.setContentView(box);
+        confirm.setContentView(wrapDialogCard(box, 12, 10));
         confirm.show();
         makeDialogFullWidth(confirm);
     }
@@ -6092,7 +6092,20 @@ public class MainActivity extends Activity {
         return anisLastChannel();
     }
 
-    /** 1.6.18: shows a dialog window edge to edge: no outer margins on the dialog box. */
+    /** Wraps a dialog card in transparent outer padding so rounded borders and bottom
+     *  edges are never clipped against the dialog window bounds or screen edges. */
+    private FrameLayout wrapDialogCard(View content, int hPadDp, int vPadDp) {
+        FrameLayout wrap = new FrameLayout(this);
+        wrap.setBackgroundColor(android.graphics.Color.TRANSPARENT);
+        wrap.setPadding(dp(hPadDp), dp(vPadDp), dp(hPadDp), dp(vPadDp));
+        wrap.setClipToPadding(false);
+        wrap.setClipChildren(false);
+        wrap.addView(content, new FrameLayout.LayoutParams(-1, -2));
+        return wrap;
+    }
+
+    /** 1.6.20: full-width dialog window while respecting system/IME insets; outer spacing
+     *  is applied by wrapDialogCard (or the ScrollView padding) so rounded borders never clip. */
     private void makeDialogFullWidth(Dialog dialog) {
         try {
             android.view.Window dw = dialog.getWindow();
@@ -6105,9 +6118,6 @@ public class MainActivity extends Activity {
             wlp.height = android.view.WindowManager.LayoutParams.WRAP_CONTENT;
             wlp.horizontalMargin = 0f;
             wlp.verticalMargin = 0f;
-            if (android.os.Build.VERSION.SDK_INT >= 30) {
-                try { wlp.setFitInsetsTypes(0); } catch (Throwable ignored) { }
-            }
             dw.setAttributes(wlp);
             android.view.View decor = dw.getDecorView();
             if (decor != null) {
@@ -6221,7 +6231,7 @@ public class MainActivity extends Activity {
         cancel.setGravity(Gravity.CENTER);
         cancel.setOnClickListener(v -> { try { dialog.dismiss(); } catch (Throwable ignored) { } });
         root.addView(cancel, new LinearLayout.LayoutParams(-1, dp(40)));
-        dialog.setContentView(root);
+        dialog.setContentView(wrapDialogCard(root, 12, 10));
         dialog.show();
         makeDialogFullWidth(dialog);
     }
@@ -6245,7 +6255,7 @@ public class MainActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        root.setPadding(dp(14), dp(12), dp(14), dp(12));
+        root.setPadding(dp(14), dp(14), dp(14), dp(14));
         root.setBackground(borderBox(brandA, CARD, 1, 22));
 
         TextView title = tv(Lang.t(this, replacing ? "tokenChange" : "tokenEnterTitle"), TEXT, 18, true);
@@ -6397,6 +6407,9 @@ public class MainActivity extends Activity {
             ScrollView dialogScroll = new ScrollView(this);
             dialogScroll.setFillViewport(false);
             dialogScroll.setVerticalScrollBarEnabled(false);
+            dialogScroll.setPadding(dp(12), dp(10), dp(12), dp(10));
+            dialogScroll.setClipToPadding(false);
+            dialogScroll.setClipChildren(false);
             dialogScroll.addView(root, new ScrollView.LayoutParams(-1, -2));
             dialog.setContentView(dialogScroll);
             dialog.show();
