@@ -240,7 +240,7 @@
   window.__foxResultsInit = true;
 
   var SCHEDULE_URL = 'https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/schedule.json';
-  var CACHE_KEY = 'fox_results_cache_v3';
+  var CACHE_KEY = 'fox_results_cache_v2';
   var TTL = 60000;
   var rows = [];
   var memo = {};
@@ -397,12 +397,6 @@
     var h = m.homeEn || m.team1En || m.foxHomeEn || '';
     var a = m.awayEn || m.team2En || m.foxAwayEn || '';
     var l = m.leagueEn || m.foxLeagueEn || '';
-    var T = window.__foxEnText || null;
-    if (T) {
-      if (!h && m.team1) { var th = T(m.team1); if (th && th !== m.team1) h = th; }
-      if (!a && m.team2) { var ta = T(m.team2); if (ta && ta !== m.team2) a = ta; }
-      if (!l && m.league) { var tl = T(m.league); if (tl && tl !== m.league) l = tl; }
-    }
     if (!h && !a && !l) return m;
     var out = {};
     for (var k in m) { if (Object.prototype.hasOwnProperty.call(m, k)) out[k] = m[k]; }
@@ -451,17 +445,13 @@
 
   function setRows(list) {
     rows = [];
-    var allRows = [];
     for (var i = 0; i < (list || []).length; i++) {
       var m = list[i];
-      if (!m || !m.date) continue;
-      var mr = mapRow(m);
-      allRows.push(mr);
       if (!valid(m)) continue;
-      rows.push(mr);
+      rows.push(mapRow(m));
     }
     memo = {};
-    try { if (window.__foxSetEnDict) window.__foxSetEnDict(allRows); } catch (e) { }
+    try { if (window.__foxSetEnDict) window.__foxSetEnDict(rows); } catch (e) { }
     try { window.dispatchEvent(new Event('fox-results')); } catch (e) { }
   }
 
@@ -481,7 +471,7 @@
           var list = [];
           for (var i = 0; i < d.matches.length; i++) {
             var m = d.matches[i];
-            if (!m || !m.date) continue;
+            if (!valid(m)) continue;
             list.push({ date: m.date, time: m.time || '', home: m.home || '', away: m.away || '', homeEn: m.homeEn || '', awayEn: m.awayEn || '', league: m.league || '', leagueEn: m.leagueEn || '', homeScore: m.homeScore, awayScore: m.awayScore, status: m.status });
           }
           try { localStorage.setItem(CACHE_KEY, JSON.stringify({ t: Date.now(), m: list })); } catch (e) { }
@@ -516,14 +506,11 @@
   function swap(txt) {
     var k = keyOf(txt);
     if (!k) return null;
+    if (!Object.prototype.hasOwnProperty.call(dict, k)) return null;
     var lead = (txt.match(/^\s*/) || [''])[0];
     var trail = (txt.match(/\s*$/) || [''])[0];
-    if (Object.prototype.hasOwnProperty.call(dict, k)) return lead + dict[k] + trail;
-    if (/^\u0627\u0644\u062f\u0648\u0631(\s|$)/.test(k)) return lead + k.replace(/^\u0627\u0644\u062f\u0648\u0631/, 'Round') + trail;
-    if (/^\u0627\u0644\u062c\u0648\u0644\u0629(\s|$)/.test(k)) return lead + k.replace(/^\u0627\u0644\u062c\u0648\u0644\u0629/, 'Matchday') + trail;
-    return null;
+    return lead + dict[k] + trail;
   }
-  window.__foxEnText = function (s) { var t = swap(String(s == null ? '' : s)); return t === null ? s : t; };
   function walk(node) {
     if (!node) return;
     if (node.nodeType === 3) {
@@ -557,31 +544,6 @@
       mo.observe(document.body, { childList: true, subtree: true, characterData: true });
     } catch (e2) { }
     window.addEventListener('fox-results', schedule);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
-  else start();
-})();
-
-/* Fox FM: never hide competitions + remove the 3-dot hide menu from league headers. */
-(function () {
-  'use strict';
-  if (window.__foxNoHideComps) return;
-  window.__foxNoHideComps = true;
-  try { localStorage.setItem('hiddenComps', '[]'); } catch (e) { }
-  function strip() {
-    try {
-      var btns = document.querySelectorAll('div.relative > button.p-1');
-      for (var i = 0; i < btns.length; i++) {
-        var b = btns[i], svg = b.querySelector('svg');
-        if (!svg || svg.querySelectorAll('circle').length !== 3) continue;
-        var p = b.parentElement;
-        if (p && p.parentElement) p.parentElement.removeChild(p);
-      }
-    } catch (e) { }
-  }
-  function start() {
-    strip();
-    try { new MutationObserver(strip).observe(document.body, { childList: true, subtree: true }); } catch (e) { }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
