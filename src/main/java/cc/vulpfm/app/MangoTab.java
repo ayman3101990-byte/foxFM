@@ -1299,6 +1299,9 @@ final class MangoTab {
                 down.setAlpha(pos < audios.size() - 1 ? 1f : 0.35f);
                 down.setOnClickListener(v -> moveAudio(pos, 1));
                 row.addView(down);
+                TextView edit = pill("✏️", cText());
+                edit.setOnClickListener(v -> showEditAudioDialog(item));
+                row.addView(edit);
                 TextView del = pill(s("حذف", "Delete"), RED);
                 del.setOnClickListener(v -> confirmDeleteAudio(item));
                 row.addView(del);
@@ -1403,6 +1406,67 @@ final class MangoTab {
                     toast(s("تعذّر حذف الصوتيات", "Could not delete the audios"));
                 });
             }
+        });
+    }
+
+    private void showEditAudioDialog(final MangoClient.AudioItem item) {
+        if (item == null || item.id == null || item.id.isEmpty() || currentDevice == null || token == null || token.isEmpty()) return;
+        LinearLayout box = new LinearLayout(a);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(12), dp(12), dp(12), dp(12));
+        box.setBackground(borderBox(ACCENT, cCard(), 2, 20));
+        TextView title = tv(s("تعديل الصوتية", "Edit audio"), cText(), 16f, true);
+        box.addView(title);
+        final EditText nameBox = field(box, s("اسم الصوتية", "Audio name"), InputType.TYPE_CLASS_TEXT, EditorInfo.IME_ACTION_NEXT);
+        nameBox.setText(item.name);
+        final EditText urlBox = field(box, s("الرابط", "URL"), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI, EditorInfo.IME_ACTION_DONE);
+        urlBox.setText(item.url);
+        LinearLayout btns = new LinearLayout(a);
+        btns.setOrientation(LinearLayout.HORIZONTAL);
+        btns.setGravity(Gravity.CENTER_VERTICAL);
+        TextView cancel = pill(s("إلغاء", "Cancel"), cText());
+        Button save = primaryButton(s("حفظ", "Save"), 14f, 44);
+        LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(0, -2, 1f);
+        clp.setMargins(dp(2), dp(12), dp(4), 0);
+        btns.addView(cancel, clp);
+        LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(0, dp(44), 1f);
+        slp.setMargins(dp(4), dp(12), dp(2), 0);
+        btns.addView(save, slp);
+        box.addView(btns, blockLp(0));
+        final AlertDialog dlg = new AlertDialog.Builder(a).setView(box).create();
+        dlg.show();
+        try {
+            android.view.Window dw = dlg.getWindow();
+            if (dw != null) {
+                dw.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
+                android.view.WindowManager.LayoutParams wlp = dw.getAttributes();
+                wlp.width = (int) (a.getResources().getDisplayMetrics().widthPixels * 0.96f);
+                dw.setAttributes(wlp);
+            }
+        } catch (Throwable ignored) { }
+        cancel.setOnClickListener(v -> { try { dlg.dismiss(); } catch (Throwable ignored) { } });
+        save.setOnClickListener(v -> {
+            final String nm = nameBox.getText().toString().trim();
+            final String ur = urlBox.getText().toString().trim();
+            if (nm.isEmpty() || ur.isEmpty()) { toast(s("أدخل الاسم والرابط", "Enter name and URL")); return; }
+            save.setEnabled(false);
+            final String sn = currentDevice.stbId;
+            io.execute(() -> {
+                try {
+                    MangoClient.editAudio(token, item.id, sn, nm, ur);
+                    main.post(() -> {
+                        try { dlg.dismiss(); } catch (Throwable ignored) { }
+                        toast(s("حُفظت التعديلات", "Changes saved"));
+                        loadAudios();
+                    });
+                } catch (Exception e) {
+                    main.post(() -> {
+                        save.setEnabled(true);
+                        if (handleSessionExpired(e)) return;
+                        toast(s("تعذّر حفظ التعديلات", "Could not save changes"));
+                    });
+                }
+            });
         });
     }
 

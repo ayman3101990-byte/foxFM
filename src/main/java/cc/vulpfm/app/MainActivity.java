@@ -1399,7 +1399,11 @@ public class MainActivity extends Activity {
 
     private TextView actionLabelBlue(String text) {
         TextView btn = tv(text, WHITE, 13, true);
-        btn.setPadding(dp(12), dp(6), dp(12), dp(6));
+        btn.setSingleLine(true);
+        btn.setMaxLines(1);
+        btn.setIncludeFontPadding(false);
+        if (Build.VERSION.SDK_INT >= 26) btn.setAutoSizeTextTypeUniformWithConfiguration(7, 13, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
+        btn.setPadding(dp(5), dp(4), dp(5), dp(4));
         btn.setMinHeight(dp(40));
         btn.setGravity(Gravity.CENTER);
         btn.setBackground(gradientBox(ANIS_BLUE_DEEP, ANIS_BLUE, 12));
@@ -1863,6 +1867,7 @@ public class MainActivity extends Activity {
             sc.logo.setAdjustViewBounds(false);
             sc.logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
             sc.logo.setAdjustViewBounds(false);
+            try { sc.logo.setScaleX(on ? 1.10f : 1f); sc.logo.setScaleY(on ? 1.10f : 1f); } catch (Throwable ignored) { }
             // 1.5.47: the name scales with the card and always fits in full — no clipping on any phone or tablet.
             float nameSp = 8.5f * Math.min(1.12f, Math.max(0.9f, favScreenScale())); // pre-1.5.50 8.5sp
             String nm = sc.name.getText() == null ? "" : sc.name.getText().toString().trim();
@@ -2215,6 +2220,7 @@ public class MainActivity extends Activity {
             sc.logo.setAdjustViewBounds(false);
             sc.logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
             sc.logo.setAdjustViewBounds(false);
+            try { sc.logo.setScaleX(on ? 1.10f : 1f); sc.logo.setScaleY(on ? 1.10f : 1f); } catch (Throwable ignored) { }
             // 1.5.47: the name scales with the card and always fits in full — no clipping on any phone or tablet.
             float nameSp = 8.5f * Math.min(1.12f, Math.max(0.9f, favScreenScale())); // pre-1.5.50 8.5sp
             String nm = sc.name.getText() == null ? "" : sc.name.getText().toString().trim();
@@ -5946,7 +5952,7 @@ public class MainActivity extends Activity {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        box.setPadding(dp(14), dp(16), dp(14), dp(38));
+        box.setPadding(dp(10), dp(12), dp(10), dp(12));
         box.setBackground(borderBox(brandA, CARD, 1, 22));
         TextView title = tv(removeLabel, brandA, 18, true);
         title.setSingleLine(true);
@@ -5991,7 +5997,7 @@ public class MainActivity extends Activity {
         b2.setMargins(dp(4), dp(12), dp(4), 0);
         btns.addView(okBtn, b2);
         LinearLayout.LayoutParams blp = new LinearLayout.LayoutParams(-1, -2);
-        blp.bottomMargin = dp(12);
+        blp.bottomMargin = dp(4);
         box.addView(btns, blp);
         confirm.setContentView(box);
         confirm.show();
@@ -6002,7 +6008,7 @@ public class MainActivity extends Activity {
                 dw.setLayout(android.view.WindowManager.LayoutParams.MATCH_PARENT,
                         android.view.WindowManager.LayoutParams.WRAP_CONTENT);
                 android.view.WindowManager.LayoutParams wlp = dw.getAttributes();
-                wlp.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.94f);
+                wlp.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.98f);
                 dw.setAttributes(wlp);
             }
         } catch (Throwable ignored) { }
@@ -6088,6 +6094,7 @@ public class MainActivity extends Activity {
 
     /** Fox/Anis token buttons: clean white text on the brand colour, fitted on one line. */
     private void styleTokenBtn(TextView btn, int c1, int c2) {
+        try { btn.setSingleLine(true); btn.setMaxLines(1); btn.setIncludeFontPadding(false); btn.setPadding(dp(2), dp(2), dp(2), dp(2)); } catch (Throwable ignored) { }
         try {
             btn.setTextColor(android.graphics.Color.WHITE);
             btn.setSingleLine(true);
@@ -6203,7 +6210,7 @@ public class MainActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        root.setPadding(dp(14), dp(16), dp(14), dp(38));
+        root.setPadding(dp(10), dp(12), dp(10), dp(12));
         root.setBackground(borderBox(brandA, CARD, 1, 22));
 
         TextView title = tv(Lang.t(this, replacing ? "tokenChange" : "tokenEnterTitle"), TEXT, 18, true);
@@ -6364,7 +6371,7 @@ public class MainActivity extends Activity {
                     dw.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
                     dw.setLayout(android.view.WindowManager.LayoutParams.MATCH_PARENT, android.view.WindowManager.LayoutParams.WRAP_CONTENT);
                     android.view.WindowManager.LayoutParams wlp = dw.getAttributes();
-                    wlp.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.94f);
+                    wlp.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.98f);
                     dw.setAttributes(wlp);
                 }
             } catch (Throwable ignored) { }
