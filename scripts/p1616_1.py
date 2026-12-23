@@ -34,11 +34,17 @@ FP = 'src/main/assets/satair_web/static/js/fox-perf.js'
 
 # ---------------- 1) token dialog padding + remove-token dialog style ----------------
 rep(MA,
-    '        root.setPadding(dp(14), dp(16), dp(14), dp(20));\n',
-    '        root.setPadding(dp(14), dp(16), dp(14), dp(38));\n')
+    r'''        root.setPadding(dp(14), dp(16), dp(14), dp(20));
+''',
+    r'''        root.setPadding(dp(14), dp(16), dp(14), dp(38));
+''')
 rep(MA,
-    '        LinearLayout.LayoutParams buttonsLp = new LinearLayout.LayoutParams(-1, -2);\n        buttonsLp.bottomMargin = dp(6);\n',
-    '        LinearLayout.LayoutParams buttonsLp = new LinearLayout.LayoutParams(-1, -2);\n        buttonsLp.bottomMargin = dp(16);\n')
+    r'''        LinearLayout.LayoutParams buttonsLp = new LinearLayout.LayoutParams(-1, -2);
+        buttonsLp.bottomMargin = dp(6);
+''',
+    r'''        LinearLayout.LayoutParams buttonsLp = new LinearLayout.LayoutParams(-1, -2);
+        buttonsLp.bottomMargin = dp(16);
+''')
 
 ma = read(MA)
 m = re.search(r'        remove\.setOnClickListener\(btn -> \{.*?\n        \}\);\n        LinearLayout\.LayoutParams rp = new LinearLayout\.LayoutParams\(0, dp\(40\), 1f\);',
@@ -53,7 +59,7 @@ elif not m and 'showRemoveTokenDialog(brand)' not in ma:
     print('MISSING remove token confirm block')
     sys.exit(1)
 
-REMOVE_METHOD = '''    /** 1.6.16: the «remove token» confirmation uses the same window style as the token window:
+REMOVE_METHOD = r'''    /** 1.6.16: the «remove token» confirmation uses the same window style as the token window:
      *  brand colours, one-line buttons of equal width and a bottom margin that is never clipped. */
     private void showRemoveTokenDialog(final int brand) {
         final boolean anis = brand == BRAND_ANIS;
@@ -129,17 +135,21 @@ REMOVE_METHOD = '''    /** 1.6.16: the «remove token» confirmation uses the sa
 
 '''
 if 'private void showRemoveTokenDialog(' not in read(MA):
-    rep(MA, '    private void refreshTokenBadges() {\n', REMOVE_METHOD + '    private void refreshTokenBadges() {\n')
+    rep(MA, r'''    private void refreshTokenBadges() {
+''', REMOVE_METHOD + r'''    private void refreshTokenBadges() {
+''')
 
 # ---------------- 3) "listening from": follow network / VPN changes ----------------
 rep(MA,
-    '    private static final long IP_TTL_MS = 12L * 60 * 60 * 1000;\n',
-    '    // 1.6.16: short TTL — the IP country must follow network/VPN changes, not stay cached for hours.\n'
-    '    private static final long IP_TTL_MS = 2L * 60 * 1000;\n'
-    '    private String ipNetKey = "";\n'
-    '    private android.net.ConnectivityManager.NetworkCallback ipNetCallback;\n')
+    r'''    private static final long IP_TTL_MS = 12L * 60 * 60 * 1000;
+''',
+    r'''    // 1.6.16: short TTL — the IP country must follow network/VPN changes, not stay cached for hours.
+    private static final long IP_TTL_MS = 2L * 60 * 1000;
+    private String ipNetKey = "";
+    private android.net.ConnectivityManager.NetworkCallback ipNetCallback;
+''')
 
-IP_HELPERS = '''    /** 1.6.16: identity of the current network (handle + transport). Any change, such as turning a
+IP_HELPERS = r'''    /** 1.6.16: identity of the current network (handle + transport). Any change, such as turning a
      *  VPN on or off, invalidates the cached IP country at once. */
     private String ipNetworkKey() {
         try {
@@ -211,59 +221,81 @@ IP_HELPERS = '''    /** 1.6.16: identity of the current network (handle + transp
         if (ipFetching) return;
 '''
 rep(MA,
-    '    /** Refreshes the public-IP country in the background when the stored value is old or missing. */\n'
-    '    private void refreshIpCountryIfStale() {\n'
-    '        if (ipFetching) return;\n',
+    r'''    /** Refreshes the public-IP country in the background when the stored value is old or missing. */
+    private void refreshIpCountryIfStale() {
+        if (ipFetching) return;
+''',
     IP_HELPERS)
 
 rep(MA,
-    '        refreshListenPill();\n        refreshIpCountryIfStale();\n        if (curTab == TAB_SCHED) refreshSchedule();\n',
-    '        refreshListenPill();\n        refreshIpCountryOnNetworkChange();\n        registerIpNetworkCallback();\n        if (curTab == TAB_SCHED) refreshSchedule();\n')
+    r'''        refreshListenPill();
+        refreshIpCountryIfStale();
+        if (curTab == TAB_SCHED) refreshSchedule();
+''',
+    r'''        refreshListenPill();
+        refreshIpCountryOnNetworkChange();
+        registerIpNetworkCallback();
+        if (curTab == TAB_SCHED) refreshSchedule();
+''')
 rep(MA,
-    '    @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); }\n',
-    '    @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); unregisterIpNetworkCallback(); }\n')
+    r'''    @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); }
+''',
+    r'''    @Override protected void onPause() { super.onPause(); h.removeCallbacks(tick); unregisterIpNetworkCallback(); }
+''')
 
 # ---------------- 5) WebView hardening + EN language flag ----------------
 rep(MA,
-    '            ws.setAllowFileAccess(true);\n            ws.setAllowContentAccess(true);\n',
-    '            // 1.6.16 security: the guide page needs no local file/content access.\n'
-    '            ws.setAllowFileAccess(false);\n'
-    '            ws.setAllowContentAccess(false);\n')
+    r'''            ws.setAllowFileAccess(true);
+            ws.setAllowContentAccess(true);
+''',
+    r'''            // 1.6.16 security: the guide page needs no local file/content access.
+            ws.setAllowFileAccess(false);
+            ws.setAllowContentAccess(false);
+''')
 
-rep_if(MA, 'shouldOverrideUrlLoading',
-    '                @Override\n'
-    '                public void onPageFinished(android.webkit.WebView view, String url) {\n'
-    '                    String want = isDark ? "dark" : "light";\n'
-    '                    view.evaluateJavascript("(function(){try{var t=\'' + want + "\';if(localStorage.getItem(\'theme\')!==t){localStorage.setItem(\'theme\',t);location.reload();}}catch(e){}})()", null);\n'
-    '                }\n',
-    '                @Override\n'
-    '                public boolean shouldOverrideUrlLoading(android.webkit.WebView view, android.webkit.WebResourceRequest request) {\n'
-    '                    try {\n'
-    '                        Uri u = request.getUrl();\n'
-    '                        String host = u == null || u.getHost() == null ? "" : u.getHost().toLowerCase(Locale.US);\n'
-    '                        boolean ok = host.equals("appassets.androidplatform.net") || host.equals("r2.dev") || host.endsWith(".r2.dev");\n'
-    '                        return !ok;\n'
-    '                    } catch (Throwable t) { return true; }\n'
-    '                }\n'
-    '                @Override\n'
-    '                public void onPageFinished(android.webkit.WebView view, String url) {\n'
-    '                    String want = isDark ? "dark" : "light";\n'
-    '                    String wantLang = Lang.isEn(this) ? "en" : "ar";\n'
-    '                    view.evaluateJavascript("(function(){try{var t=\'' + want + "\';var l=\'' + wantLang + "\';var c=false;if(localStorage.getItem(\'theme\')!==t){localStorage.setItem(\'theme\',t);c=true;}if(localStorage.getItem(\'lang\')!==l){localStorage.setItem(\'lang\',l);c=true;}if(c){location.reload();}}catch(e){}})()", null);\n'
-    '                }\n')
+JS_THEME = r'''                    view.evaluateJavascript("(function(){try{var t='" + want + "';if(localStorage.getItem('theme')!==t){localStorage.setItem('theme',t);location.reload();}}catch(e){}})()", null);
+'''
+JS_THEME_LANG = r'''                    view.evaluateJavascript("(function(){try{var t='" + want + "';var l='" + wantLang + "';var c=false;if(localStorage.getItem('theme')!==t){localStorage.setItem('theme',t);c=true;}if(localStorage.getItem('lang')!==l){localStorage.setItem('lang',l);c=true;}if(c){location.reload();}}catch(e){}})()", null);
+'''
+
+OLD_FINISHED = ('                @Override\n'
+                '                public void onPageFinished(android.webkit.WebView view, String url) {\n'
+                '                    String want = isDark ? "dark" : "light";\n'
+                + JS_THEME +
+                '                }\n')
+NEW_FINISHED = ('                @Override\n'
+                '                public boolean shouldOverrideUrlLoading(android.webkit.WebView view, android.webkit.WebResourceRequest request) {\n'
+                '                    try {\n'
+                '                        Uri u = request.getUrl();\n'
+                '                        String host = u == null || u.getHost() == null ? "" : u.getHost().toLowerCase(Locale.US);\n'
+                '                        boolean ok = host.equals("appassets.androidplatform.net") || host.equals("r2.dev") || host.endsWith(".r2.dev");\n'
+                '                        return !ok;\n'
+                '                    } catch (Throwable t) { return true; }\n'
+                '                }\n'
+                '                @Override\n'
+                '                public void onPageFinished(android.webkit.WebView view, String url) {\n'
+                '                    String want = isDark ? "dark" : "light";\n'
+                '                    String wantLang = Lang.isEn(this) ? "en" : "ar";\n'
+                + JS_THEME_LANG +
+                '                }\n')
+rep_if(MA, 'shouldOverrideUrlLoading', OLD_FINISHED, NEW_FINISHED)
 # the evaluator inside the anonymous WebViewClient needs the activity instance
 rep(MA,
-    '                    String wantLang = Lang.isEn(this) ? "en" : "ar";\n',
-    '                    String wantLang = Lang.isEn(MainActivity.this) ? "en" : "ar";\n')
+    r'''                    String wantLang = Lang.isEn(this) ? "en" : "ar";
+''',
+    r'''                    String wantLang = Lang.isEn(MainActivity.this) ? "en" : "ar";
+''')
 
 # ---------------- 5) player: never downgrade https to http ----------------
 rep(PS,
-    '            for (int i = 0; i < out.length; i++) out[i] = Urls.http(external.urls.get(i));\n',
-    '            for (int i = 0; i < out.length; i++) {\n'
-    '                // 1.6.16 security: keep every link\'s own scheme — never convert an https link to\n'
-    '                // http, and never force https on an original http link.\n'
-    '                String u = external.urls.get(i);\n'
-    '                out[i] = u == null ? "" : u.trim();\n'
-    '            }\n')
+    r'''            for (int i = 0; i < out.length; i++) out[i] = Urls.http(external.urls.get(i));
+''',
+    r'''            for (int i = 0; i < out.length; i++) {
+                // 1.6.16 security: keep every link's own scheme — never convert an https link to
+                // http, and never force https on an original http link.
+                String u = external.urls.get(i);
+                out[i] = u == null ? "" : u.trim();
+            }
+''')
 
 print('1.6.16 part 1 applied')
