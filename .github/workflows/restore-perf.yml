@@ -1,0 +1,21 @@
+name: Restore fox-perf from 1.6.16-full
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore file
+        run: |
+          git checkout c680110370f6fb15b4fa2330b545da8fa2cb2d23 -- src/main/assets/satair_web/static/js/fox-perf.js
+          wc -c src/main/assets/satair_web/static/js/fox-perf.js
+          git config user.email ayman3101990@gmail.com
+          git config user.name ayman3101990-byte
+          git add src/main/assets/satair_web/static/js/fox-perf.js
+          git commit -m "fix: restore fox-perf.js from 1.6.16-full (results display)" || echo nothing
+          git push origin main
