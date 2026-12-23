@@ -1,0 +1,59 @@
+name: Radio add
+
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        required: true
+      name:
+        required: true
+      category:
+        required: true
+      url:
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  AWS_ACCESS_KEY_ID: eaa854a2809098f24eee785f93d6d143
+  AWS_SECRET_ACCESS_KEY: ee3859eb973b40662a9a7c249d737728f3975977fbc23f5573201a401e651093
+  AWS_DEFAULT_REGION: auto
+  ENDPOINT: https://65ace9049c078671602efa0f3a2d573e.r2.cloudflarestorage.com
+
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Add station
+        run: |
+          set -euo pipefail
+          python3 - <<'EOF'
+          import json, os, sys, urllib.request
+          url='https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/catalog.json'
+          d=json.load(urllib.request.urlopen(url))
+          sid=os.environ['ID']; name=os.environ['NAME']; cat=os.environ['CAT']; u=os.environ['URL']
+          assert u.startswith('https://') and '?' not in u and '#' not in u and len(u)<768
+          assert 1<=len(sid)<=48 and len(name)<=80
+          st=d['stations']
+          st=[s for s in st if s.get('id')!=sid]
+          assert all(u not in s.get('urls',[]) for s in st), 'dup url'
+          assert len(st)<400
+          st.append({'id':sid,'name':name,'category':cat,'kind':'stream','urls':[u]})
+          d['stations']=st
+          d['revision']=d.get('revision',0)+1
+          json.dump(d,open('catalog.new.json','w',encoding='utf-8'),ensure_ascii=False)
+          print('stations', len(st), 'revision', d['revision'])
+          EOF
+        env:
+          ID: ${{ inputs.id }}
+          NAME: ${{ inputs.name }}
+          CAT: ${{ inputs.category }}
+          URL: ${{ inputs.url }}
+      - name: Upload to R2
+        run: |
+          set -euo pipefail
+          aws --endpoint-url "$ENDPOINT" s3 cp catalog.new.json s3://foxfm/catalog.json --content-type application/json --cache-control "public, max-age=300" --only-show-errors
+          curl -fsS "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/catalog.json" -o probe.json
+          cmp catalog.new.json probe.json && echo CATALOG_UPLOAD_OK
