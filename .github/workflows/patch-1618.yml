@@ -18,6 +18,8 @@ jobs:
           python-version: '3.x'
       - name: Apply 1.6.18 patch
         run: python3 scripts/p1618_patch.py
+      - name: Drop workflow file edit (token cannot push workflow changes)
+        run: git checkout -- .github/workflows/build.yml
       - name: Commit and push
         run: |
           git config user.name ci-bot
