@@ -1875,6 +1875,7 @@ public class MainActivity extends Activity {
             sc.logo.setAdjustViewBounds(false);
             sc.logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
             sc.logo.setAdjustViewBounds(false);
+            try { sc.logo.setScaleX(on ? 1.10f : 1f); sc.logo.setScaleY(on ? 1.10f : 1f); } catch (Throwable ignored) { }
             try {
                 sc.logo.setScaleX(1f);
                 sc.logo.setScaleY(1f);
@@ -2234,6 +2235,7 @@ public class MainActivity extends Activity {
             sc.logo.setAdjustViewBounds(false);
             sc.logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
             sc.logo.setAdjustViewBounds(false);
+            try { sc.logo.setScaleX(on ? 1.10f : 1f); sc.logo.setScaleY(on ? 1.10f : 1f); } catch (Throwable ignored) { }
             try {
                 sc.logo.setScaleX(1f);
                 sc.logo.setScaleY(1f);
