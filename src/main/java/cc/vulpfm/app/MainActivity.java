@@ -1251,6 +1251,10 @@ public class MainActivity extends Activity {
         stationRow.setGravity(Gravity.CENTER_VERTICAL);
         stationRow.setPadding(rdp(2), 0, rdp(2), 0);
         stationScroll.addView(stationRow, new HorizontalScrollView.LayoutParams(-2, -2));
+        stationScroll.setClipChildren(false);
+        stationScroll.setClipToPadding(false);
+        stationRow.setClipChildren(false);
+        stationRow.setClipToPadding(false);
         stationScroll.setOnScrollChangeListener((v, scrollX, scrollY, oldScrollX, oldScrollY) ->
                 updateStationDots(scrollX));
 
@@ -1645,6 +1649,10 @@ public class MainActivity extends Activity {
         anisStationRow.setGravity(Gravity.CENTER_VERTICAL);
         anisStationRow.setPadding(rdp(2), 0, rdp(2), 0);
         anisStationScroll.addView(anisStationRow, new HorizontalScrollView.LayoutParams(-2, -2));
+        anisStationScroll.setClipChildren(false);
+        anisStationScroll.setClipToPadding(false);
+        anisStationRow.setClipChildren(false);
+        anisStationRow.setClipToPadding(false);
         anisStationScroll.setOnScrollChangeListener((v, scrollX, scrollY, oldScrollX, oldScrollY) ->
                 updateAnisStationDots(scrollX));
 
@@ -1867,7 +1875,13 @@ public class MainActivity extends Activity {
             sc.logo.setAdjustViewBounds(false);
             sc.logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
             sc.logo.setAdjustViewBounds(false);
-            try { sc.logo.setScaleX(on ? 1.10f : 1f); sc.logo.setScaleY(on ? 1.10f : 1f); } catch (Throwable ignored) { }
+            try {
+                sc.logo.setScaleX(1f);
+                sc.logo.setScaleY(1f);
+                sc.box.setTranslationZ(on ? 2f : 0f);
+                sc.box.setScaleX(on ? 1.10f : 1f);
+                sc.box.setScaleY(on ? 1.10f : 1f);
+            } catch (Throwable ignored) { }
             // 1.5.47: the name scales with the card and always fits in full — no clipping on any phone or tablet.
             float nameSp = 8.5f * Math.min(1.12f, Math.max(0.9f, favScreenScale())); // pre-1.5.50 8.5sp
             String nm = sc.name.getText() == null ? "" : sc.name.getText().toString().trim();
@@ -2220,7 +2234,13 @@ public class MainActivity extends Activity {
             sc.logo.setAdjustViewBounds(false);
             sc.logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
             sc.logo.setAdjustViewBounds(false);
-            try { sc.logo.setScaleX(on ? 1.10f : 1f); sc.logo.setScaleY(on ? 1.10f : 1f); } catch (Throwable ignored) { }
+            try {
+                sc.logo.setScaleX(1f);
+                sc.logo.setScaleY(1f);
+                sc.box.setTranslationZ(on ? 2f : 0f);
+                sc.box.setScaleX(on ? 1.10f : 1f);
+                sc.box.setScaleY(on ? 1.10f : 1f);
+            } catch (Throwable ignored) { }
             // 1.5.47: the name scales with the card and always fits in full — no clipping on any phone or tablet.
             float nameSp = 8.5f * Math.min(1.12f, Math.max(0.9f, favScreenScale())); // pre-1.5.50 8.5sp
             String nm = sc.name.getText() == null ? "" : sc.name.getText().toString().trim();
