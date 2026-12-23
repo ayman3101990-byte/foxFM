@@ -27,30 +27,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Add station
-        run: |
-          set -euo pipefail
-          python3 - <<'EOF'
-          import json, os, sys, urllib.request
-          url='https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/catalog.json'
-          d=json.load(urllib.request.urlopen(url))
-          sid=os.environ['ID']; name=os.environ['NAME']; cat=os.environ['CAT']; u=os.environ['URL']
-          assert u.startswith('https://') and '?' not in u and '#' not in u and len(u)<768
-          assert 1<=len(sid)<=48 and len(name)<=80
-          st=d['stations']
-          st=[s for s in st if s.get('id')!=sid]
-          assert all(u not in s.get('urls',[]) for s in st), 'dup url'
-          assert len(st)<400
-          st.append({'id':sid,'name':name,'category':cat,'kind':'stream','urls':[u]})
-          d['stations']=st
-          d['revision']=d.get('revision',0)+1
-          json.dump(d,open('catalog.new.json','w',encoding='utf-8'),ensure_ascii=False)
-          print('stations', len(st), 'revision', d['revision'])
-          EOF
         env:
           ID: ${{ inputs.id }}
           NAME: ${{ inputs.name }}
           CAT: ${{ inputs.category }}
           URL: ${{ inputs.url }}
+        run: |
+          set -euo pipefail
+          python3 -c "import json,os,urllib.request;d=json.load(urllib.request.urlopen('https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/catalog.json'));sid=os.environ['ID'];name=os.environ['NAME'];cat=os.environ['CAT'];u=os.environ['URL'];assert u.startswith('https://') and '?' not in u and '#' not in u and len(u)<768;assert 1<=len(sid)<=48 and len(name)<=80;st=[s for s in d['stations'] if s.get('id')!=sid];assert all(u not in s.get('urls',[]) for s in st);assert len(st)<400;st.append({'id':sid,'name':name,'category':cat,'kind':'stream','urls':[u]});d['stations']=st;d['revision']=d.get('revision',0)+1;json.dump(d,open('catalog.new.json','w',encoding='utf-8'),ensure_ascii=False);print('stations',len(st),'revision',d['revision'])"
       - name: Upload to R2
         run: |
           set -euo pipefail
