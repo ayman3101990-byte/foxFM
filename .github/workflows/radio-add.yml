@@ -28,13 +28,28 @@ jobs:
     steps:
       - name: Add station
         env:
-          ID: ${{ inputs.id }}
-          NAME: ${{ inputs.name }}
-          CAT: ${{ inputs.category }}
-          URL: ${{ inputs.url }}
+          SID: ${{ inputs.id }}
+          SNAME: ${{ inputs.name }}
+          SCAT: ${{ inputs.category }}
+          SURL: ${{ inputs.url }}
         run: |
           set -euo pipefail
-          python3 -c "import json,os,urllib.request;d=json.load(urllib.request.urlopen('https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/catalog.json'));sid=os.environ['ID'];name=os.environ['NAME'];cat=os.environ['CAT'];u=os.environ['URL'];assert u.startswith('https://') and '?' not in u and '#' not in u and len(u)<768;assert 1<=len(sid)<=48 and len(name)<=80;st=[s for s in d['stations'] if s.get('id')!=sid];assert all(u not in s.get('urls',[]) for s in st);assert len(st)<400;st.append({'id':sid,'name':name,'category':cat,'kind':'stream','urls':[u]});d['stations']=st;d['revision']=d.get('revision',0)+1;json.dump(d,open('catalog.new.json','w',encoding='utf-8'),ensure_ascii=False);print('stations',len(st),'revision',d['revision'])"
+          python3 - <<'PYEOF'
+          import json, os, urllib.request
+          d = json.load(urllib.request.urlopen('https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/catalog.json'))
+          sid = os.environ['SID']; name = os.environ['SNAME']; cat = os.environ['SCAT']; u = os.environ['SURL']
+          print('got', sid, name, cat, u, len(d['stations']))
+          assert u.startswith('https://') and '?' not in u and '#' not in u and len(u) < 768
+          assert 1 <= len(sid) <= 48 and len(name) <= 80
+          st = [s for s in d['stations'] if s.get('id') != sid]
+          assert all(u not in s.get('urls', []) for s in st), 'dup url'
+          assert len(st) < 400
+          st.append({'id': sid, 'name': name, 'category': cat, 'kind': 'stream', 'urls': [u]})
+          d['stations'] = st
+          d['revision'] = d.get('revision', 0) + 1
+          json.dump(d, open('catalog.new.json', 'w', encoding='utf-8'), ensure_ascii=False)
+          print('stations', len(st), 'revision', d['revision'])
+          PYEOF
       - name: Upload to R2
         run: |
           set -euo pipefail
