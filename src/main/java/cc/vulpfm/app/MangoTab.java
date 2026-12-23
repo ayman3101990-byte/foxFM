@@ -514,10 +514,13 @@ final class MangoTab {
         e.setTextColor(cText());
         Ui.textSize(e, 15f);
         e.setSingleLine(true);
+        e.setGravity(Gravity.CENTER_VERTICAL);
+        e.setIncludeFontPadding(true);
         e.setInputType(inputType);
         e.setImeOptions(imeOptions);
         e.setBackground(borderBox(cLine(), cField(), 1, 14));
-        e.setPadding(dp(14), dp(12), dp(14), dp(12));
+        e.setPadding(dp(14), dp(14), dp(14), dp(14));
+        e.setMinHeight(dp(54));
         e.setSaveEnabled(false);
         e.setContentDescription(hint);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
@@ -580,9 +583,12 @@ final class MangoTab {
         emailField.setTextColor(cText());
         Ui.textSize(emailField, 15f);
         emailField.setSingleLine(true);
+        emailField.setGravity(Gravity.CENTER_VERTICAL);
+        emailField.setIncludeFontPadding(true);
         emailField.setImeOptions(EditorInfo.IME_ACTION_NEXT);
         emailField.setBackground(borderBox(cLine(), cField(), 1, 14));
-        emailField.setPadding(dp(14), dp(12), dp(14), dp(12));
+        emailField.setPadding(dp(14), dp(14), dp(14), dp(14));
+        emailField.setMinHeight(dp(54));
         emailField.setSaveEnabled(false);
         LinearLayout.LayoutParams efp = new LinearLayout.LayoutParams(0, -2, 1);
         efp.setMargins(0, dp(12), 0, 0);
@@ -906,9 +912,19 @@ final class MangoTab {
     private void submitLogin(TextView btn) {
         if (btn == null || emailField == null) return;
         String rawAccount = emailField.getText().toString().trim();
-        if (loginPhone && !rawAccount.startsWith("+")) {
-            String digits = rawAccount.startsWith("0") ? rawAccount.substring(1) : rawAccount;
-            rawAccount = "+" + phoneCode + digits;
+        if (loginPhone) {
+            // MetaMango website password login: a phone account is sent as the username
+            // "countrycode-digits" (e.g. 967-774371177), never with a leading '+'.
+            String digits = rawAccount.replaceAll("[^0-9]", "");
+            if (digits.startsWith("00")) digits = digits.substring(2);
+            if (digits.startsWith(phoneCode) && digits.length() > phoneCode.length())
+                digits = digits.substring(phoneCode.length());
+            if (digits.startsWith("0")) digits = digits.substring(1);
+            if (digits.isEmpty()) {
+                setLoginError(s("أدخل رقم الهاتف أولاً", "Enter your phone number first"));
+                return;
+            }
+            rawAccount = phoneCode + "-" + digits;
         }
         final String email = rawAccount;
         final String pass = passField.getText().toString();
@@ -1742,7 +1758,7 @@ final class MangoTab {
         String code = codeOf(e);
         if ("B0005".equals(code)) return "هذا الحساب معطّل. تواصل مع إدارة مانجو";
         if ("U1003".equals(code) || "U6008".equals(code)) return "هذا الحساب مسجّل الدخول على جهاز آخر";
-        if ("I1301".equals(code)) return "لا يوجد حساب بهذا البريد الإلكتروني";
+        if ("I1301".equals(code)) return loginPhone ? "لا يوجد حساب بهذا الرقم" : "لا يوجد حساب بهذا البريد الإلكتروني";
         if ("I1302".equals(code)) return "كلمة المرور غير صحيحة";
         if ("I1306".equals(code) || "I1106".equals(code)) return "الحساب يحتاج تحققًا إضافيًا من موقع مانجو. سجّل الدخول من الموقع ثم أعد المحاولة";
         if ("I1101".equals(code) || "B0006".equals(code)) return "رمز التحقق غير صحيح. حدّث الصورة وأدخل الرمز الجديد";

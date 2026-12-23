@@ -5779,16 +5779,8 @@ public class MainActivity extends Activity {
             root.addView(close, clp);
             dialog.setContentView(root);
             dialog.show();
-            try {
-                android.view.Window dw = dialog.getWindow();
-                if (dw != null) {
-                    dw.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
-                    dw.setDimAmount(0.65f);
-                    android.view.WindowManager.LayoutParams wlp = dw.getAttributes();
-                    wlp.width = android.view.WindowManager.LayoutParams.MATCH_PARENT;
-                    dw.setAttributes(wlp);
-                }
-            } catch (Throwable ignored) { }
+            makeDialogFullWidth(dialog);
+            try { if (dialog.getWindow() != null) dialog.getWindow().setDimAmount(0.65f); } catch (Throwable ignored) { }
         } catch (Throwable t) {
             logCrash(t);
             try { Toast.makeText(this, Lang.t(this, "tokenInvalid"), Toast.LENGTH_SHORT).show(); } catch (Throwable ignored) { }
@@ -5952,7 +5944,7 @@ public class MainActivity extends Activity {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        box.setPadding(dp(10), dp(12), dp(10), dp(12));
+        box.setPadding(dp(14), dp(12), dp(14), dp(12));
         box.setBackground(borderBox(brandA, CARD, 1, 22));
         TextView title = tv(removeLabel, brandA, 18, true);
         title.setSingleLine(true);
@@ -6001,17 +5993,7 @@ public class MainActivity extends Activity {
         box.addView(btns, blp);
         confirm.setContentView(box);
         confirm.show();
-        try {
-            android.view.Window dw = confirm.getWindow();
-            if (dw != null) {
-                dw.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
-                dw.setLayout(android.view.WindowManager.LayoutParams.MATCH_PARENT,
-                        android.view.WindowManager.LayoutParams.WRAP_CONTENT);
-                android.view.WindowManager.LayoutParams wlp = dw.getAttributes();
-                wlp.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.98f);
-                dw.setAttributes(wlp);
-            }
-        } catch (Throwable ignored) { }
+        makeDialogFullWidth(confirm);
     }
 
     private void refreshTokenBadges() {
@@ -6088,6 +6070,38 @@ public class MainActivity extends Activity {
             }
         } catch (Throwable t) { logCrash(t); }
         return anisLastChannel();
+    }
+
+    /** 1.6.18: shows a dialog window edge to edge: no outer margins on the dialog box. */
+    private void makeDialogFullWidth(Dialog dialog) {
+        try {
+            android.view.Window dw = dialog.getWindow();
+            if (dw == null) return;
+            dw.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
+            dw.setLayout(android.view.WindowManager.LayoutParams.MATCH_PARENT,
+                    android.view.WindowManager.LayoutParams.WRAP_CONTENT);
+            android.view.WindowManager.LayoutParams wlp = dw.getAttributes();
+            wlp.width = android.view.WindowManager.LayoutParams.MATCH_PARENT;
+            wlp.height = android.view.WindowManager.LayoutParams.WRAP_CONTENT;
+            wlp.horizontalMargin = 0f;
+            wlp.verticalMargin = 0f;
+            if (android.os.Build.VERSION.SDK_INT >= 30) {
+                try { wlp.setFitInsetsTypes(0); } catch (Throwable ignored) { }
+            }
+            dw.setAttributes(wlp);
+            android.view.View decor = dw.getDecorView();
+            if (decor != null) {
+                decor.setPadding(0, 0, 0, 0);
+                android.view.ViewGroup.LayoutParams dlp = decor.getLayoutParams();
+                if (dlp instanceof android.view.ViewGroup.MarginLayoutParams) {
+                    ((android.view.ViewGroup.MarginLayoutParams) dlp).setMargins(0, 0, 0, 0);
+                    decor.setLayoutParams(dlp);
+                } else if (dlp != null) {
+                    dlp.width = android.view.WindowManager.LayoutParams.MATCH_PARENT;
+                    decor.setLayoutParams(dlp);
+                }
+            }
+        } catch (Throwable ignored) { }
     }
 
     private void showTokenDialog() { showTokenDialog(BRAND_FOX); }
@@ -6189,6 +6203,7 @@ public class MainActivity extends Activity {
         root.addView(cancel, new LinearLayout.LayoutParams(-1, dp(40)));
         dialog.setContentView(root);
         dialog.show();
+        makeDialogFullWidth(dialog);
     }
 
     /** Manual token dialog (android.app.Dialog + TextView buttons): no AlertDialog.Builder,
@@ -6210,7 +6225,7 @@ public class MainActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
-        root.setPadding(dp(10), dp(12), dp(10), dp(12));
+        root.setPadding(dp(14), dp(12), dp(14), dp(12));
         root.setBackground(borderBox(brandA, CARD, 1, 22));
 
         TextView title = tv(Lang.t(this, replacing ? "tokenChange" : "tokenEnterTitle"), TEXT, 18, true);
@@ -6365,16 +6380,7 @@ public class MainActivity extends Activity {
             dialogScroll.addView(root, new ScrollView.LayoutParams(-1, -2));
             dialog.setContentView(dialogScroll);
             dialog.show();
-            try {
-                android.view.Window dw = dialog.getWindow();
-                if (dw != null) {
-                    dw.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0x00000000));
-                    dw.setLayout(android.view.WindowManager.LayoutParams.MATCH_PARENT, android.view.WindowManager.LayoutParams.WRAP_CONTENT);
-                    android.view.WindowManager.LayoutParams wlp = dw.getAttributes();
-                    wlp.width = (int) (getResources().getDisplayMetrics().widthPixels * 0.98f);
-                    dw.setAttributes(wlp);
-                }
-            } catch (Throwable ignored) { }
+            makeDialogFullWidth(dialog);
         } catch (Throwable t) {
             logCrash(t);
             try { showTokenDialogFallback(brand); } catch (Throwable t2) {
