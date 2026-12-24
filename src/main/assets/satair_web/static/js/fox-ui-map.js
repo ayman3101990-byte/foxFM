@@ -8,6 +8,7 @@
   var orig = new WeakMap();
   var origAttr = new WeakMap();
   var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
+  var HIDE_TEXTS = ['\u0625\u062e\u0641\u0627\u0621 \u0627\u0644\u0628\u0637\u0648\u0644\u0629', 'Hide competition'];
   function isEn() { try { return localStorage.getItem('lang') === 'en'; } catch (e) { return false; } }
   function keyOf(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
   function hasAr(s) { return /[\u0600-\u06FF]/.test(s); }
@@ -60,12 +61,29 @@
     if (st) { for (var k in st) if (Object.prototype.hasOwnProperty.call(st, k)) n.setAttribute(k, st[k]); origAttr.delete(n); }
     for (var c = n.firstChild; c; c = c.nextSibling) walkR(c);
   }
+  function hideBlocked() {
+    try {
+      var els = document.querySelectorAll('button, [role="menuitem"], li');
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        if (el.getAttribute('data-fox-hide') === '1') continue;
+        var t = keyOf(el.textContent || '');
+        if (!t || t.length > 40) continue;
+        for (var j = 0; j < HIDE_TEXTS.length; j++) {
+          if (t === HIDE_TEXTS[j]) { el.style.display = 'none'; el.setAttribute('data-fox-hide', '1'); break; }
+        }
+      }
+    } catch (e) { }
+  }
   var timer = null;
   function pass() {
     if (timer) return;
     timer = setTimeout(function () {
       timer = null;
-      try { if (isEn()) walk(document.body); else walkR(document.body); } catch (e) { }
+      try {
+        if (isEn()) walk(document.body); else walkR(document.body);
+        hideBlocked();
+      } catch (e) { }
     }, 80);
   }
   function load() {
