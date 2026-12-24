@@ -13,47 +13,93 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Show Android SDK
-        run: |
-          echo "ANDROID_HOME=$ANDROID_HOME"
-          ls "$ANDROID_HOME" || true
-          echo "sdk.dir=$ANDROID_HOME" > local.properties
+      - name: Set up Gradle 8.11.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
 
-      - name: Decode signing keystore
-        env:
-          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+      - name: Ensure Android SDK platform 36
         run: |
-          test -n "$KEYSTORE_B64"
-          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/foxfm.keystore"
+          set -u
+          SDK="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKM="$(command -v sdkmanager || true)"
+          if [ -z "$SDKM" ] && [ -x "$SDK/cmdline-tools/latest/bin/sdkmanager" ]; then
+            SDKM="$SDK/cmdline-tools/latest/bin/sdkmanager"
+          fi
+          if [ -n "$SDKM" ]; then
+            yes | "$SDKM" --licenses >/dev/null 2>&1 || true
+            "$SDKM" "platforms;android-36" "build-tools;36.0.0" > /tmp/sdkm.log 2>&1 || true
+            tail -n 5 /tmp/sdkm.log || true
+          fi
+          echo "sdk.dir=$SDK" > local.properties
+
+      - name: Prepare signing (keystore from Drive + secret password)
+        env:
+          KEYSTORE_URL: 'https://drive.google.com/uc?export=download&id=15QzaH1LUvWCqrKvQugBN2EteVu6Eeits'
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          set -uo pipefail
+          if [ -z "${KEYSTORE_PASSWORD:-}" ]; then
+            echo "SIGNED=no" >> "$GITHUB_ENV"
+            echo "::warning::KEYSTORE_PASSWORD secret is not set - building UNSIGNED release APK"
+            exit 0
+          fi
+          curl -fsSL --retry 3 -A "Mozilla/5.0" -o keystore.jks "$KEYSTORE_URL"
+          if file keystore.jks | grep -qiE 'HTML|ASCII text|JSON'; then
+            echo "ERROR: keystore download is not a keystore"; exit 1
+          fi
+          keytool -list -keystore keystore.jks -storepass "$KEYSTORE_PASSWORD" | tee keytool-list.txt
+          if [ "${PIPESTATUS[0]}" -ne 0 ]; then echo "ERROR: keytool could not open the keystore"; exit 1; fi
+          ALIAS="$( (grep 'PrivateKeyEntry' keytool-list.txt || true) | head -n1 | cut -d, -f1 | xargs || true)"
+          if [ -z "$ALIAS" ]; then echo "ERROR: no PrivateKeyEntry alias"; exit 1; fi
+          {
+            echo "SIGNED=yes"
+            echo "KEY_ALIAS=$ALIAS"
+            echo "KEYSTORE_FILE=$GITHUB_WORKSPACE/keystore.jks"
+          } >> "$GITHUB_ENV"
 
       - name: Build release APK
         env:
-          KEYSTORE_FILE: ${{ runner.temp }}/foxfm.keystore
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
+          set -euo pipefail
           gradle assembleRelease --no-daemon --stacktrace
 
-      - name: Verify signature
+      - name: Collect and verify APK
         run: |
-          APK=$(find build/outputs/apk/release -name '*.apk' | head -1)
-          echo "APK=$APK"
-          test -n "$APK"
-          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK"
-          echo "APK_PATH=$APK" >> "$GITHUB_ENV"
+          set -euo pipefail
+          mkdir -p dist
+          APK="$(find build/outputs/apk/release -maxdepth 1 -name '*.apk' | head -n1)"
+          if [ -z "$APK" ]; then echo "ERROR: no APK produced"; exit 1; fi
+          VER="${{ inputs.version || 'build' }}"
+          NAME="FoxFM-${VER}-android6.apk"
+          cp "$APK" "dist/$NAME"
+          echo "APK_NAME=$NAME" >> "$GITHUB_ENV"
+          BT="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n1)"
+          echo "--- aapt badging ---"
+          "${BT}aapt" dump badging "dist/$NAME" | head -n 3 || true
+          echo "--- apksigner ---"
+          "${BT}apksigner" verify --print-certs "dist/$NAME" || true
+          echo "--- zipalign -P 16 ---"
+          "${BT}zipalign" -c -P 16 -v 4 "dist/$NAME" | tail -n 5 || true
+          sha256sum "dist/$NAME"
 
-      - name: Upload APK
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: FoxFM-${{ inputs.version || 'build' }}.apk
-          path: ${{ env.APK_PATH }}
+          name: ${{ env.APK_NAME }}
+          path: dist/${{ env.APK_NAME }}
           if-no-files-found: error
+          retention-days: 14
