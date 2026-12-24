@@ -10,8 +10,8 @@ android {
         applicationId 'cc.vulpfm.app'
         minSdk 23
         targetSdk 36
-        versionCode 179
-        versionName "1.6.20"
+        versionCode 180
+        versionName "1.6.20.1"
         resourceConfigurations += ['ar', 'en']
     }
     signingConfigs {
@@ -42,8 +42,6 @@ android {
 
 dependencies {
     implementation 'androidx.media3:media3-exoplayer:1.3.1'
-    // 1.40: HLS (.m3u8) stations need this module; without it ExoPlayer throws
-    // IllegalStateException from setMediaItem and the app closes on play.
     implementation 'androidx.media3:media3-exoplayer-hls:1.3.1'
     implementation 'androidx.media3:media3-ui:1.3.1'
     implementation 'androidx.media3:media3-session:1.3.1'
