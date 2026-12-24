@@ -1,15 +1,12 @@
 import re
 p = 'src/main/java/cc/vulpfm/app/MainActivity.java'
 s = open(p, encoding='utf-8').read()
-if "setItem('lang'" in s:
-    print('already patched')
-else:
-    m = re.search(r'void\s+onPageFinished\s*\([^)]*\)\s*\{', s)
-    if not m:
-        print('needle not found')
-    else:
-        ins = '''try { String lg = Lang.isEn(MainActivity.this) ? "en" : "ar"; view.evaluateJavascript("(function(){try{localStorage.setItem('lang','" + lg + "');}catch(e){}})()", null); } catch (Throwable tLg) { }'''
-        pos = m.end()
-        s = s[:pos] + '\n                    ' + ins + s[pos:]
-        open(p, 'w', encoding='utf-8').write(s)
-        print('patched at', pos)
+diag = []
+diag.append('len=%d' % len(s))
+diag.append('has_lang_marker=%s' % ("setItem('lang'" in s))
+diag.append('count_onPageFinished=%d' % s.count('onPageFinished'))
+diag.append('count_WebViewClient=%d' % s.count('WebViewClient'))
+i = s.find('onPageFinished')
+diag.append('ctx=' + s[max(0, i-200):i+200].replace('\n', ' ') if i >= 0 else 'ctx=none')
+open('scripts/_diag.txt', 'w', encoding='utf-8').write('\n'.join(diag))
+print('\n'.join(diag)[:500])
