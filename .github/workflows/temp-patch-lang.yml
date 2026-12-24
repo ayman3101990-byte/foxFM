@@ -1,0 +1,25 @@
+name: temp patch lang
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python3 scripts/patch_lang.py
+      - run: |
+          git config user.name ci-bot
+          git config user.email ci-bot@users.noreply.github.com
+          git add -A
+          git commit -m "fix: inject app language into satair_web localStorage" || true
+          git push origin HEAD:main
