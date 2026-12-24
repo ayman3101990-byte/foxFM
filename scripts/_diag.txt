@@ -1,5 +1,16 @@
-len=330560
-has_lang_marker=True
-count_onPageFinished=1
-count_WebViewClient=2
-ctx=v") || host.endsWith(".r2.dev");                         return !ok;                     } catch (Throwable t) { return true; }                 }                 @Override                 public void onPageFinished(android.webkit.WebView view, String url) {                     String want = isDark ? "dark" : "light";                     String wantLang = Lang.isEn(MainActivity.this) ? "en" : "ar";
+ring url) {
+                    String want = isDark ? "dark" : "light";
+                    String wantLang = Lang.isEn(MainActivity.this) ? "en" : "ar";
+                    view.evaluateJavascript("(function(){try{var t='" + want + "';var l='" + wantLang + "';var c=false;if(localStorage.getItem('theme')!==t){localStorage.setItem('theme',t);c=true;}if(localStorage.getItem('lang')!==l){localStorage.setItem('lang',l);c=true;}if(c){location.reload();}}catch(e){}})()", null);
+                }
+            });
+            wv.loadUrl("https://appassets.androidplatform.net/");
+            schedWebHost.addView(wv, new LinearLayout.LayoutParams(-1, -1));
+            schedWebView = wv;
+        } catch (Throwable t) {
+            schedWebMode = false;
+        }
+        schedNativeHost = new LinearLayout(this);
+        schedNativeHost.setOrientation(LinearLayout.VERTICAL);
+        host.addView(schedNativeHost, new LinearLayout.LayoutParams(-1, -1));
+        schedNativeHost.setVisibility(View.GONE
