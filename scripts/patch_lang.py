@@ -67,8 +67,6 @@ rep("            if (player.getPlayWhenReady()) {\n                pausedPosMs =
 rep("            if (player.getPlayWhenReady()) {\n                pausedPosMs = Math.max(0L, player.getCurrentPosition());\n                try { player.pause(); } catch (Throwable ignored) {}\n            } else {",
     "            if (player.getPlayWhenReady()) {\n                stopLive();\n                return;\n            } else {")
 
-rep("                    error = Lang.t(this, state);\n                    anisChannel = -1;\n                    channel = -1;",
-    "                    error = Lang.t(this, state);\n                    retryAnis = anisChannel; anisChannel = -1;\n                    channel = -1;")
 rep("                    error = Lang.t(PlayerService.this, state);\n                    anisChannel = -1;\n                    channel = -1;",
     "                    error = Lang.t(PlayerService.this, state);\n                    retryAnis = anisChannel;\n                    anisChannel = -1;\n                    channel = -1;")
 rep("                    error = Lang.t(PlayerService.this, state);\n                    channel = -1;\n                    external = null;",
