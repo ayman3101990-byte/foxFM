@@ -21,13 +21,17 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Show Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME" || true
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
 
       - name: Decode signing keystore
         env:
           KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
         run: |
+          test -n "$KEYSTORE_B64"
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/foxfm.keystore"
 
       - name: Build release APK
@@ -44,7 +48,7 @@ jobs:
           APK=$(find build/outputs/apk/release -name '*.apk' | head -1)
           echo "APK=$APK"
           test -n "$APK"
-          apksigner verify --verbose "$APK"
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "$APK"
           echo "APK_PATH=$APK" >> "$GITHUB_ENV"
 
       - name: Upload APK
