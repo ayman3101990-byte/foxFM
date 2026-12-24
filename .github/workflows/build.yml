@@ -44,21 +44,19 @@ jobs:
           fi
           echo "sdk.dir=$SDK" > local.properties
 
-      - name: Prepare signing (keystore from Drive + secret password)
+      - name: Prepare signing (keystore from secret)
         env:
-          KEYSTORE_URL: 'https://drive.google.com/uc?export=download&id=15QzaH1LUvWCqrKvQugBN2EteVu6Eeits'
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
           set -uo pipefail
-          if [ -z "${KEYSTORE_PASSWORD:-}" ]; then
+          if [ -z "${KEYSTORE_B64:-}" ] || [ -z "${KEYSTORE_PASSWORD:-}" ]; then
             echo "SIGNED=no" >> "$GITHUB_ENV"
-            echo "::warning::KEYSTORE_PASSWORD secret is not set - building UNSIGNED release APK"
+            echo "::warning::signing secrets missing - building UNSIGNED release APK"
             exit 0
           fi
-          curl -fsSL --retry 3 -A "Mozilla/5.0" -o keystore.jks "$KEYSTORE_URL"
-          if file keystore.jks | grep -qiE 'HTML|ASCII text|JSON'; then
-            echo "ERROR: keystore download is not a keystore"; exit 1
-          fi
+          echo "$KEYSTORE_B64" | base64 -d > "$GITHUB_WORKSPACE/keystore.jks"
+          if file keystore.jks | grep -qiE 'HTML|ASCII text|JSON'; then echo "ERROR: keystore is not a keystore"; exit 1; fi
           keytool -list -keystore keystore.jks -storepass "$KEYSTORE_PASSWORD" | tee keytool-list.txt
           if [ "${PIPESTATUS[0]}" -ne 0 ]; then echo "ERROR: keytool could not open the keystore"; exit 1; fi
           ALIAS="$( (grep 'PrivateKeyEntry' keytool-list.txt || true) | head -n1 | cut -d, -f1 | xargs || true)"
