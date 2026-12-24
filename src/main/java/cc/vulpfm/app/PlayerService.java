@@ -78,6 +78,12 @@ public class PlayerService extends Service {
     // 1.36: pause/resume keeps the exact playback position instead of jumping back to the live edge.
     private long pausedPosMs = -1L;
     private boolean seekingOnResume;
+    // 1.6.21: pressing stop ends the stream; play restarts the live edge.
+    private boolean wantLive;
+    private int retryChannel = -1, retryAnis = -1;
+    private RadioCatalog.Entry retryEntry;
+    private final android.os.Handler mainH = new android.os.Handler(android.os.Looper.getMainLooper());
+    private android.net.ConnectivityManager.NetworkCallback netCb;
 
     public class LocalBinder extends Binder {
         PlayerService svc() { return PlayerService.this; }
@@ -163,6 +169,7 @@ public class PlayerService extends Service {
                         try { playAnis(retryIdx); return; } catch (Throwable ignored) { anisHls = false; }
                     }
                     error = Lang.t(PlayerService.this, state);
+                    retryAnis = anisChannel;
                     anisChannel = -1;
                     channel = -1;
                     external = null;
@@ -191,6 +198,7 @@ public class PlayerService extends Service {
                         try { play(retryIdx); return; } catch (Throwable ignored) { foxAttempt = 0; }
                     }
                     error = Lang.t(PlayerService.this, state);
+                    retryChannel = channel;
                     channel = -1;
                     external = null;
                     pausedPosMs = -1L;
@@ -215,6 +223,43 @@ public class PlayerService extends Service {
         notif.setSmallIcon(R.drawable.ic_stat);
         notif.setMediaSessionToken(session.getSessionCompatToken());
         notif.setPlayer(player);
+        registerNetCallback();
+    }
+
+    private void registerNetCallback() {
+        if (Build.VERSION.SDK_INT < 24 || netCb != null) return;
+        try {
+            android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+            if (cm == null) return;
+            android.net.ConnectivityManager.NetworkCallback cb = new android.net.ConnectivityManager.NetworkCallback() {
+                @Override public void onAvailable(android.net.Network n) { mainH.post(() -> maybeResumeLive()); }
+            };
+            cm.registerDefaultNetworkCallback(cb);
+            netCb = cb;
+        } catch (Throwable ignored) { }
+    }
+
+    private void maybeResumeLive() {
+        if (!wantLive) return;
+        try {
+            if (player != null && (player.getPlayWhenReady() || player.isPlaying()
+                    || player.getPlaybackState() == Player.STATE_BUFFERING)) return;
+        } catch (Throwable ignored) { }
+        try {
+            if (retryChannel >= 0) play(retryChannel);
+            else if (retryAnis >= 0) playAnis(retryAnis);
+            else if (retryEntry != null) playRadio(retryEntry);
+        } catch (Throwable ignored) { }
+    }
+
+    private void stopLive() {
+        wantLive = false;
+        retryChannel = -1; retryAnis = -1; retryEntry = null;
+        pausedPosMs = -1L;
+        seekingOnResume = false;
+        try { player.stop(); player.clearMediaItems(); } catch (Throwable ignored) { }
+        try { stopForegroundCompat(); } catch (Throwable ignored) { }
+        notifyUi();
     }
 
     public void setListener(Listener l) { listener = l; }
@@ -453,10 +498,11 @@ public class PlayerService extends Service {
     public void play(int idx) {
         if (idx != channel) foxAttempt = 0;
         error = null;
+        wantLive = true; retryChannel = -1; retryAnis = -1; retryEntry = null;
         if (idx == channel && anisChannel < 0 && external == null && player.getPlaybackState() != Player.STATE_IDLE) {
             if (player.getPlayWhenReady()) {
-                pausedPosMs = Math.max(0L, player.getCurrentPosition());
-                player.pause();
+                stopLive();
+                return;
             } else {
                 resumeFromPause();
             }
@@ -493,11 +539,12 @@ public class PlayerService extends Service {
     /** 1.5.02: plays an Anis FM audio with its own stored token (separate from Fox). */
     public void playAnis(int idx) {
         error = null;
+        wantLive = true; retryChannel = -1; retryAnis = -1; retryEntry = null;
         if (AnisChannels.url(idx) == null) return;
         if (idx == anisChannel && channel < 0 && external == null && player.getPlaybackState() != Player.STATE_IDLE) {
             if (player.getPlayWhenReady()) {
-                pausedPosMs = Math.max(0L, player.getCurrentPosition());
-                player.pause();
+                stopLive();
+                return;
             } else {
                 resumeFromPause();
             }
@@ -534,10 +581,11 @@ public class PlayerService extends Service {
     public void playRadio(RadioCatalog.Entry entry) {
         if (entry == null || !entry.stream) return;
         error = null;
+        wantLive = true; retryChannel = -1; retryAnis = -1; retryEntry = null;
         if (isRadioPlaying(entry.id) && external.urls.equals(entry.urls) && player.getPlaybackState() != Player.STATE_IDLE) {
             if (player.getPlayWhenReady()) {
-                pausedPosMs = Math.max(0L, player.getCurrentPosition());
-                try { player.pause(); } catch (Throwable ignored) {}
+                stopLive();
+                return;
             } else {
                 resumeFromPause();
             }
@@ -588,6 +636,7 @@ public class PlayerService extends Service {
     /** Shows a message and stops playback instead of letting a failure close the app. */
     private void failRadioPlayback() {
         error = Lang.t(this, "radioError");
+        retryEntry = external;
         urlTry = 0;
         pausedPosMs = -1L;
         try { if (player != null) { player.stop(); player.clearMediaItems(); } } catch (Throwable ignored) {}
@@ -620,6 +669,7 @@ public class PlayerService extends Service {
 
     public void stopAll() {
         error = null;
+        wantLive = false; retryChannel = -1; retryAnis = -1; retryEntry = null;
         channel = -1;
         anisChannel = -1;
         external = null;
@@ -752,6 +802,13 @@ public class PlayerService extends Service {
 
     @Override public void onDestroy() {
         sleepHandler.removeCallbacks(sleepTask);
+        if (netCb != null) {
+            try {
+                android.net.ConnectivityManager cm = (android.net.ConnectivityManager) getSystemService(CONNECTIVITY_SERVICE);
+                if (cm != null) cm.unregisterNetworkCallback(netCb);
+            } catch (Throwable ignored) { }
+            netCb = null;
+        }
         getSharedPreferences("fox_widget", MODE_PRIVATE).edit()
                 .putBoolean("playing", false)
                 .putBoolean("buf", false)
