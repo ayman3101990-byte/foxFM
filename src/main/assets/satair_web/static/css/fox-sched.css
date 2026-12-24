@@ -1,0 +1,4 @@
+/* Fox FM: remove the empty gap under the matches table (native bottom bar already sits below the WebView) */
+div[style*="overflow-y: auto"][style*="padding-bottom"] {
+  padding-bottom: 4px !important;
+}
