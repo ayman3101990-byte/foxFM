@@ -309,7 +309,7 @@ public class MainActivity extends Activity {
 
     private void toggleTheme() {
         String next = "dark".equals(themeMode()) ? "light" : "dark";
-        prefs().edit().putString("theme_mode", next).apply();
+        prefs().edit().putString("theme_mode", next).putInt("keepTab", curTab).apply();
         recreate();
     }
 
@@ -450,6 +450,10 @@ public class MainActivity extends Activity {
         root.post(() -> {
             if (isDestroyed()) return;
             buildPendingTabs();
+            {
+                int kt = prefs().getInt("keepTab", 0);
+                if (kt > 0 && kt < TAB_COUNT) { prefs().edit().remove("keepTab").apply(); selectTab(kt); }
+            }
             refreshTokenBadges();
             root.postDelayed(() -> {
                 if (isDestroyed()) return;
@@ -629,7 +633,7 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(dp(14), dp(14));
         cp.setMargins(dp(4), 0, 0, 0);
         p.addView(ch, cp);
-        p.setOnClickListener(v -> { Lang.setEn(this, !Lang.isEn(this)); recreate(); });
+        p.setOnClickListener(v -> { prefs().edit().putInt("keepTab", curTab).apply(); Lang.setEn(this, !Lang.isEn(this)); recreate(); });
         LinearLayout wrap = new LinearLayout(this);
         wrap.addView(p, new LinearLayout.LayoutParams(-2, dp(36)));
         return wrap;
