@@ -6,6 +6,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
+import android.content.pm.Signature;
 import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
@@ -15,32 +17,31 @@ import androidx.core.content.FileProvider;
 import org.json.JSONObject;
 
 import java.io.BufferedInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Self-update from the public Cloudflare R2 bucket.
+ * Self-update from the public Cloudflare R2 bucket (HTTPS only, r2.dev hosts only).
  *
- * The newest release is read from latest.json only:
- *   {"versionCode":40,"versionName":"1.30","apk":"https://.../FoXFM-1.30.apk","size":123,"sha256":"..."}
- *
- * Plain HttpURLConnection only: no library, no Play services.
+ * latest.json must carry versionCode, versionName, apk (https), size and sha256.
+ * Size and sha256 are mandatory; the downloaded APK is verified (package name,
+ * version code, signing certificate) before it is handed to the installer.
  */
 final class UpdateChecker {
 
     static final String RAW_LATEST = "https://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/latest.json";
-    private static final String RAW_LATEST_HTTP = "http://pub-bed5fe4f815d43409a7a80e9acdfe89c.r2.dev/latest.json";
-    static final long CHECK_TTL_MS = 12L * 60 * 60 * 1000; // one silent check every 12 hours
+    static final long CHECK_TTL_MS = 12L * 60 * 60 * 1000;
     static final String UA = "FoXFM-Android-Updater";
+    /** SHA-256 of the release signing certificate; an APK with any other signer is refused. */
+    static final String EXPECTED_CERT_SHA256 = "fe607df9f3ec807e5ce656f27bc64de0d1c6cbff294eac2af9133a0054e04d97";
+    private static final long MAX_APK_BYTES = 200L * 1024 * 1024;
 
     private UpdateChecker() {}
 
@@ -55,7 +56,7 @@ final class UpdateChecker {
 
     interface Progress { void onProgress(int percent, long done, long total); }
 
-    // ------------------------------------------------------------ stored state
+    // ---------------------------------------------------------------- stored state
 
     static SharedPreferences prefs(Context c) {
         return c.getSharedPreferences("fox", Context.MODE_PRIVATE);
@@ -70,7 +71,6 @@ final class UpdateChecker {
         prefs(c).edit().putLong("update_last_check", System.currentTimeMillis()).apply();
     }
 
-    /** versionCode of the installed app (BuildConfig is not generated in this project). */
     static int currentVersionCode(Context c) {
         try {
             PackageInfo pi = c.getPackageManager().getPackageInfo(c.getPackageName(), 0);
@@ -89,51 +89,68 @@ final class UpdateChecker {
         }
     }
 
-    // ------------------------------------------------------------ reading
+    // ---------------------------------------------------------------- host allow-list
 
-    /** Newest version on the public R2 bucket; throws when both https and http fail. */
-    static Info fetchLatest() throws Exception {
-        Exception first = null;
-        for (String url : new String[]{RAW_LATEST, RAW_LATEST_HTTP}) {
-            try {
-                Info info = parseLatestJson(get(url, 32000));
-                if (info != null && info.versionCode > 0 && !info.apkUrl.isEmpty()) return info;
-            } catch (Exception e) {
-                if (first == null) first = e;
-            }
-        }
-        throw first != null ? first : new Exception("update info unavailable");
+    static boolean trustedUrl(URL u) {
+        if (u == null) return false;
+        if (!"https".equalsIgnoreCase(u.getProtocol())) return false;
+        String h = u.getHost();
+        if (h == null) return false;
+        h = h.toLowerCase(Locale.US);
+        return h.equals("r2.dev") || h.endsWith(".r2.dev");
     }
 
-    private static String get(String url, int maxBytes) throws Exception {
+    // ---------------------------------------------------------------- reading
+
+    static Info fetchLatest() throws Exception {
+        URL u = new URL(RAW_LATEST);
+        if (!trustedUrl(u)) throw new Exception("update url not trusted");
+        Info info = parseLatestJson(get(u, 32000));
+        if (info == null || info.versionCode <= 0 || info.apkUrl.isEmpty()) throw new Exception("update info unavailable");
+        return info;
+    }
+
+    private static String get(URL url, int maxBytes) throws Exception {
         HttpURLConnection c = null;
         try {
-            c = (HttpURLConnection) new URL(url).openConnection();
-            c.setRequestMethod("GET");
-            c.setConnectTimeout(10000);
-            c.setReadTimeout(15000);
-            c.setUseCaches(false);
-            c.setRequestProperty("User-Agent", UA);
-            c.setRequestProperty("Accept", "application/json");
-            int code = c.getResponseCode();
-            if (code != 200) throw new Exception("HTTP " + code);
-            try (InputStream in = c.getInputStream()) {
-                ByteArrayOutputStream out = new ByteArrayOutputStream();
-                byte[] buf = new byte[8192];
-                int n, total = 0;
-                while ((n = in.read(buf)) >= 0) {
-                    total += n;
-                    if (total > maxBytes) throw new Exception("response too large");
-                    out.write(buf, 0, n);
+            URL cur = url;
+            for (int hop = 0; hop < 4; hop++) {
+                if (!trustedUrl(cur)) throw new Exception("untrusted host");
+                c = (HttpURLConnection) cur.openConnection();
+                c.setInstanceFollowRedirects(false);
+                c.setRequestMethod("GET");
+                c.setConnectTimeout(10000);
+                c.setReadTimeout(15000);
+                c.setUseCaches(false);
+                c.setRequestProperty("User-Agent", UA);
+                c.setRequestProperty("Accept", "application/json");
+                int code = c.getResponseCode();
+                if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
+                    String loc = c.getHeaderField("Location");
+                    c.disconnect(); c = null;
+                    if (loc == null || loc.isEmpty()) throw new Exception("bad redirect");
+                    cur = new URL(cur, loc);
+                    continue;
                 }
-                return out.toString("UTF-8");
+                if (code != 200) throw new Exception("HTTP " + code);
+                try (InputStream in = c.getInputStream()) {
+                    java.io.ByteArrayOutputStream out = new java.io.ByteArrayOutputStream();
+                    byte[] buf = new byte[8192];
+                    int n, total = 0;
+                    while ((n = in.read(buf)) >= 0) {
+                        total += n;
+                        if (total > maxBytes) throw new Exception("response too large");
+                        out.write(buf, 0, n);
+                    }
+                    return out.toString("UTF-8");
+                }
             }
+            throw new Exception("too many redirects");
         } finally {
             if (c != null) c.disconnect();
         }
     }
 
-    /** latest.json on the public R2 bucket. */
     static Info parseLatestJson(String body) throws Exception {
         JSONObject o = new JSONObject(body);
         Info info = new Info();
@@ -154,10 +171,6 @@ final class UpdateChecker {
         return m.find() ? m.group(0) : s;
     }
 
-    /**
-     * 1.30 <-> 40, the numbering this project used from 1.20 (versionCode = 10 + minor).
-     * 1.5.01 (three parts, 18 Dec 2026) is the 60-series: versionCode = 60 + patch (1.5.01 -> 61).
-     */
     static int versionCodeFromName(String name) {
         if (name == null) return 0;
         Matcher m = Pattern.compile("(\\d+)\\.(\\d+)(?:\\.(\\d+))?").matcher(name);
@@ -177,10 +190,15 @@ final class UpdateChecker {
         return "";
     }
 
-    // ------------------------------------------------------------ download
+    // ---------------------------------------------------------------- download + verify
 
-    /** Downloads the APK into cacheDir/updates and returns the file. */
     static File download(Context c, Info info, Progress progress) throws Exception {
+        if (info == null) throw new Exception("no update info");
+        if (info.sha256 == null || info.sha256.length() != 64) throw new Exception("update sha256 missing");
+        if (info.size <= 0 || info.size > MAX_APK_BYTES) throw new Exception("update size missing or invalid");
+        URL start = new URL(info.apkUrl);
+        if (!trustedUrl(start)) throw new Exception("untrusted update host");
+
         File dir = new File(c.getCacheDir(), "updates");
         if (!dir.exists() && !dir.mkdirs()) throw new Exception("cannot create cache folder");
         String safe = info.versionName.replaceAll("[^0-9A-Za-z._-]", "_");
@@ -191,8 +209,9 @@ final class UpdateChecker {
 
         HttpURLConnection conn = null;
         try {
-            URL url = new URL(info.apkUrl);
+            URL url = start;
             for (int hop = 0; hop < 6; hop++) {
+                if (!trustedUrl(url)) throw new Exception("untrusted redirect");
                 conn = (HttpURLConnection) url.openConnection();
                 conn.setInstanceFollowRedirects(false);
                 conn.setConnectTimeout(20000);
@@ -214,10 +233,7 @@ final class UpdateChecker {
             }
             if (conn == null) throw new Exception("too many redirects");
 
-            long total;
-            if (info.size > 0) total = info.size;
-            else if (Build.VERSION.SDK_INT >= 24) total = conn.getContentLengthLong();
-            else total = conn.getContentLength();
+            long total = info.size;
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
             long done = 0;
             int lastPercent = -1;
@@ -226,9 +242,10 @@ final class UpdateChecker {
                 byte[] buf = new byte[65536];
                 int n;
                 while ((n = in.read(buf)) >= 0) {
+                    done += n;
+                    if (done > MAX_APK_BYTES) throw new Exception("update too large");
                     fos.write(buf, 0, n);
                     digest.update(buf, 0, n);
-                    done += n;
                     if (progress != null) {
                         int pct = total > 0 ? (int) Math.min(100, done * 100 / total) : -1;
                         if (pct != lastPercent && (pct < 0 || pct - lastPercent >= 2 || pct == 100)) {
@@ -239,13 +256,12 @@ final class UpdateChecker {
                 }
                 fos.flush();
             }
-            if (info.size > 0 && done != info.size) throw new Exception("size mismatch");
-            if (info.sha256 != null && info.sha256.length() == 64) {
-                String got = hex(digest.digest());
-                if (!got.equalsIgnoreCase(info.sha256)) throw new Exception("sha256 mismatch");
-            }
+            if (done != info.size) throw new Exception("size mismatch");
+            String got = hex(digest.digest());
+            if (!got.equalsIgnoreCase(info.sha256)) throw new Exception("sha256 mismatch");
             if (out.exists()) out.delete();
             if (!part.renameTo(out)) throw new Exception("cannot save the update file");
+            verifyApk(c, out, info);
             pruneDir(dir, out);
             return out;
         } catch (Exception e) {
@@ -256,7 +272,24 @@ final class UpdateChecker {
         }
     }
 
-    /** Removes older downloaded APKs/parts so the updates cache never piles up. */
+    /** Refuses an APK whose package name, version code or signing certificate differs. */
+    static void verifyApk(Context c, File apk, Info info) throws Exception {
+        PackageManager pm = c.getPackageManager();
+        PackageInfo pi = pm.getPackageArchiveInfo(apk.getAbsolutePath(), PackageManager.GET_SIGNATURES);
+        if (pi == null) throw new Exception("update is not a valid APK");
+        if (!c.getPackageName().equals(pi.packageName)) throw new Exception("update package name mismatch");
+        long vc = Build.VERSION.SDK_INT >= 28 ? pi.getLongVersionCode() : pi.versionCode;
+        if (info.versionCode > 0 && vc != info.versionCode) throw new Exception("update version code mismatch");
+        Signature[] sigs = pi.signatures;
+        if (sigs == null || sigs.length == 0) throw new Exception("update is unsigned");
+        boolean matched = false;
+        for (Signature s : sigs) {
+            String Sha = hex(MessageDigest.getInstance("SHA-256").digest(s.toByteArray()));
+            if (Sha.equalsIgnoreCase(EXPECTED_CERT_SHA256)) { matched = true; break; }
+        }
+        if (!matched) throw new Exception("update signature is not ours");
+    }
+
     private static void pruneDir(File dir, File keep) {
         File[] files = dir.listFiles();
         if (files == null) return;
@@ -273,19 +306,16 @@ final class UpdateChecker {
         return sb.toString();
     }
 
-    // ------------------------------------------------------------ install
+    // ---------------------------------------------------------------- install
 
-    /** True when Android 8+ still blocks this app from opening the package installer. */
     static boolean needsInstallPermission(Context c) {
         return Build.VERSION.SDK_INT >= 26 && !c.getPackageManager().canRequestPackageInstalls();
     }
 
     static Intent installPermissionIntent(Context c) {
-        return new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
-                Uri.parse("package:" + c.getPackageName()));
+        return new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + c.getPackageName()));
     }
 
-    /** Opens the Android installer for the downloaded APK using the app's FileProvider. */
     static void install(Activity a, File apk) {
         Uri uri = FileProvider.getUriForFile(a, a.getPackageName() + ".fileprovider", apk);
         Intent i = new Intent(Intent.ACTION_VIEW);
