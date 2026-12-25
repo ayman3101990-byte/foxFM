@@ -255,6 +255,40 @@ public class MainActivity extends Activity {
 
     private SharedPreferences prefs() { return getSharedPreferences("fox", MODE_PRIVATE); }
     /** 1.5.55: FoX FM Live 1..4 are the mandatory favourites (not FoX FM 1..4). */
+    private TextView listenersChip;
+
+    private String listenersString(int n) {
+        String head = Lang.isEn(this) ? "Listeners: " : "المستمعين: ";
+        return (Lang.isEn(this) ? "" : "🎧 ") + head + (n < 0 ? "—" : String.valueOf(n));
+    }
+
+    private void refreshListeners() {
+        if (listenersChip == null) return;
+        new Thread(() -> {
+            int n = -1;
+            HttpURLConnection c = null;
+            try {
+                c = (HttpURLConnection) new URL("https://vulpfm.cc/api/stats").openConnection();
+                c.setConnectTimeout(8000);
+                c.setReadTimeout(8000);
+                c.setRequestProperty("User-Agent", "FoX FM");
+                if (c.getResponseCode() == 200) {
+                    try (InputStream in = c.getInputStream()) {
+                        ByteArrayOutputStream out = new ByteArrayOutputStream();
+                        byte[] b = new byte[512];
+                        int r;
+                        while ((r = in.read(b)) >= 0 && out.size() < 8192) out.write(b, 0, r);
+                        org.json.JSONObject o = new org.json.JSONObject(out.toString("UTF-8"));
+                        n = o.optInt("total_listeners", -1);
+                    }
+                }
+            } catch (Throwable ignored) { }
+            finally { if (c != null) c.disconnect(); }
+            final int fn = n;
+            if (fn >= 0) runOnUiThread(() -> { if (!isDestroyed() && listenersChip != null) listenersChip.setText(listenersString(fn)); });
+        }).start();
+    }
+
     private boolean mandatoryFoxFav(int idx) { return idx >= 0 && idx <= 3; }
     private boolean mandatoryAnisFav(int idx) { return idx >= 0 && idx <= 5; } // Anis Max 1..6
     private Set<String> favs() {
@@ -1082,6 +1116,13 @@ public class MainActivity extends Activity {
         subLp.gravity = Gravity.CENTER_HORIZONTAL;
         subLp.topMargin = -rdp(6);
         c.addView(subRow, subLp);
+        listenersChip = tv(listenersString(-1), homeSubInk(), rsp(26), true);
+        listenersChip.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams lclp = new LinearLayout.LayoutParams(-2, -2);
+        lclp.gravity = Gravity.CENTER_HORIZONTAL;
+        lclp.topMargin = rdp(8);
+        c.addView(listenersChip, lclp);
+        refreshListeners();
 
         // ---- «على الهواء» pill with the red dot, centred just above the card ----
         LinearLayout onAir = new LinearLayout(this);
