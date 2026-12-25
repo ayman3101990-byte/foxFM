@@ -10,8 +10,8 @@ android {
         applicationId 'cc.vulpfm.app'
         minSdk 23
         targetSdk 36
-        versionCode 181
-        versionName "1.6.21"
+        versionCode 182
+        versionName "1.6.22"
         resourceConfigurations += ['ar', 'en']
     }
     signingConfigs {
