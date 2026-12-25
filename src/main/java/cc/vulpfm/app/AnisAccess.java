@@ -35,14 +35,14 @@ final class AnisAccess {
         private int revision;
         Session(String restored) {
             if (restored != null) {
-                String t = restored.trim();
+                String t = FoxAccess.clean(restored);
                 if (!t.isEmpty()) current = new TokenGrant(t.toCharArray());
             }
         }
         TokenGrant grant() { return current; }
         int revision() { return revision; }
         synchronized FoxAccess.Result activate(String input) {
-            String t = input == null ? "" : input.trim();
+            String t = FoxAccess.clean(input);
             if (!FoxAccess.wellFormed(t)) return FoxAccess.Result.REJECTED;
             if (current != null) {
                 if (t.equals(new String(current.tokenCopy()))) return FoxAccess.Result.ACCEPTED;
