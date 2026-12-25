@@ -2952,6 +2952,9 @@ public class MainActivity extends Activity {
     private static final String[] RADIO_SUB_KEYS = {
             "catQuran", "catNasheed", "catNews", "catSport", "catMusic", "catGeneral", "catCulture", "catEnglish"};
 
+    private EditText radioSearch;
+    private String radioQuery = "";
+
     private void buildRadios(LinearLayout p) {
         p.setBackground(new HomeBackdropDrawable(isDark));
         ScrollView sv = new ScrollView(this);
@@ -2969,6 +2972,26 @@ public class MainActivity extends Activity {
         });
         p.addView(radioRefresh, new LinearLayout.LayoutParams(-1, -1));
 
+        final EditText rs = new EditText(this);
+        rs.setHint(Lang.isEn(this) ? "Search station..." : "ابحث عن إذاعة...");
+        rs.setSingleLine(true);
+        rs.setTextColor(TEXT);
+        rs.setHintTextColor(DIM);
+        rs.setTextSize(14f);
+        rs.setBackground(borderBox(LINE, CARD, 1, 14));
+        rs.setPadding(dp(14), dp(10), dp(14), dp(10));
+        radioSearch = rs;
+        rs.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence a1, int a2, int a3, int a4) { }
+            public void onTextChanged(CharSequence a1, int a2, int a3, int a4) { }
+            public void afterTextChanged(android.text.Editable e) {
+                radioQuery = e == null ? "" : e.toString().trim();
+                fillRadioList();
+            }
+        });
+        LinearLayout.LayoutParams rslp = new LinearLayout.LayoutParams(-1, -2);
+        rslp.setMargins(0, dp(8), 0, dp(6));
+        c.addView(rs, rslp);
         // inner category tabs, horizontally scrollable
         android.widget.HorizontalScrollView hs = new android.widget.HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);
@@ -3022,7 +3045,17 @@ public class MainActivity extends Activity {
         styleRadioSubs(); // 1.6.16: keep the section station counts current
         radioList.removeAllViews();
         boolean playing = svc != null && svc.isPlaying();
-        java.util.List<RadioCatalog.Entry> visible = catalog.current().category(radioSub);
+        java.util.List<RadioCatalog.Entry> visible;
+        String rq = radioQuery == null ? "" : radioQuery.toLowerCase(java.util.Locale.ROOT);
+        if (!rq.isEmpty()) {
+            visible = new java.util.ArrayList<>();
+            for (RadioCatalog.Entry re : catalog.current().entries) {
+                String nm = (re.displayName(true) + " " + re.displayName(false)).toLowerCase(java.util.Locale.ROOT);
+                if (nm.contains(rq)) visible.add(re);
+            }
+        } else {
+            visible = catalog.current().category(radioSub);
+        }
         for (RadioCatalog.Entry station : visible) {
             boolean act = svc != null && svc.isRadioPlaying(station.id);
             radioList.addView(radioRow(station, act, act && playing), rowParams());
