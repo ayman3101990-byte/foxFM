@@ -8,7 +8,7 @@
   var orig = new WeakMap();
   var origAttr = new WeakMap();
   var ATTRS = ['placeholder', 'title', 'aria-label', 'alt'];
-  var HIDE_TEXTS = ['\u0625\u062e\u0641\u0627\u0621 \u0627\u0644\u0628\u0637\u0648\u0644\u0629', 'Hide competition'];
+  var HIDE_TEXTS = ['\u0625\u062e\u0641\u0627\u0621 \u0627\u0644\u0628\u0637\u0648\u0644\u0629', 'Hide competition', '\u0631\u062c\u0648\u0639', 'Back'];
   function isEn() { try { return localStorage.getItem('lang') === 'en'; } catch (e) { return false; } }
   function keyOf(s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); }
   function hasAr(s) { return /[\u0600-\u06FF]/.test(s); }
