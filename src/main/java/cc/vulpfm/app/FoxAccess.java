@@ -8,6 +8,16 @@ import java.util.Arrays;
  *  token; the listener pastes their own. 1.5.02: the dialog checks the text format and makes
  *  one preflight request (FoxTokenPath.probe) before saving and starting playback. */
 final class FoxAccess {
+    /** 1.6.22: strips spaces, newlines, direction marks and any non-token character. */
+    static String clean(String input) {
+        if (input == null) return "";
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < input.length(); i++) {
+            char c = input.charAt(i);
+            if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.') sb.append(c);
+        }
+        return sb.toString();
+    }
     enum Result { ACCEPTED, REJECTED }
     enum Format {
         M3U("m3u", "audio/x-mpegurl"), CFG("CFG", "text/plain"), TXT("txt", "text/plain");
@@ -45,7 +55,7 @@ final class FoxAccess {
 
     /** Text-only check used before the preflight request: non-blank, bounded and encodable. */
     static boolean wellFormed(String input) {
-        String t = input == null ? "" : input.trim();
+        String t = clean(input);
         if (t.isEmpty() || t.length() > 2048) return false;
         try { FoxTokenPath.encode(CharBuffer.wrap(t.toCharArray())); return true; }
         catch (java.io.IOException e) { return false; }
@@ -56,14 +66,14 @@ final class FoxAccess {
         private int revision;
         Session(String restored) {
             if (restored != null) {
-                String t = restored.trim();
+                String t = clean(restored);
                 if (!t.isEmpty()) current = new TokenGrant(t.toCharArray());
             }
         }
         TokenGrant grant() { return current; }
         int revision() { return revision; }
         synchronized Result activate(String input) {
-            String t = input == null ? "" : input.trim();
+            String t = clean(input);
             if (t.isEmpty() || t.length() > 2048) return Result.REJECTED;
             try { FoxTokenPath.encode(CharBuffer.wrap(t.toCharArray())); }
             catch (java.io.IOException e) { return Result.REJECTED; }
